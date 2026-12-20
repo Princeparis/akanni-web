@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { forwardRef, type ComponentPropsWithoutRef } from 'react'
-import { useSpliceNavigation } from './RouteSplice'
+import { useTurnNavigation } from './RouteTurn'
 
 type Props = ComponentPropsWithoutRef<typeof Link>
 
@@ -10,7 +10,7 @@ const RayLink = forwardRef<HTMLAnchorElement, Props>(function RayLink(
   { href, replace, scroll, onNavigate, ...props },
   ref,
 ) {
-  const begin = useSpliceNavigation()
+  const begin = useTurnNavigation()
   return (
     <Link
       {...props}

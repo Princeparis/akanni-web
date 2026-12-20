@@ -1,6 +1,6 @@
 # Ibadan: A City Made and Remade
 
-The current route is the [Living Archive replacement](#the-living-archive-replacement). The earlier spatial atlas is documented below for technical history, not exposed as a second experience.
+The current route is the [What a City Carries film](#what-a-city-carries). Earlier spatial editions are documented below for technical history and are not exposed as alternate experiences.
 
 A full-viewport Next.js experience at `/ibadan`, organised as six acts and eighteen chronological chapters. The history and source register come from the [owner's supplied brief](research/ibadan-history-brief.md). The visible world is an interpretive 3D hillside city, with detailed surface-based particle models for individual object and portrait studies.
 
@@ -65,3 +65,11 @@ Mapo Hall uses an original interpretive façade and deliberately opposed views. 
 Art direction and engineering references: [Mouthful of Dust](https://www.awwwards.com/sites/mouthful-of-dust) for viewpoints through a historical subject; [The Spark](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/) for authored framing as narrative; [San Rita](https://tympanus.net/codrops/2026/03/24/digital-craft-wild-soul-building-san-ritas-topographic-web-experience/) for terrain as editorial texture. No UI, geometry, music or assets were copied from these references.
 
 WebGL code is loaded after entry, with no runtime model downloads, capped pixel ratio, on-demand rendering and complete disposal. If scene loading or context creation fails, an illustrated chapter remains usable. The reader, keyboard/touch buttons, reduced motion and sound-off default do not require WebGL.
+
+## What a City Carries
+
+The /ibadan route is now one scroll-led web film in five movements. The replacement does not expose a chapter dashboard, diorama switcher or free-orbit world. An imagined vessel in the arrival plate returns through the market, then the framing turns to what civic power could see from Mapo, what television could carry beyond the studio, and what the present city still carries. Longer research remains in the eighteen-chapter reader and sourced notes, separate from the main film so the story has room.
+
+Six original AI-assisted illustrations are included as compressed JPEGs. Foreground masks and CSS perspective layers move at independently bounded rates. This is cinematic 2.5D, not archaeological reconstruction or free-orbit 3D. The full story is static with reduced motion or no JavaScript, and never needs WebGL, autoplay, or recorded speech. The Mapo scene deliberately cuts between separate street-level and veranda illustrations; archival viewpoint links remain available, dated distinctly, and no archival photographs are embedded.
+
+Design references: [Mouthful of Dust](https://www.awwwards.com/sites/mouthful-of-dust) for allowing historical evidence to change a viewpoint, and [The Spark on Codrops](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/) for letting a recurring motif organize a scroll-driven film. No source photographs or site assets were copied into the artwork.

@@ -1,0 +1,102 @@
+/* The real pages are the two layers. No card, logo, label, mandatory hold,
+   or extra surface between the site and its destination. */
+:root[data-ray-turn]::view-transition {
+  pointer-events: none;
+  z-index: 1000;
+}
+
+:root[data-ray-turn]::view-transition-group(root) {
+  animation-duration: 520ms;
+}
+
+:root[data-ray-turn]::view-transition-image-pair(root) {
+  isolation: isolate;
+}
+
+:root[data-ray-turn]::view-transition-old(root),
+:root[data-ray-turn]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  display: block;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.69, 0.02, 0.23, 1);
+  animation-fill-mode: both;
+}
+
+:root[data-ray-turn]::view-transition-old(root) {
+  z-index: 0;
+  animation-name: ray-turn-settle;
+  transform-origin: 50% 72%;
+}
+
+:root[data-ray-turn]::view-transition-new(root) {
+  z-index: 1;
+  animation-name: ray-turn-lift;
+}
+
+/* Keep navigation registered above the two pages. It should not appear twice
+   when both pages meet at the diagonal. */
+:root[data-ray-turn] .site-header {
+  view-transition-name: ray-header;
+}
+
+:root[data-ray-turn]::view-transition-group(ray-header) {
+  z-index: 2;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.69, 0.02, 0.23, 1);
+}
+
+:root[data-ray-turn]::view-transition-old(ray-header),
+:root[data-ray-turn]::view-transition-new(ray-header) {
+  animation-duration: 280ms;
+}
+
+/* Forward feels like lifting a print from the lower edge. The slight tilt
+   straightens as it lands; the incoming page itself performs the cut. */
+@keyframes ray-turn-lift {
+  0% {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    transform: translateY(7svh);
+  }
+  68% {
+    clip-path: polygon(0 12%, 100% 2%, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: none;
+  }
+}
+
+@keyframes ray-turn-settle {
+  from {
+    transform: none;
+    filter: brightness(1);
+  }
+  to {
+    transform: translateY(-2svh) scale(1.025);
+    filter: brightness(0.72);
+  }
+}
+
+/* Home is the reverse turn: the current print lifts away, uncovering home. */
+:root[data-ray-turn='return']::view-transition-old(root) {
+  z-index: 1;
+  animation-name: ray-turn-lift;
+  animation-direction: reverse;
+}
+
+:root[data-ray-turn='return']::view-transition-new(root) {
+  z-index: 0;
+  animation-name: ray-turn-settle;
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ray-turn]::view-transition-group(ray-header),
+  :root[data-ray-turn]::view-transition-old(ray-header),
+  :root[data-ray-turn]::view-transition-new(ray-header),
+  :root[data-ray-turn]::view-transition-group(root),
+  :root[data-ray-turn]::view-transition-old(root),
+  :root[data-ray-turn]::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}

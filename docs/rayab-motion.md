@@ -30,27 +30,21 @@ A tiny parser-time check starts a dark cover before the server-rendered site can
 **Footer · Press.** The original wordmark appears as a fine plate, a single ribbon of olive transfer ink rolls through its letters, and the solid ink follows behind. The last frame is the untouched black wordmark, with no loop or permanent ghost. The observer fires once when the logo enters the viewport. Both surfaces retain their static original SVGs under reduced motion.
 
 
-## Film Splice: navigation
+## Page Turn: navigation
 
-Contact Print holds its developed picture and original wordmark briefly before the
-transfer. The entrance still starts before the portfolio paints. There is no
-progress counter or artificial wait for asset downloads, and Skip and Escape are
-available throughout the animation.
+The actual destination lifts across the outgoing page as one tilted sheet, then
+settles flat. Going home uses the reverse motion. The half-second cut is a
+continuation of the visit, not another title sequence. No circles, title cards,
+duplicated art, or loading holds. Contact Print is unchanged.
 
-Film Splice takes the two sides of a 35 mm editorial splice as its structure:
-the previous page is a receding monochrome frame, the destination is an
-incoming print with its own index, and a brief lime registration line makes the
-cut legible. It uses Rayab's original mark, existing work imagery and graphite
-rather than a stock transition asset or new shader. On a ready route, the cut
-takes about 0.9 seconds; a bounded cover prevents a network wait from trapping
-the visitor. Reduced motion, same-page anchors, browser history, external links
-and native open-in-new-tab gestures keep their ordinary behavior. Ibadan's
-standalone entry owns its own story transition, so the two introductions never
-stack.
+[Image Layer Animations with Clip-Path](https://tympanus.net/codrops/2023/10/31/image-layer-animations-with-clip-path/)
+informed the geometry: intersect a lean diagonal with a single depth cue.
+[Ciel Rose](https://tympanus.net/codrops/2025/04/07/case-study-ciel-rose/) prioritizes
+the work itself during navigation, so this reveal contains only real pages.
+[MDN's same-document View Transition guidance](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition)
+informs snapshot timing and the bypass when browser support is absent.
 
-Design references: [Design Embraced on Codrops](https://tympanus.net/codrops/2024/03/21/case-study-design-embraced-portfolio-2024/)
-for a continuous stage across routes, [The Lookback on Codrops](https://tympanus.net/codrops/2026/03/03/the-lookback-a-digital-capsule-for-better-off-studios-creative-past/)
-for a transition tied to the content, [Awwwards' performance guide](https://www.awwwards.org/brainfood-mobile-performance-vol3.pdf#page=34)
-for continuity without an indefinite network gate, and
-[Pinterest's film-title collection](https://guide.pinterest.com/design/movie-with-title/)
-for the graphic hierarchy and rhythm of the brief title card.
+The outgoing view stays in place until Next commits the destination or the
+short network budget expires. Escape hands off immediately. Reduced motion,
+anchors, browser history and modifier clicks retain normal behavior. Ibadan
+keeps its own story entrance, independent of global navigation.

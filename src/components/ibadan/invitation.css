@@ -1,260 +1,129 @@
 .ibadan-invitation {
-  --field-paper: #f5e5cd;
-  --field-accent: #e1b584;
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(220px, 0.86fr) minmax(0, 1.4fr);
-  align-items: center;
-  gap: 0 clamp(30px, 7vw, 120px);
-  padding: clamp(42px, 7vw, 104px) 5vw;
-  background: #171419;
-  color: var(--field-paper);
-}
-.ibadan-invitation-masthead {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #f5e5cd4d;
-  padding-top: 14px;
-  margin-bottom: 28px;
-  color: #e0c7b1;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-}
-.ibadan-invitation .eyebrow {
-  color: var(--field-accent);
-  font-size: 10px;
-}
-.ibadan-invitation h2 {
-  font-size: clamp(78px, 13vw, 190px);
-  font-weight: 400;
-  line-height: 0.88;
-  text-transform: none;
-  letter-spacing: -0.09em;
-  margin: 18px 0 20px;
-}
-.ibadan-invitation h2 span,
-.ibadan-invitation em {
-  color: var(--field-accent);
-}
-.ibadan-invitation .ibadan-invitation-deck {
-  color: var(--field-paper);
-  font-size: clamp(22px, 3.25vw, 48px);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  margin: 0 0 15px;
-}
-.ibadan-invitation em {
-  font-family: var(--font-kyoto);
-}
-.ibadan-invitation p {
-  margin: 0;
-  max-width: 38ch;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #d8c7b8;
-}
-.ibadan-invitation-note {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 13px;
-  margin-top: 28px;
-  color: #e0c7b1;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-}
-.ibadan-invitation-atlas {
-  min-width: 0;
-  border: 1px solid #f5e5cd4d;
-  background: #211a21;
-}
-.ibadan-invitation-chart {
-  isolation: isolate;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 800/540;
-  background: radial-gradient(ellipse at 55% 50%, #493236, #231a22 67%);
-}
-.ibadan-invitation-chart svg,
-.ibadan-invitation-world {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  pointer-events: none;
-}
-.ibadan-invitation-chart svg {
-  z-index: 1;
-}
-.ibadan-invitation-contours {
-  fill: none;
-  stroke: #e0ae8b;
-  stroke-width: 1;
-  opacity: 0.35;
-}
-.ibadan-invitation-route {
-  fill: none;
-  stroke: #ffe8c5;
-  stroke-width: 2;
-  stroke-dasharray: 4 7;
-}
-.ibadan-invitation-world {
-  inset: 1% 16% auto;
-  width: 68%;
-  height: 93%;
-  object-fit: contain;
-  mix-blend-mode: screen;
-  animation: ibadan-atlas-study 0.42s ease both;
-}
-@keyframes ibadan-atlas-study {
-  from {
-    opacity: 0.25;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 0.8;
-    transform: scale(1);
-  }
-}
-.ibadan-invitation-chart-label,
-.ibadan-invitation-compass {
-  position: absolute;
-  z-index: 2;
-  color: #ffe3c7;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  pointer-events: none;
-}
-.ibadan-invitation-chart-label {
-  left: 13px;
-  bottom: 15px;
-}
-.ibadan-invitation-compass {
-  top: 14px;
-  right: 15px;
-  text-align: center;
-  line-height: 1.3;
-}
-.ibadan-invitation-pin {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  width: max(44px, 4.4vw);
-  height: max(44px, 4.4vw);
-  max-width: 64px;
-  max-height: 64px;
+  isolation: isolate;
+  min-height: clamp(510px, 70vw, 845px);
   display: grid;
-  place-items: center;
-  border: 1px solid #ffe4cc;
-  border-radius: 50%;
-  color: #ffe4cc;
-  background: #221924;
-  font-size: 11px;
-  letter-spacing: 0.09em;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-.ibadan-invitation-pin:hover,
-.ibadan-invitation-pin[aria-pressed='true'] {
-  color: #211924;
-  background: #ffdfb6;
-  box-shadow: 0 0 0 5px #ffdfb655;
-}
-.ibadan-invitation-card {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 15px;
-  align-items: end;
-  padding: clamp(14px, 2vw, 26px);
-  border-top: 1px solid #f5e5cd4d;
-}
-.ibadan-invitation-card h3 {
-  margin: 6px 0;
-  color: #fff0df;
-  font-size: clamp(20px, 2vw, 30px);
-  font-weight: 400;
-  letter-spacing: -0.045em;
-}
-.ibadan-invitation-card p {
-  font-size: 13px;
-  min-height: 40px;
-}
-.ibadan-invitation-enter {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 9px 12px;
-  border: 1px solid #ffdfb699;
-  color: #ffe5c9;
-  font-size: 12px;
+  padding: clamp(25px, 6vw, 95px);
+  background: #21161a;
+  color: #fff1df;
 }
-.ibadan-invitation-enter:hover {
-  background: #ffdfb6;
-  color: #211924;
-}
-.ibadan-invitation-enter > span {
-  font-size: 20px;
-}
-.ibadan-invitation-veil {
-  position: fixed;
+.ibadan-invitation-still {
+  position: absolute;
   inset: 0;
-  z-index: 190;
-  background: #18131e;
-  display: grid;
-  place-items: center;
-  animation: ibadan-portal-open 0.42s cubic-bezier(0.7, 0, 0.2, 1) both;
+  z-index: -2;
 }
-@keyframes ibadan-portal-open {
-  from {
-    clip-path: circle(0 at 50% 65%);
-  }
-  to {
-    clip-path: circle(150vmax at 50% 65%);
-  }
+.ibadan-invitation-still img {
+  object-fit: cover;
+  object-position: 42% center;
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.23, 1);
 }
-@media (max-width: 980px) {
-  .ibadan-invitation-card {
-    grid-template-columns: 1fr;
-  }
-  .ibadan-invitation-enter {
-    justify-self: start;
-  }
+.ibadan-invitation:hover .ibadan-invitation-still img {
+  transform: scale(1.025);
 }
-@media (max-width: 720px) {
+.ibadan-invitation::after {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #21131b00 28%, #23141bb0 57%, #1c1219d0),
+    linear-gradient(0deg, #201218a0, transparent 45%);
+}
+.ibadan-invitation-still > span,
+.ibadan-invitation-copy > span {
+  font:
+    10px/1.35 var(--font-machina),
+    ui-monospace,
+    monospace;
+  color: #ffe0b7;
+  letter-spacing: 0.13em;
+}
+.ibadan-invitation-still > span {
+  position: absolute;
+  left: clamp(15px, 3vw, 50px);
+  bottom: clamp(18px, 3vw, 48px);
+  z-index: 2;
+}
+.ibadan-invitation-copy {
+  justify-self: end;
+  width: min(60%, 850px);
+}
+.ibadan-invitation-copy h2 {
+  margin: 12px 0 18px;
+  font:
+    400 clamp(61px, 9.7vw, 171px) / 0.82 var(--font-montreal),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.082em;
+  color: #fff0df;
+}
+.ibadan-invitation-copy h2 em {
+  font:
+    italic 0.94em/.92 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  color: #ffd3a6;
+}
+.ibadan-invitation-copy p {
+  font:
+    400 clamp(15px, 1.4vw, 20px) / 1.45 var(--font-montreal),
+    system-ui,
+    sans-serif;
+  max-width: 360px;
+  color: #ffe8d6;
+}
+.ibadan-invitation-copy a {
+  margin-top: 20px;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 23px;
+  padding: 0 14px;
+  border: 1px solid #e9c3a3aa;
+  background: #251920a0;
+  color: #ffe6cc;
+  text-decoration: none;
+  font:
+    11px/1.2 var(--font-machina),
+    ui-monospace,
+    monospace;
+}
+.ibadan-invitation-copy a:hover {
+  background: #ecd0b0;
+  color: #1d131b;
+}
+.ibadan-invitation-copy a:focus-visible {
+  outline: 2px solid #ffd1a3;
+  outline-offset: 4px;
+}
+@media (max-width: 690px) {
   .ibadan-invitation {
-    grid-template-columns: 1fr;
-    padding: 38px 20px;
+    min-height: 560px;
+    align-items: end;
+    padding: 22px 18px 50px;
   }
-  .ibadan-invitation-masthead {
-    font-size: 8px;
+  .ibadan-invitation::after {
+    background: linear-gradient(0deg, #1d1217 0%, #24161adc 31%, transparent 71%);
   }
-  .ibadan-invitation h2 {
-    font-size: clamp(74px, 24vw, 120px);
+  .ibadan-invitation-still img {
+    object-position: 30% center;
   }
-  .ibadan-invitation-note {
-    margin: 18px 0 25px;
+  .ibadan-invitation-copy {
+    justify-self: start;
+    width: 100%;
   }
-  .ibadan-invitation-card p {
-    min-height: auto;
-  }
-  .ibadan-invitation-enter {
-    justify-self: stretch;
+  .ibadan-invitation-copy h2 {
+    font-size: clamp(62px, 15vw, 101px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ibadan-invitation *,
-  .ibadan-invitation *::after {
-    transition: none !important;
-    animation: none !important;
+  .ibadan-invitation-still img {
+    transition: none;
   }
-  .ibadan-invitation-world {
-    opacity: 0.8;
+  .ibadan-invitation:hover .ibadan-invitation-still img {
+    transform: none;
   }
 }
