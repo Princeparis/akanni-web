@@ -626,7 +626,7 @@
     justify-self: start;
   }
   .ibf-hero .ibf-image {
-    --film-object-position: 31% center;
+    --film-object-position: 18% center;
   }
   .ibf-hero::after {
     background:
