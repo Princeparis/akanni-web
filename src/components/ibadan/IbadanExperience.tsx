@@ -7,7 +7,7 @@ import { ibadanActs, ibadanChapters, ibadanEdition, ibadanSources } from '@/data
 import { BrandMark } from '@/components/Brand'
 import { IbadanThreshold } from './IbadanThreshold'
 import { IbadanAudio } from './ibadan-audio'
-import type { IbadanScene } from './ibadan-scene'
+import type { IbadanScene, InspectionStatus } from './ibadan-scene'
 import { useIbadanFullscreen } from './use-ibadan-fullscreen'
 import { useIbadanNarration } from './use-ibadan-narration'
 import { ibadanGallery } from '@/data/ibadan-gallery'
@@ -70,6 +70,7 @@ export default function IbadanExperience() {
     [chapter, setChapter] = useState(0),
     [view, setView] = useState(-1)
   const [inspecting, setInspecting] = useState(false)
+  const [inspectionStatus, setInspectionStatus] = useState<InspectionStatus>('loading')
   const [loadStage, setLoadStage] = useState(0)
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
@@ -98,9 +99,25 @@ export default function IbadanExperience() {
   const started = phase !== 'cover'
 
   useEffect(() => {
-    if (sessionStorage.getItem('ibadan-enter-from-home') !== 'true') return
-    sessionStorage.removeItem('ibadan-enter-from-home')
+    const chapterId = new URLSearchParams(window.location.search).get('chapter')
+    const selected = ibadanChapters.findIndex((item) => item.id === chapterId)
+    let fromHome = false
+    try {
+      fromHome = sessionStorage.getItem('ibadan-enter-from-home') === 'true'
+      sessionStorage.removeItem('ibadan-enter-from-home')
+    } catch {
+      // A valid chapter link works even if browser storage is unavailable.
+    }
+    if (!fromHome && selected < 0) return
+    if (selected >= 0) {
+      active.current = selected
+      setChapter(selected)
+      setPreview(selected)
+      setExpandedAct(ibadanChapters[selected].act)
+      scene.current?.setChapter(selected)
+    }
     entered.current = true
+    scene.current?.setEntered(true)
     soundWanted.current = false
     setSoundPreference(false)
     setPhase(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'story' : 'opening')
@@ -207,7 +224,9 @@ export default function IbadanExperience() {
     [paused, reader, panel, ready],
   )
   useEffect(() => scene.current?.setVisible(!reader), [reader, ready])
-  useEffect(() => scene.current?.setInspection(inspecting), [inspecting, ready])
+  useEffect(() => {
+    scene.current?.setInspection(inspecting, setInspectionStatus)
+  }, [inspecting, ready])
   useEffect(() => {
     scene.current?.setView(perspective?.focus || 'place')
   }, [perspective, ready])
@@ -512,37 +531,88 @@ export default function IbadanExperience() {
                 <span>{current.locations[0].name}</span>
                 <span>Interpretive cityscape / Not a measured reconstruction</span>
               </div>
-              <div className="ibadan-exhibit-label">
-                <span className="ibadan-eyebrow">
-                  Field study / {String(chapter + 1).padStart(2, '0')}
-                </span>
-                <strong>{exhibit.subject}</strong>
-                <span>{exhibit.medium}</span>
-                <button onClick={() => setInspecting(true)}>
-                  Inspect the model <span aria-hidden="true">↗</span>
-                </button>
-              </div>
+              {!inspecting && (
+                <div className="ibadan-field-controls" aria-label="Explore the cityscape">
+                  <div className="ibadan-field-orbit">
+                    <span>Drag the city to look around</span>
+                    <div>
+                      <button
+                        onClick={() => scene.current?.rotate(-0.48)}
+                        aria-label="Turn city left"
+                      >
+                        ←
+                      </button>
+                      <button onClick={() => scene.current?.reset()}>Recenter</button>
+                      <button
+                        onClick={() => scene.current?.rotate(0.48)}
+                        aria-label="Turn city right"
+                      >
+                        →
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    className="ibadan-field-object"
+                    onClick={() => {
+                      setInspectionStatus('loading')
+                      setInspecting(true)
+                    }}
+                  >
+                    <Image
+                      src={`/ibadan/posters/${exhibit.sculpture}.webp`}
+                      alt=""
+                      width={64}
+                      height={64}
+                      unoptimized
+                    />
+                    <span>
+                      <small>Inspect the model</small>
+                      <strong>{exhibit.subject}</strong>
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              )}
               {inspecting && (
                 <section className="ibadan-inspection" aria-label="Model inspection">
                   <span className="ibadan-eyebrow">A closer look</span>
                   <h2>{exhibit.subject}</h2>
                   <p>{exhibit.note}</p>
-                  <div className="ibadan-inspect-controls">
-                    <button
-                      onClick={() => scene.current?.rotate(-Math.PI / 6)}
-                      aria-label="Rotate model left"
-                    >
-                      ↶
-                    </button>
-                    <span>Drag to turn</span>
-                    <button
-                      onClick={() => scene.current?.rotate(Math.PI / 6)}
-                      aria-label="Rotate model right"
-                    >
-                      ↷
-                    </button>
-                    <button onClick={() => scene.current?.reset()}>Reset view</button>
-                  </div>
+                  {inspectionStatus !== 'ready' && (
+                    <p className="ibadan-inspection-status" role="status">
+                      {inspectionStatus === 'loading'
+                        ? 'Loading this portrait study…'
+                        : 'The rotating model is unavailable. The illustrated study and its sources remain available.'}
+                    </p>
+                  )}
+                  {inspectionStatus !== 'ready' && (
+                    <Image
+                      className="ibadan-inspection-poster"
+                      src={`/ibadan/posters/${exhibit.sculpture}.webp`}
+                      alt=""
+                      width={192}
+                      height={192}
+                      unoptimized
+                    />
+                  )}
+                  {inspectionStatus === 'ready' && (
+                    <div className="ibadan-inspect-controls">
+                      <button
+                        onClick={() => scene.current?.rotate(-Math.PI / 6)}
+                        aria-label="Rotate model left"
+                      >
+                        ↶
+                      </button>
+                      <span>Drag to turn</span>
+                      <button
+                        onClick={() => scene.current?.rotate(Math.PI / 6)}
+                        aria-label="Rotate model right"
+                      >
+                        ↷
+                      </button>
+                      <button onClick={() => scene.current?.reset()}>Reset view</button>
+                    </div>
+                  )}
                   <button className="ibadan-inspect-close" onClick={() => setInspecting(false)}>
                     Back to the story <span aria-hidden="true">↗</span>
                   </button>
@@ -603,9 +673,6 @@ export default function IbadanExperience() {
                   )}
                 </div>
               </section>
-              <span className="ibadan-read-cue" aria-hidden="true">
-                Scroll the story ↓
-              </span>
             </>
           )}
           <nav className="ibadan-timeline" aria-label="Historical timeline">
@@ -670,6 +737,9 @@ export default function IbadanExperience() {
                 chapter === ibadanChapters.length - 1 ? 'Restart the journey' : 'Next chapter'
               }
             >
+              <span className="ibadan-next-label">
+                {chapter === ibadanChapters.length - 1 ? 'Restart' : 'Next chapter'}
+              </span>
               {chapter === ibadanChapters.length - 1 ? '↺' : '→'}
             </button>
             <button

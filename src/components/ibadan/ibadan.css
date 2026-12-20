@@ -2024,3 +2024,151 @@
     font-size: clamp(55px, 20vh, 100px);
   }
 }
+
+/* The city is a separate playable layer; leave background exposed for dragging. */
+.ibadan-field-controls {
+  position: absolute;
+  right: 4vw;
+  bottom: clamp(158px, 20vh, 210px);
+  z-index: 5;
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  max-width: min(37vw, 325px);
+}
+.ibadan-field-orbit {
+  display: grid;
+  justify-items: end;
+  color: #fff0df;
+  gap: 5px;
+}
+.ibadan-field-orbit > span {
+  color: #fff0df;
+  text-shadow:
+    0 1px 3px #170f1b,
+    0 1px 8px #170f1b;
+  font-size: 11px;
+}
+.ibadan-field-orbit > div {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #f6cca877;
+}
+.ibadan-field-orbit button {
+  background: #251b28e8;
+  color: #ffe6cf;
+  padding: 0 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 11px;
+}
+.ibadan-field-orbit button + button {
+  border-left: 1px solid #f6cca877;
+}
+.ibadan-field-orbit button:focus-visible,
+.ibadan-field-object:focus-visible {
+  outline: 2px solid #fff0df;
+  outline-offset: -3px;
+}
+.ibadan-field-orbit button:hover,
+.ibadan-field-object:hover {
+  background: #56384e;
+}
+.ibadan-field-object {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 54px;
+  padding: 5px 9px 5px 5px;
+  border: 1px solid #f6cca877;
+  text-align: left;
+  background: #251b28ee;
+  color: #fff0df;
+}
+.ibadan-field-object img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  background: #3e2839;
+}
+.ibadan-field-object small,
+.ibadan-field-object strong {
+  display: block;
+}
+.ibadan-field-object small {
+  color: #ffdab1;
+  font-size: 9px;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.ibadan-field-object strong {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.ibadan-next-label {
+  padding-right: 0.65em;
+  font-size: 11px;
+  white-space: nowrap;
+}
+@media (max-width: 760px), (max-width: 1000px) and (orientation: portrait) {
+  .ibadan-field-controls {
+    top: auto;
+    right: 20px;
+    bottom: 51.5%;
+    left: 20px;
+    max-width: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    justify-items: stretch;
+    gap: 8px;
+  }
+  .ibadan-field-orbit {
+    justify-items: start;
+  }
+  .ibadan-field-orbit > span {
+    font-size: 11px;
+  }
+  .ibadan-field-object {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 46px;
+    padding: 5px 8px;
+    justify-self: end;
+  }
+  .ibadan-field-object img {
+    display: none;
+  }
+  .ibadan-field-object small {
+    font-size: 10px;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .ibadan-field-object strong {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .ibadan-field-controls {
+    bottom: 62px;
+    gap: 5px;
+  }
+  .ibadan-field-orbit > span {
+    display: none;
+  }
+}
+.ibadan-inspection .ibadan-inspection-status {
+  color: #ffdec3;
+}
+.ibadan-inspection-poster {
+  width: min(100px, 20vh);
+  height: auto;
+  margin: 4px 0;
+  object-fit: contain;
+}

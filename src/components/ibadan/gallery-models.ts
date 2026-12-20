@@ -6,10 +6,10 @@ export type GalleryLibrary = ReturnType<typeof createGalleryLibrary>
 
 // Detailed source surfaces for particle sampling. These meshes are never displayed
 // as solid sculptures. Portrait data is CC0-derived; other modelling is original.
-export function createGalleryLibrary(heads: {
-  woman: THREE.BufferGeometry
-  man: THREE.BufferGeometry
-}) {
+export function createGalleryLibrary(
+  initialHeads: Partial<Record<'woman' | 'man', THREE.BufferGeometry>> = {},
+) {
+  const heads = { ...initialHeads }
   const textures: THREE.Texture[] = []
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
@@ -85,7 +85,7 @@ export function createGalleryLibrary(heads: {
     [glass, '#a7c6ba'],
   ] as const)
     material.userData.particleColor = color
-  const geometries = new Set<THREE.BufferGeometry>([heads.woman, heads.man])
+  const geometries = new Set<THREE.BufferGeometry>(Object.values(heads))
   const mesh = (
     group: THREE.Group,
     geo: THREE.BufferGeometry,
@@ -274,7 +274,9 @@ export function createGalleryLibrary(heads: {
     const g = new THREE.Group()
     plinth(g, 1.12)
     cloth(g, feminine)
-    mesh(g, feminine ? heads.woman : heads.man, bronze).userData.portrait = true
+    const portrait = heads[feminine ? 'woman' : 'man']
+    if (!portrait) throw new Error('Portrait geometry unavailable')
+    mesh(g, portrait, bronze).userData.portrait = true
     // Inset metallic eyes retain the anatomical eyelids of the source mesh.
     for (const side of [-1, 1]) {
       const eye = sphere(
@@ -654,6 +656,10 @@ export function createGalleryLibrary(heads: {
   }
   const cache = new Map<IbadanSculpture, THREE.Group>()
   return {
+    setPortrait(kind: 'woman' | 'man', geometry: THREE.BufferGeometry) {
+      heads[kind] = geometry
+      geometries.add(geometry)
+    },
     get(type: IbadanSculpture) {
       if (cache.has(type)) return cache.get(type)!
       const builders = {

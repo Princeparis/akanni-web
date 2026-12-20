@@ -13,11 +13,6 @@ export async function createIbadanScene(
   onProgress: (stage: 2 | 3) => void,
 ) {
   const loader = new GLTFLoader()
-  const models = await Promise.all([
-    loader.loadAsync('/ibadan/models/iyalode-study.glb'),
-    loader.loadAsync('/ibadan/models/commander-study.glb'),
-  ])
-  onProgress(2)
   const head = (root: THREE.Object3D) => {
     let geometry: THREE.BufferGeometry | undefined
     root.traverse((child) => {
@@ -30,7 +25,26 @@ export async function createIbadanScene(
     if (!geometry) throw new Error('Portrait model has no geometry')
     return geometry
   }
-  const sources = createGalleryLibrary({ woman: head(models[0].scene), man: head(models[1].scene) })
+  const sources = createGalleryLibrary()
+  const portraits: Partial<Record<'woman' | 'man', Promise<void>>> = {}
+  const loadPortrait = (kind: 'woman' | 'man') => {
+    if (!portraits[kind]) {
+      const name = kind === 'woman' ? 'iyalode' : 'commander'
+      portraits[kind] = loader
+        .loadAsync(`/ibadan/models/${name}-study.glb`)
+        .then(({ scene }) => {
+          const geometry = head(scene)
+          if (disposed) geometry.dispose()
+          else sources.setPortrait(kind, geometry)
+        })
+        .catch((error: unknown) => {
+          delete portraits[kind]
+          throw error
+        })
+    }
+    return portraits[kind]!
+  }
+  onProgress(2)
   const mobile = host.clientWidth < 760
   const particleCount = mobile ? 65000 : 120000
   const clouds = new Map<IbadanSculpture, ReturnType<typeof createParticleCloud>>()
@@ -101,7 +115,7 @@ export async function createIbadanScene(
   canvas.setAttribute('role', 'img')
   canvas.setAttribute(
     'aria-label',
-    'Interpretive three-dimensional cityscape. Open model inspection to rotate the chapter’s historical study.',
+    'Interpretive three-dimensional cityscape. Drag to look around or use the city controls.',
   )
   host.appendChild(canvas)
   host.dataset.renderer = 'particles'
@@ -131,10 +145,11 @@ export async function createIbadanScene(
     cameraTravel = 1,
     cityWaypoint = 0,
     cityFrom = 0,
-    cityTravel = 1
-  let current = library.get('iyalode'),
+    cityTravel = 1,
+    inspectionRequest = 0
+  const empty = new THREE.Group()
+  let current = empty,
     outgoing: THREE.Group | null = null
-  scene.add(current)
   let dragging: { x: number; y: number } | null = null
   const cameraPosition = new THREE.Vector3(0, 2.6, 11)
   const cameraTarget = new THREE.Vector3(0, 1.75, 0)
@@ -144,6 +159,7 @@ export async function createIbadanScene(
     toTarget = cameraTarget.clone()
   const narrow = () => host.clientWidth < 760 || host.clientHeight > host.clientWidth
   const pose = () => {
+    if (current === empty) return
     const portrait = narrow()
     const shortPhone = portrait && host.clientHeight < 700
     const bounds = new THREE.Box3().setFromObject(current)
@@ -229,7 +245,7 @@ export async function createIbadanScene(
     host.dataset.moving = String(
       progress < 1 || cameraTravel < 1 || Math.abs(turn - targetTurn) > 0.001,
     )
-    library.opacity(current, reduced ? 1 : 0.25 + 0.75 * ease)
+    if (current !== empty) library.opacity(current, reduced ? 1 : 0.25 + 0.75 * ease)
     if (outgoing) library.opacity(outgoing, 1 - ease)
     renderer.clear()
     if (inspection) renderer.render(scene, camera)
@@ -251,13 +267,11 @@ export async function createIbadanScene(
     previous = 0
     if (!disposed && !lost && visible && !document.hidden) frame = requestAnimationFrame(draw)
   }
-  const show = () => {
-    const next = library.get(
-      entered ? ibadanGallery[ibadanChapters[chapter].id].sculpture : 'iyalode',
-    )
+  const show = (type: IbadanSculpture) => {
+    const next = library.get(type)
     if (current !== next) {
       finish()
-      outgoing = current
+      outgoing = current === empty ? null : current
       current = next
       current.position.set(0, 0, 0)
       current.rotation.set(0, targetTurn, 0)
@@ -284,6 +298,11 @@ export async function createIbadanScene(
   }
   const observer = new ResizeObserver(resize)
   observer.observe(host)
+  const adjustTurn = (delta: number) => {
+    targetTurn = inspection
+      ? targetTurn + delta
+      : THREE.MathUtils.clamp(targetTurn + delta, -1.75, 1.75)
+  }
   const down = (event: PointerEvent) => {
     if (event.button !== 0) return
     dragging = { x: event.clientX, y: event.clientY }
@@ -291,7 +310,7 @@ export async function createIbadanScene(
   }
   const move = (event: PointerEvent) => {
     if (!dragging) return
-    targetTurn += (event.clientX - dragging.x) * 0.009
+    adjustTurn((event.clientX - dragging.x) * 0.007)
     dragging = { x: event.clientX, y: event.clientY }
     host.dataset.turned = String(targetTurn.toFixed(2))
     wake()
@@ -322,7 +341,7 @@ export async function createIbadanScene(
     setEntered(value: boolean) {
       if (entered === value) return
       entered = value
-      show()
+      wake()
     },
     setChapter(index: number) {
       if (chapter === index) return
@@ -333,9 +352,10 @@ export async function createIbadanScene(
       focus = 'place'
       targetTurn = -0.2
       inspection = false
+      inspectionRequest++
       host.dataset.scene = ibadanChapters[index].id
       host.dataset.view = focus
-      show()
+      wake()
     },
     setView(value: IbadanFocus) {
       if (focus === value) return
@@ -345,18 +365,45 @@ export async function createIbadanScene(
       reframe()
       wake()
     },
-    setInspection(value: boolean) {
-      inspection = value
-      reframe()
-      wake()
+    setInspection(value: boolean, onStatus: (status: InspectionStatus) => void) {
+      const request = ++inspectionRequest
+      if (!value) {
+        inspection = false
+        targetTurn = focus === 'routes' ? -0.65 : focus === 'people' ? 0.08 : -0.2
+        wake()
+        return
+      }
+      const type = ibadanGallery[ibadanChapters[chapter].id].sculpture
+      const portrait =
+        type === 'iyalode' ? 'woman' : type === 'commander' || type === 'writer' ? 'man' : null
+      const activate = () => {
+        if (disposed || request !== inspectionRequest) return
+        try {
+          show(type)
+          inspection = true
+          onStatus('ready')
+        } catch {
+          inspection = false
+          onStatus('unavailable')
+        }
+      }
+      if (portrait) {
+        onStatus('loading')
+        void loadPortrait(portrait)
+          .then(activate)
+          .catch(() => {
+            if (!disposed && request === inspectionRequest) onStatus('unavailable')
+          })
+      } else activate()
     },
     rotate(delta: number) {
-      targetTurn += delta
+      adjustTurn(delta)
       host.dataset.turned = String(targetTurn.toFixed(2))
       wake()
     },
     reset() {
-      targetTurn = -0.2
+      targetTurn = focus === 'routes' ? -0.65 : focus === 'people' ? 0.08 : -0.2
+      host.dataset.turned = String(targetTurn.toFixed(2))
       wake()
     },
     setReduced(value: boolean) {
@@ -403,4 +450,5 @@ export async function createIbadanScene(
     },
   }
 }
+export type InspectionStatus = 'loading' | 'ready' | 'unavailable'
 export type IbadanScene = Awaited<ReturnType<typeof createIbadanScene>>

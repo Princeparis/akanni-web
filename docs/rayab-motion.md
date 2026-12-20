@@ -1,9 +1,9 @@
 # Rayab: Contact Print
 
-The first pass put the Rayab icon inside a generic construction grid. This version treats the first visit as a short title sequence about the work and its maker. It uses the untouched brand vectors, the same portrait as the live homepage hero, and two existing project images (FXApp and Pulsate). The palette is paper, ink and the existing lime accent.
+The first pass put the Rayab icon inside a generic construction grid. This version treats the first visit as a short title sequence about the work and its maker. It uses the untouched brand vectors, the same portrait as the live homepage hero, and two existing project images (FXApp and Pulsate). The palette now starts with the portfolio’s graphite surface, warm off-white lettering and its existing lime accent. The warm paper in the first release was a photography reference, but the light-to-dark jump made the introduction feel like a separate site. The print treatment now comes from registration, grain, crop and exposure instead of the sheet color. The original logo stays untouched; Neue Machina handles the small labels, and Neue Montreal italic echoes the editorial captions of the portfolio.
 
-- **Feed:** two small prints move into the off-white stock while the portrait develops from a tight monochrome crop. The paper and image are balanced horizontally on desktop and stacked on portrait phones.
-- **Register:** the original wordmark first prints slightly out of register, then sharpens into its exact silhouette across the paper and image. The type changes ink against the surface, not by altering the logo curves.
+- **Feed:** two small prints move onto graphite contact stock while the portrait develops from a tight monochrome crop. The paper and image are balanced horizontally on desktop and stacked on portrait phones.
+- **Register:** the original wordmark first prints slightly out of register, then sharpens into its exact silhouette across the paper and image. The lime registration pass fades back to a clean, off-white impression without altering the logo curves.
 - **Transfer:** color returns through the portrait, the editorial layers dissolve and the underlying page begins before the transition ends. It is not a geometric wipe.
 - **Echo:** the header icon makes a short index movement and the footer gets a slower press pass.
 
@@ -16,6 +16,12 @@ The first pass put the Rayab icon inside a generic construction grid. This versi
 - [Movie titles on Pinterest](https://guide.pinterest.com/design/movie-with-title/): build a title-card hierarchy first; treat motion as the cut between compositions.
 
 No new external requests, dependency, video, WebGL, or simulated loading progress. The optional portfolio images already exist on the site, and the photo request is shared with the hero. A missing image does not delay access. The sequence finishes in about 1.68 seconds, with a 1.95-second fallback, and never replays on internal navigation. Deep links, standalone experiences (including Ibadan), reduced motion, and JavaScript-disabled visits bypass it. Skip and Escape return focus to main content.
+
+## First paint
+
+A tiny parser-time check starts a dark cover before the server-rendered site can paint. Hydration carries that state into the animated plate. The site is revealed only during the exit, and is not interactive underneath the intro. If React misses the short first-paint budget, the cover releases and the animation does not pop up late. No JavaScript, session replays, deep links, standalone experiences and reduced motion never opt in.
+
+[Meet Your Legend](https://tympanus.net/codrops/2025/07/17/designing-momentum-the-story-behind-meet-your-legend/) carries the same brand shape from prelude into headlines; [24/7 Artists](https://tympanus.net/codrops/2025/04/16/case-study-24-7-artists/) uses a dark opening that feels like an extension of the site rather than a utility screen. Rayab borrows those principles, not their effects.
 
 ## SVG choreography
 

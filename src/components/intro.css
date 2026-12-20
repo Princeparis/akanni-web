@@ -1,7 +1,7 @@
 .ray-intro {
-  --ray-paper: #eeecdf;
-  --ray-ink: #171814;
-  --ray-lime: #dfff45;
+  --ray-paper: var(--paper, #0b0b0b);
+  --ray-ink: var(--ink, #f7f6ed);
+  --ray-lime: var(--blue, #d9fe62);
   --ray-lens: cubic-bezier(0.21, 0.73, 0.25, 1);
   --ray-drop: cubic-bezier(0.55, 0.03, 0.12, 0.97);
   --ray-margin: clamp(18px, 4.4vw, 76px);
@@ -10,8 +10,8 @@
   z-index: 1000;
   overflow: clip;
   isolation: isolate;
-  color: var(--ray-paper);
-  background: #111511;
+  color: var(--ray-ink);
+  background: var(--ray-paper);
   animation: ray-contact-clear 0.55s 1.12s ease-out both;
 }
 
@@ -26,8 +26,9 @@
   position: absolute;
   inset: 0 34% 0 0;
   background:
-    radial-gradient(ellipse at 21% 105%, #99978260, transparent 55%),
-    linear-gradient(111deg, #f3f0e4, var(--ray-paper) 70%, #cbc9b9);
+    radial-gradient(ellipse at 14% 100%, #2c30204d, transparent 62%),
+    linear-gradient(115deg, var(--ray-paper), #121310 72%, #1a1b16);
+  border-inline-end: 1px solid #f7f6ed25;
   animation: ray-stock-pass 0.7s 0.96s var(--ray-drop) both;
 }
 
@@ -36,7 +37,7 @@
   position: absolute;
   inset: 0 0 0 34%;
   overflow: hidden;
-  background: #1f2825;
+  background: #171a16;
   clip-path: inset(0);
   animation: ray-aperture 1.66s var(--ray-lens) both;
 }
@@ -53,7 +54,7 @@
   animation: ray-optical-pull 1.7s var(--ray-lens) both;
 }
 .ray-contact-positive {
-  filter: saturate(0.74) contrast(1.05);
+  filter: saturate(0.7) brightness(0.9) contrast(1.05);
   animation:
     ray-optical-pull 1.7s var(--ray-lens) both,
     ray-develop 0.6s 0.55s var(--ray-drop) both;
@@ -63,8 +64,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #16181283, transparent 44%),
-    linear-gradient(0deg, #0b100ab0, transparent 42%);
+    linear-gradient(90deg, #0b0b0ba0, transparent 54%),
+    linear-gradient(0deg, #0b0b0bd6, transparent 55%);
 }
 
 .ray-contact-lockup {
@@ -78,7 +79,7 @@
 .ray-contact-id,
 .ray-intro-skip {
   font:
-    700 clamp(8px, 0.76vw, 12px) / 1.25 var(--font-machina),
+    700 clamp(9px, 0.76vw, 12px) / 1.25 var(--font-machina),
     sans-serif;
   letter-spacing: 0.115em;
 }
@@ -98,11 +99,11 @@
     ray-film-caption 0.26s 1.07s ease-out forwards;
 }
 .ray-contact-credit em {
-  font-family: var(--font-kyoto), serif;
+  font-family: var(--font-montreal), sans-serif;
   letter-spacing: 0;
   font-size: clamp(14px, 2.7vw, 38px);
   line-height: 1;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 .ray-contact-note {
@@ -113,9 +114,8 @@
 }
 .ray-contact-type {
   display: grid;
-  mix-blend-mode: difference;
   animation: ray-title-depart 0.52s 1.05s var(--ray-drop) both;
-  color: #f5f2e4;
+  color: var(--ray-ink);
 }
 .ray-contact-wordmark,
 .ray-contact-echo {
@@ -127,7 +127,7 @@
   --brand-accent: currentColor;
 }
 .ray-contact-echo {
-  color: #dfff45;
+  color: var(--ray-lime);
   animation: ray-misregister 0.69s 0.07s var(--ray-lens) both;
 }
 .ray-contact-wordmark {
@@ -147,7 +147,7 @@
 .ray-intro-mark {
   width: 35px;
   height: 35px;
-  --brand-accent: #718508;
+  --brand-accent: var(--ray-lime);
 }
 
 .ray-contact-prints {
@@ -165,9 +165,9 @@
   flex-direction: column;
   padding: 5px 5px 6px;
   width: clamp(63px, 10vw, 160px);
-  border: 1px solid #191b1755;
-  background: #ebe8d7;
-  box-shadow: 0 10px 24px #1b1f1824;
+  border: 1px solid #f7f6ed40;
+  background: #171914;
+  box-shadow: 0 10px 24px #0008;
   color: var(--ray-ink);
   font:
     700 clamp(5px, 0.57vw, 9px) / 1.08 var(--font-machina),
@@ -204,7 +204,7 @@
   align-items: center;
   padding: 0 12px;
   color: #fff;
-  background: #101510;
+  background: var(--ray-paper);
   border: 1px solid #e0e2d86b;
   cursor: pointer;
   text-transform: uppercase;
@@ -349,6 +349,8 @@
 @media (max-width: 620px) and (orientation: portrait) {
   .ray-contact-stock {
     inset: 44% 0 0;
+    border-inline-end: 0;
+    border-block-start: 1px solid #f7f6ed25;
     animation-name: ray-mobile-stock;
   }
   .ray-contact-portrait {
@@ -360,7 +362,7 @@
     background-position: 51% 35%;
   }
   .ray-contact-portrait::after {
-    background: linear-gradient(0deg, #0b100ac4, transparent 33%);
+    background: linear-gradient(0deg, #0b0b0bce, transparent 44%);
   }
   .ray-contact-lockup {
     left: var(--ray-margin);
@@ -370,9 +372,6 @@
   .ray-contact-credit,
   .ray-contact-note {
     width: 100%;
-  }
-  .ray-contact-id {
-    color: var(--ray-paper);
   }
   .ray-intro-mark {
     --brand-accent: var(--ray-lime);

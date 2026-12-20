@@ -10,7 +10,7 @@ const contours = [
 ]
 const copy = [
   'Opening the atlas',
-  'Loading portrait studies',
+  'Loading the spatial edition',
   'Assembling the city',
   'The city is ready',
 ]

@@ -470,21 +470,29 @@ test('lost contexts retry cleanly and reduced motion produces stable spatial sce
   expect(await page.screenshot()).toEqual(before)
 })
 
-test('the homepage has a centred invitation and a transition into the experience', async ({
-  page,
-}) => {
+test('the homepage atlas previews moments and enters the chosen chapter', async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/')
+  const mapo = page.getByRole('button', { name: '1929: Civic life' })
+  await mapo.focus()
+  await page.keyboard.press('Enter')
+  await expect(mapo).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { name: 'A hall above the city' })).toBeVisible()
   const invitation = page.getByRole('link', { name: 'Enter the Ibadan story', exact: false })
-  await invitation.scrollIntoViewIfNeeded()
-  const box = (await invitation.boundingBox())!
-  expect(Math.abs(box.x + box.width / 2 - 720)).toBeLessThan(2)
+  await expect(invitation).toHaveAttribute('href', '/ibadan?chapter=mapo')
   await invitation.click()
   await expect(page.locator('.ibadan-invitation-veil')).toBeVisible()
-  await expect(page).toHaveURL('/ibadan')
+  await expect(page).toHaveURL(/\/ibadan\?chapter=mapo$/)
   await expect(page.locator('main')).toHaveClass(/phase-story/)
-  await expect(page.locator('.ibadan-stage')).toHaveAttribute('data-renderer', 'particles')
+  await expect(page.locator('main')).toHaveAttribute('data-chapter', 'mapo')
+  const stage = page.locator('.ibadan-stage')
+  await expect(stage).toHaveAttribute('data-renderer', 'particles')
+  await page.getByRole('button', { name: 'Turn city right' }).click()
+  await expect(stage).toHaveAttribute('data-turned', '0.28')
+  await page.getByRole('button', { name: 'Recenter' }).click()
+  await expect(stage).toHaveAttribute('data-turned', '-0.20')
+  await expect(page.getByRole('button', { name: /Inspect the model Mapo Hall/ })).toBeVisible()
 })
 
 test('touch scrolling reaches the global menu footer while Lenis keeps the underlying page still', async ({
@@ -580,64 +588,63 @@ test('the eighteen-stop timeline and phone scrubber travel directly through the 
   await expect(page.locator('main')).toHaveAttribute('data-chapter', 'state')
 })
 
-test('a model download failure keeps the complete reading journey available', async ({ page }) => {
+test('a portrait download failure keeps the city and complete text edition available', async ({
+  page,
+}) => {
   await page.route('**/ibadan/models/*.glb', (route) => route.abort())
-  await page.goto('/ibadan')
-  await page.getByRole('button', { name: 'Enter the story', exact: true }).click()
-  await expect(page.getByRole('article', { name: 'Text edition' })).toBeVisible()
+  await page.goto('/ibadan?chapter=efunsetan')
+  await expect(page.locator('main')).toHaveAttribute('data-chapter', 'efunsetan')
+  await expect(page.locator('main')).toHaveClass(/phase-story/)
+  await page.getByRole('button', { name: /Inspect the model/ }).click()
+  await expect(
+    page.getByRole('status').filter({ hasText: 'The rotating model is unavailable' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Back to the story' }).click()
   await episode(page, 'mapo')
+  await page.getByRole('button', { name: 'Open text edition' }).click()
   await expect(page.getByRole('article', { name: 'Text edition' })).toContainText('1929')
 })
 
-test('atlas waits for assets, then gives way to a populated city', async ({ page }) => {
+test('the city is playable before the visitor requests a portrait study', async ({ page }) => {
+  let requests = 0
   let release!: () => void
   const hold = new Promise<void>((resolve) => {
     release = resolve
   })
   await page.route('**/ibadan/models/*.glb', async (route) => {
+    requests++
     await hold
     await route.continue()
   })
-  await page.goto('/ibadan')
-  await page.getByRole('button', { name: 'Entry atmosphere' }).click()
-  await page.getByRole('button', { name: 'Enter the story', exact: true }).click()
   try {
-    const opening = page.locator('.ibadan-threshold')
-    await expect(opening).toBeVisible()
-    await expect(opening.getByRole('status')).toContainText('Loading portrait studies')
-    await expect(page.locator('main')).toHaveAttribute('data-ready', 'false')
-    await expect(opening.getByRole('button', { name: 'Read without 3D' })).toBeInViewport()
+    await page.goto('/ibadan?chapter=efunsetan')
+    await expect(page.locator('main')).toHaveClass(/phase-story/)
+    await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
+    const stage = page.locator('.ibadan-stage')
+    await expect(stage).toHaveAttribute('data-environment', 'hillside-city')
+    expect(Number(await stage.getAttribute('data-buildings'))).toBeGreaterThan(300)
+    expect(requests).toBe(0)
+    await expect(page.locator('#ibadan-chapter-title')).toBeFocused()
+    await page.getByRole('button', { name: /Inspect the model/ }).click()
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Loading this portrait study' }),
+    ).toBeVisible()
+    await expect.poll(() => requests).toBe(1)
+    release()
+    await expect(page.getByRole('button', { name: 'Rotate model left' })).toBeVisible()
   } finally {
     release()
   }
-  await expect(page.locator('main')).toHaveClass(/phase-story/)
-  await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
-  const stage = page.locator('.ibadan-stage')
-  await expect(stage).toHaveAttribute('data-environment', 'hillside-city')
-  expect(Number(await stage.getAttribute('data-buildings'))).toBeGreaterThan(300)
-  await expect(page.locator('#ibadan-chapter-title')).toBeFocused()
 })
 
-test('a visitor can leave a stalled atlas opening for the text edition', async ({ page }) => {
-  let release!: () => void
-  const hold = new Promise<void>((resolve) => {
-    release = resolve
-  })
-  await page.route('**/ibadan/models/*.glb', async (route) => {
-    await hold
-    await route.abort()
-  })
+test('a visitor can leave the atlas opening for the text edition', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/ibadan')
   await page.getByRole('button', { name: 'Entry atmosphere' }).click()
   await page.getByRole('button', { name: 'Enter the story', exact: true }).click()
-  try {
-    const opening = page.locator('.ibadan-threshold')
-    await expect(opening).toBeVisible()
-    await opening.getByRole('button', { name: 'Read without 3D' }).click()
-    await expect(page.getByRole('article', { name: 'Text edition' })).toBeVisible()
-    await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
-  } finally {
-    release()
-  }
+  const opening = page.locator('.ibadan-threshold')
+  await expect(opening).toBeVisible()
+  await opening.getByRole('button', { name: 'Read without 3D' }).click()
+  await expect(page.getByRole('article', { name: 'Text edition' })).toBeVisible()
+  await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
 })

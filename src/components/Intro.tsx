@@ -13,10 +13,9 @@ import {
 import { usePathname } from 'next/navigation'
 import { useLenis } from 'lenis/react'
 import { BrandMark, BrandWordmark } from './Brand'
-import { isStandaloneExperience } from './site-routes'
+import { INTRO_ATTRIBUTE, INTRO_STORAGE_KEY } from './intro-bootstrap'
 import './intro.css'
 
-const STORAGE_KEY = 'akanni-intro-seen'
 const IntroContext = createContext(true)
 export const useIntroReady = () => useContext(IntroContext)
 
@@ -124,7 +123,12 @@ export default function Intro({ children }: { children: ReactNode }) {
   const lenis = useLenis()
   const [introPath, setIntroPath] = useState<string | null>(null)
   const [revealing, setRevealing] = useState(false)
-  const reveal = useCallback(() => setRevealing(true), [])
+  const reveal = useCallback(() => {
+    const root = document.documentElement
+    if (root.getAttribute(INTRO_ATTRIBUTE) !== 'playing') return
+    root.setAttribute(INTRO_ATTRIBUTE, 'revealing')
+    setRevealing(true)
+  }, [])
   const checked = useRef(false)
   const moveFocus = useRef(false)
   const active = introPath === pathname
@@ -132,34 +136,33 @@ export default function Intro({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     if (checked.current) return
     checked.current = true
-    if (
-      isStandaloneExperience(pathname) ||
-      location.hash ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
+    const root = document.documentElement
+    // If hydration arrived after the first-paint budget, don't pop a loader
+    // over content the visitor can already see.
+    if (root.getAttribute(INTRO_ATTRIBUTE) !== 'primed') return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.removeAttribute(INTRO_ATTRIBUTE)
       return
+    }
+    root.setAttribute(INTRO_ATTRIBUTE, 'playing')
     try {
-      if (sessionStorage.getItem(STORAGE_KEY)) return
-      sessionStorage.setItem(STORAGE_KEY, 'true')
+      sessionStorage.setItem(INTRO_STORAGE_KEY, 'true')
     } catch {
-      // Storage is optional. The document guard still prevents a replay on route changes.
+      // The document guard prevents replays when storage is unavailable.
     }
     setIntroPath(pathname)
   }, [pathname])
 
   const finish = useCallback((focus = false) => {
+    document.documentElement.removeAttribute(INTRO_ATTRIBUTE)
     moveFocus.current = focus
     setIntroPath(null)
   }, [])
 
   useLayoutEffect(() => {
     if (active) {
-      const root = document.documentElement
-      const previousOverflow = root.style.overflow
-      root.style.overflow = 'hidden'
       lenis?.stop()
       return () => {
-        root.style.overflow = previousOverflow
         lenis?.start()
       }
     }
@@ -172,6 +175,10 @@ export default function Intro({ children }: { children: ReactNode }) {
       }
     }
   }, [active, lenis])
+
+  useLayoutEffect(() => {
+    if (introPath && introPath !== pathname) finish()
+  }, [finish, introPath, pathname])
 
   return (
     <IntroContext.Provider value={!active || revealing}>

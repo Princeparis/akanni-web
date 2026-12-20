@@ -195,9 +195,14 @@ export function createIbadanCity(mobile: boolean) {
       const sway = Math.sin(travel * 0.67) * 6
       const z = entered ? 19 - travel * 2.65 : 30
       const x = entered ? roadX(z + 3) - 6 + sway : 5
-      position.set(x + pan * 1.25, entered ? 7.1 + Math.sin(travel * 0.43) * 2.45 : 11.6, z)
+      position.set(
+        x + Math.sin(pan) * (isPortrait ? 4.3 : 6.5),
+        entered ? 7.1 + Math.sin(travel * 0.43) * 2.45 : 11.6,
+        z - Math.abs(1 - Math.cos(pan)) * 2.2,
+      )
       const lookZ = z - (focus === 'people' ? 16 : 24)
-      const lookX = x + (isPortrait ? 4.6 : 3.3) + (focus === 'routes' ? 3.6 : 0)
+      const lookX =
+        x + (isPortrait ? 4.6 : 3.3) + (focus === 'routes' ? 3.6 : 0) + Math.sin(pan) * 2
       target.set(lookX, 0.95 + (isPortrait ? 0.9 : 0), lookZ)
       camera.position.copy(position)
       camera.lookAt(target)

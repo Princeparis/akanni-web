@@ -41,6 +41,66 @@ test('the Rayab sequence releases the page and does not replay within the sessio
   expect(errors).toEqual([])
 })
 
+test('a cold visit is covered before the application scripts hydrate', async ({ page }) => {
+  let releaseScripts = () => {}
+  const holdScripts = new Promise<void>((resolve) => {
+    releaseScripts = resolve
+  })
+  await page.route('**/_next/static/**/*.js*', async (route) => {
+    await holdScripts
+    await route.continue()
+  })
+  try {
+    await page.goto('/', { waitUntil: 'commit' })
+    await expect(page.locator('html')).toHaveAttribute('data-ray-intro', 'primed', {
+      timeout: 1200,
+    })
+    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 1200 })
+    await expect(page.getByTestId('brand-intro')).toHaveCount(0)
+  } finally {
+    releaseScripts()
+  }
+  await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
+  await expect(page.locator('html')).not.toHaveAttribute('data-ray-intro', /.+/)
+})
+
+test('blocked hydration releases the cover without a late intro', async ({ page }) => {
+  let releaseScripts = () => {}
+  const holdScripts = new Promise<void>((resolve) => {
+    releaseScripts = resolve
+  })
+  await page.route('**/_next/static/**/*.js*', async (route) => {
+    await holdScripts
+    await route.continue()
+  })
+  try {
+    await page.goto('/', { waitUntil: 'commit' })
+    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 1200 })
+    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
+    await expect(page.getByTestId('brand-intro')).toHaveCount(0)
+  } finally {
+    releaseScripts()
+  }
+  await page.waitForLoadState('load')
+  await expect(page.locator('.ray-header-brand')).toHaveAttribute('data-ray-ready', 'true')
+  await expect(page.getByTestId('brand-intro')).toHaveCount(0)
+})
+
+test('JavaScript disabled leaves the portfolio visible', async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    baseURL: test.info().project.use.baseURL,
+  })
+  try {
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
+    await expect(page.getByTestId('brand-intro')).toHaveCount(0)
+  } finally {
+    await context.close()
+  }
+})
+
 test('keyboard users can skip, and the focus returns to content', async ({ page }) => {
   await extendIntroForInput(page)
   await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })

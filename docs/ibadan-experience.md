@@ -1,16 +1,16 @@
 # Ibadan: A City Made and Remade
 
-A full-viewport Next.js experience at `/ibadan`, organised as six acts and eighteen chronological chapters. The history and source register come from the [owner's supplied brief](research/ibadan-history-brief.md). The visible medium is the original particle style, with detailed surface-based models replacing the earlier generic human volumes.
+A full-viewport Next.js experience at `/ibadan`, organised as six acts and eighteen chronological chapters. The history and source register come from the [owner's supplied brief](research/ibadan-history-brief.md). The visible world is an interpretive 3D hillside city, with detailed surface-based particle models for individual object and portrait studies.
 
 ## Experience
 
-The homepage invitation and direct entry share a large centred Ibadan wordmark and an interpretive particle portrait. The homepage transition goes directly into the story. Direct entry offers atmosphere, a text edition and user-initiated browser fullscreen; the experience always fills the viewport even without the native fullscreen API.
+The homepage invitation pairs an editorial wordmark with a four-stop atlas. Choosing a stop previews its study and changes the chapter link. That link enters the selected story directly; the standalone cover offers atmosphere, a text edition and user-initiated browser fullscreen. The experience fills the viewport even without the native fullscreen API.
 
 Each chapter has a dominant date, a clear reading column and a separate object display. An eighteen-stop timeline exposes the complete chronology. Visitors can jump by date, use previous/next or arrow keys, open the six-act index, and scrub the mobile timeline. Index and source drawers scroll natively, independently of Lenis. The existing global menu's wheel/touch scrolling fix remains intact.
 
 The gallery has fourteen detailed particle models: talking drum, carried vessel, commander portrait, blade, open book, Efunsetan portrait, document, steam locomotive, Mapo Hall, television receiver, composite artist, Cocoa House/cocoa pod, modern civic grouping and water/vessel. The models are sampled by triangle area, with extra density on facial surfaces. Only point sprites write visible colour; an invisible depth pass keeps far-side particles from showing through faces. Presentation plinths are excluded. The camera does not continually orbit. Objects enter/leave directionally; reduced motion composes them immediately. Visitors can drag to turn an object or use inspect/rotate/reset controls.
 
-On desktop, narrative and object occupy separate columns. On phones the model appears above the story. Native scrolling keeps longer narratives and all viewpoint/source actions available on short screens. The source panel, people panel and complete text edition remain available without 3D or audio.
+On desktop, the story and city controls sit in distinct areas of the stage. On phones the city and its controls sit above the reading panel. Native scrolling keeps longer narratives and all viewpoint/source actions available on short screens. The source panel, people panel and complete text edition remain available without 3D or audio.
 
 ## Models and history
 
@@ -26,12 +26,30 @@ See [the 3D research and production decisions](research/ibadan-3d-direction.md),
 
 Atmosphere is original Web Audio synthesis, available after an explicit gesture, independently mutable, suspended when hidden and disposed on exit. Optional narration is the browser's modern Speech Synthesis reading, preferring an installed Nigerian English voice, followed by other available African English voices. Device availability and pronunciation vary. The transcript is always available; no prerecorded or archival African narration is claimed. Earlier testing of a free speech service was blocked by the cloud proxy, so no generated recording is shipped.
 
-The renderer uses bounded pixel ratios, normal-based particle shading and a four-cloud buffer cache. It renders on demand, stops when hidden or replaced by the text edition, and disposes resources on leaving. Graphics creation, lost-context and model-download failures preserve the complete text journey and a retry option. Fullscreen denial never blocks entry.
+The renderer uses bounded pixel ratios, normal-based particle shading and a four-cloud buffer cache. It renders on demand, stops when hidden or replaced by the text edition, and disposes resources on leaving. Graphics creation and lost-context failures preserve the complete text journey and retry option. Optional portrait files load only on inspection; a failed portrait retains the illustrated study, city, and reader. Fullscreen denial never blocks entry.
 
-The ten playground projects, contact delivery, email templates and the homepage project section are unchanged by this revision.
+The ten playground projects, contact delivery, email templates and the homepage selected-work section are unchanged by this revision.
 
 ## Spatial atlas redesign
 
 The normal spatial edition now moves one camera through a continuous, interpretive hillside cityscape. Terrain, clustered rooflines and a route provide visual scale across all six acts. This is a designed landscape, not a historically measured geographic or architectural reconstruction. Historical claims, timelines, source panels and the text edition retain the original data. The fourteen detailed particle models are presented on demand in **Inspect the model**, where the existing rotation and focus controls remain available.
 
 The shared Atlas opening replaces the homepage title-only transition and the particle loading label. Its milestones follow module/asset/scene readiness; it has a direct text alternative rather than asking visitors to wait indefinitely. Reduced-motion users bypass the animated threshold. World rendering uses instancing, a smaller mobile geometry budget and the existing render-on-demand lifecycle.
+
+## Field Atlas interaction update
+
+The portfolio invitation is a responsive diagram of time, not geography. Its four
+keyboard- and touch-operable stops preview existing interpretation and link to a
+valid chapter, which opens quietly even when no portfolio session is present.
+The dedicated spatial edition exposes drag, turn and recenter for the city itself;
+the study image and title make entering its inspection mode a distinct action.
+All 18 chapters, the source notes and the standalone reader remain available.
+The diagram and city are interpretive, not surveyed geography.
+
+References used for interaction and composition, not copied assets:
+
+- [Codrops / San Rita](https://tympanus.net/codrops/2026/03/24/digital-craft-wild-soul-building-san-ritas-topographic-web-experience/): contour-led discovery, meaningful drag and a low-weight entry layer.
+- [Codrops / The Spark](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/): establish the story and action before technical spectacle.
+- [Awwwards / Mouthful of Dust](https://www.awwwards.com/sites/mouthful-of-dust): a historical subject presented as a cinematic world with multiple perspectives.
+- [Awwwards / Resn VanMoof case study](https://assets.awwwards.com/awards/gallery/2020/10/resn-vanmoof.pdf#page=9): separate the dominant scene from short, explicit interaction prompts.
+- [University of Ibadan repository](https://repository.ui.edu.ng/server/api/core/bitstreams/d80ebce0-0b05-4f93-bad1-621157fd1acf/content#page=26): context for the conventional 1829 date and early settlement around hills and valleys. The experience's evidence panel remains the canonical, qualified historical account.
