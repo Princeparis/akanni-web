@@ -75,7 +75,9 @@ test('mobile chapter, actions and transport fit at 320px', async ({ browser }) =
   await page.goto(test.info().project.use.baseURL + '/ibadan?chapter=wntv', {
     waitUntil: 'domcontentloaded',
   })
-  await expect(page.getByRole('button', { name: /Follow the signal/ })).toBeVisible()
+  await expect(
+    page.locator('.ida-sights').getByRole('button', { name: /Follow the signal/ }),
+  ).toBeVisible()
   await page
     .locator('.ida-sights')
     .getByRole('button', { name: /Follow the signal/ })
