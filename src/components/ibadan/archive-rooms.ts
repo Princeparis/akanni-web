@@ -126,7 +126,7 @@ export const rooms: Record<IbadanForm, Room> = {
     accent: '#ffc682',
     sights: [
       shot('Look from above', [0, 2.3, 0], [13, 13, 20]),
-      shot('Look out from the hall', [0, 0.55, 7], [0, 4.6, -2.4]),
+      shot('Look out from the hall', [0, 0.55, 7], [0, 4.6, -0.1]),
       shot('Read the streets below', [5, 0.65, 4], [12, 7, 17]),
     ],
   },

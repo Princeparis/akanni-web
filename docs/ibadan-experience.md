@@ -1,5 +1,7 @@
 # Ibadan: A City Made and Remade
 
+The current route is the [Living Archive replacement](#the-living-archive-replacement). The earlier spatial atlas is documented below for technical history, not exposed as a second experience.
+
 A full-viewport Next.js experience at `/ibadan`, organised as six acts and eighteen chronological chapters. The history and source register come from the [owner's supplied brief](research/ibadan-history-brief.md). The visible world is an interpretive 3D hillside city, with detailed surface-based particle models for individual object and portrait studies.
 
 ## Experience
