@@ -782,7 +782,7 @@
     min-height: 64px;
     gap: 8px;
     margin-top: auto;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
     padding: 0 12px;
   }
   .ida-transport > button {
@@ -796,7 +796,7 @@
     gap: 1px;
   }
   .ida-act-track button {
-    min-width: min(12vw, 44px);
+    min-width: clamp(30px, calc((100vw - 144px) / 6), 44px);
   }
   .ida-view-label {
     left: 16px;

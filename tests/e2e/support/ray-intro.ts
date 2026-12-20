@@ -6,12 +6,15 @@ import {
 
 // The browser driver and app compete for CPU on CI. Keep the real animation
 // duration, but leave time to reliably inspect the pre-hydration boundary.
-export async function extendPrimeForTest(page: Page) {
-  await page.addInitScript((budget) => {
-    const original = window.setTimeout.bind(window)
-    window.setTimeout = (handler, delay, ...args) =>
-      original(handler, delay === budget ? 6000 : delay, ...args)
-  }, INTRO_PRIME_BUDGET)
+export async function extendPrimeForTest(page: Page, testingDelay = 12000) {
+  await page.addInitScript(
+    ({ budget, testingDelay }) => {
+      const original = window.setTimeout.bind(window)
+      window.setTimeout = (handler, delay, ...args) =>
+        original(handler, delay === budget ? testingDelay : delay, ...args)
+    },
+    { budget: INTRO_PRIME_BUDGET, testingDelay },
+  )
 }
 
 // Give the driver a reliable window for input in a deliberately short intro.

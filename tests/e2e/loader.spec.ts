@@ -37,13 +37,16 @@ test('the Rayab sequence releases the page and does not replay within the sessio
   await page.locator('.footer-brand').scrollIntoViewIfNeeded()
   await expect(page.locator('.footer-brand')).toHaveAttribute('data-ray-signed', 'true')
   await expect(page.locator('.ray-footer-ink')).toHaveCSS('animation-name', 'ray-press-print')
-  await page.reload({ waitUntil: 'domcontentloaded' })
+  await page.reload({ waitUntil: 'commit' })
+  await expect(page.locator('.ray-header-stage')).toHaveAttribute('data-ray-impression', '1', {
+    timeout: 12000,
+  })
   await expect(intro).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
 test('a cold visit is covered before the application scripts hydrate', async ({ page }) => {
-  await extendPrimeForTest(page)
+  await extendPrimeForTest(page, 6000)
   let releaseScripts = () => {}
   const holdScripts = new Promise<void>((resolve) => {
     releaseScripts = resolve
@@ -67,7 +70,7 @@ test('a cold visit is covered before the application scripts hydrate', async ({ 
 })
 
 test('blocked hydration releases the cover without a late intro', async ({ page }) => {
-  await extendPrimeForTest(page)
+  await extendPrimeForTest(page, 6000)
   let releaseScripts = () => {}
   const holdScripts = new Promise<void>((resolve) => {
     releaseScripts = resolve

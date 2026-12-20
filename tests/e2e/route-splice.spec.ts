@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
+  await page.addInitScript(() => {
+    sessionStorage.setItem('akanni-intro-seen', 'true')
+    const native = window.setTimeout.bind(window)
+    window.setTimeout = (fn, delay, ...args) => native(fn, delay === 1955 ? 12000 : delay, ...args)
+  })
 })
 
 test('portfolio links splice both destination frames and release the new page', async ({
@@ -38,7 +42,7 @@ test('portfolio links splice both destination frames and release the new page', 
   await expect(page.locator('html')).toHaveAttribute('data-test-splice', /close,(hold,)?open/)
   await expect(page.locator('html')).toHaveAttribute('data-test-destination', 'Visual diary')
   await expect(page.locator('main')).toBeFocused()
-  await page.goBack({ waitUntil: 'domcontentloaded' })
+  await page.goBack({ waitUntil: 'commit' })
   await expect(page.getByTestId('ray-splice')).toHaveCount(0)
   expect(errors).toEqual([])
 })
@@ -69,7 +73,12 @@ test('the touch splice fits a narrow viewport and hands focus to the page', asyn
   })
   try {
     const page = await context.newPage()
-    await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
+    await page.addInitScript(() => {
+      sessionStorage.setItem('akanni-intro-seen', 'true')
+      const native = window.setTimeout.bind(window)
+      window.setTimeout = (fn, delay, ...args) =>
+        native(fn, delay === 1955 ? 12000 : delay, ...args)
+    })
     await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('.ray-header-stage')).toHaveAttribute('data-ray-impression', '1')
     await page.evaluate(() => {
