@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
 })
 
-test('the actual destination is revealed over the outgoing page', async ({ page }) => {
+test('the actual pages trade depth without a clipping mask', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/', { waitUntil: 'domcontentloaded' })
@@ -22,6 +22,10 @@ test('the actual destination is revealed over the outgoing page', async ({ page 
             document.documentElement,
             '::view-transition-new(root)',
           ).clipPath
+          document.documentElement.dataset.testDepth = getComputedStyle(
+            document.documentElement,
+            '::view-transition-old(root)',
+          ).animationName
           document.documentElement.dataset.testRoute = location.pathname
           document.documentElement.dataset.testAnimation = getComputedStyle(
             document.documentElement,
@@ -37,9 +41,10 @@ test('the actual destination is revealed over the outgoing page', async ({ page 
     .locator('a[href="/gallery"]')
     .click()
   await expect(page).toHaveURL(/\/gallery$/)
-  await expect(page.locator('html')).toHaveAttribute('data-test-animation', 'ray-turn-lift')
-  await expect(page.locator('html')).toHaveAttribute('data-test-clip', /^polygon/)
+  await expect(page.locator('html')).toHaveAttribute('data-test-animation', 'ray-depth-far')
+  await expect(page.locator('html')).toHaveAttribute('data-test-clip', 'none')
   await expect(page.locator('html')).toHaveAttribute('data-test-route', '/gallery')
+  await expect(page.locator('html')).toHaveAttribute('data-test-depth', 'ray-depth-near')
   await expect(page.locator('html')).not.toHaveAttribute('data-ray-turn')
   await expect(page.locator('main')).toBeFocused()
   await page.goBack({ waitUntil: 'commit' })

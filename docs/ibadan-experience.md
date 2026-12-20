@@ -73,3 +73,32 @@ The /ibadan route is now one scroll-led web film in five movements. The replacem
 Six original AI-assisted illustrations are included as compressed JPEGs. Foreground masks and CSS perspective layers move at independently bounded rates. This is cinematic 2.5D, not archaeological reconstruction or free-orbit 3D. The full story is static with reduced motion or no JavaScript, and never needs WebGL, autoplay, or recorded speech. The Mapo scene deliberately cuts between separate street-level and veranda illustrations; archival viewpoint links remain available, dated distinctly, and no archival photographs are embedded.
 
 Design references: [Mouthful of Dust](https://www.awwwards.com/sites/mouthful-of-dust) for allowing historical evidence to change a viewpoint, and [The Spark on Codrops](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/) for letting a recurring motif organize a scroll-driven film. No source photographs or site assets were copied into the artwork.
+
+## What the Hill Can See · Mapo 3D proof
+
+This preview replaces the film at /ibadan with a single, real-time Mapo Hall study.
+It does not claim to finish the complete 18-chapter 3D experience. There are
+three authored views in one continuous world: the approach at street level,
+the shaded veranda, and the city seen from the balustrade. The camera climbs
+the modeled stair rather than dissolving between cards. The shift from direct
+light to column shadows and then to distant dusty hills supports the story:
+a colonial civic building could dominate the view, but the view did not show
+the work of everyone below. No fictional eyewitness, modern statue, tower or
+costume is presented as documentary fact.
+
+The procedural architecture follows the raised terrace, deep portico and arched
+wings visible in the [front photograph](https://commons.wikimedia.org/wiki/File:Front_view_of_Mapo_hall,_Ibadan.jpg)
+and discussed in the [University of Greenwich repository's cooling study](https://gala.gre.ac.uk/id/eprint/36748/6/36748_ADEWUMI_Passive_cooling_consideration.pdf#page=4).
+The view outward is informed by the later records of [Duckworth](https://findingaids.library.northwestern.edu/repositories/4/archival_objects/639648)
+and [Pemberton](https://africa.si.edu/archives/object/sova-eepa-2014-003-ref3013).
+The 3D world is illustrative, not surveyed or a reconstruction of 1929. None
+of the archival photographs were copied into the site. [The Spark](https://tympanus.net/codrops/2026/01/09/the-spark-engineering-an-immersive-story-first-web-experience/)
+was a design reference for an authored camera journey, not a source of assets.
+
+The scene is built from original geometry and procedural textures, with baked
+static shadow updates, instanced roofs, atmospheric haze and a narrow layer of
+world-space dust. Camera beats can be selected by keyboard or touch. Reduced
+motion jumps to settled views and stops atmospheric animation; WebGL-disabled
+visits retain the copy, stills and source archive. The original 18 chapters
+are linked in one archive, including direct chapter query links and source
+records for non-featured chapters such as Cocoa House.

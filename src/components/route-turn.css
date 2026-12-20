@@ -1,93 +1,138 @@
-/* The real pages are the two layers. No card, logo, label, mandatory hold,
-   or extra surface between the site and its destination. */
+/*
+ * Depth Cut: the two browser-captured pages are near and far camera planes.
+ * Nothing is drawn on top of them except the separately registered header.
+ * The near plane leaves through depth; the next plane is there underneath
+ * from the first frame. No masks, solid-color wipes or synthetic page cards.
+ */
+:root[data-ray-turn] {
+  --ray-depth-run: 735ms;
+  --ray-depth-direction: -1;
+  --ray-depth-yaw: 1;
+}
+:root[data-ray-turn='return'] {
+  --ray-depth-direction: 1;
+}
 :root[data-ray-turn]::view-transition {
   pointer-events: none;
   z-index: 1000;
 }
-
-:root[data-ray-turn]::view-transition-group(root) {
-  animation-duration: 520ms;
+:root[data-ray-turn]::view-transition-group(root),
+:root[data-ray-turn]::view-transition-image-pair(root) {
+  animation-duration: var(--ray-depth-run);
 }
-
 :root[data-ray-turn]::view-transition-image-pair(root) {
   isolation: isolate;
 }
-
 :root[data-ray-turn]::view-transition-old(root),
 :root[data-ray-turn]::view-transition-new(root) {
   mix-blend-mode: normal;
   display: block;
-  animation-duration: 520ms;
-  animation-timing-function: cubic-bezier(0.69, 0.02, 0.23, 1);
+  animation-duration: var(--ray-depth-run);
   animation-fill-mode: both;
+  animation-timing-function: linear;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
 }
-
 :root[data-ray-turn]::view-transition-old(root) {
-  z-index: 0;
-  animation-name: ray-turn-settle;
-  transform-origin: 50% 72%;
-}
-
-:root[data-ray-turn]::view-transition-new(root) {
   z-index: 1;
-  animation-name: ray-turn-lift;
+  animation-name: ray-depth-near;
+  box-shadow: 18px 10px 48px #03020880;
+}
+:root[data-ray-turn]::view-transition-new(root) {
+  z-index: 0;
+  animation-name: ray-depth-far;
 }
 
-/* Keep navigation registered above the two pages. It should not appear twice
-   when both pages meet at the diagonal. */
+/* Both snapshots of an unchanged fixed header remain in one screen-space
+   registration. An absent header naturally exits when entering a standalone. */
 :root[data-ray-turn] .site-header {
   view-transition-name: ray-header;
 }
-
 :root[data-ray-turn]::view-transition-group(ray-header) {
   z-index: 2;
-  animation-duration: 520ms;
-  animation-timing-function: cubic-bezier(0.69, 0.02, 0.23, 1);
+  animation-duration: var(--ray-depth-run);
 }
-
 :root[data-ray-turn]::view-transition-old(ray-header),
 :root[data-ray-turn]::view-transition-new(ray-header) {
-  animation-duration: 280ms;
+  mix-blend-mode: normal;
+  animation-duration: 260ms;
 }
 
-/* Forward feels like lifting a print from the lower edge. The slight tilt
-   straightens as it lands; the incoming page itself performs the cut. */
-@keyframes ray-turn-lift {
+/*
+ * First recoil almost straight into Z, then carry the old page past the lens.
+ * The accelerating perspective, near-plane occlusion and opacity falloff make
+ * the handoff a two-layer camera move rather than a sliding clipping edge.
+ */
+@keyframes ray-depth-near {
   0% {
-    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-    transform: translateY(7svh);
+    transform: perspective(940px) translate3d(0, 0, 0) rotateY(0deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.31, 0, 0.62, 0.56);
   }
-  68% {
-    clip-path: polygon(0 12%, 100% 2%, 100% 100%, 0 100%);
+  23% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * 1.15vw), -0.65svh, 68px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -3deg));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.46, 0.12, 0.55, 0.94);
+  }
+  49% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * 29vw), -1.4svh, 126px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -15deg))
+      rotateX(calc(var(--ray-depth-yaw) * -2.8deg));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.28, 0.22, 0.54, 0.66);
+  }
+  73% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * 72vw), -1.8svh, 169px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -20deg))
+      rotateX(calc(var(--ray-depth-yaw) * -4.4deg));
+    opacity: 0.91;
+    animation-timing-function: cubic-bezier(0.22, 0.58, 0.4, 1);
   }
   100% {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-    transform: none;
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * 114vw), -2svh, 199px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -22deg))
+      rotateX(calc(var(--ray-depth-yaw) * -5deg));
+    opacity: 0;
   }
 }
 
-@keyframes ray-turn-settle {
-  from {
-    transform: none;
-    filter: brightness(1);
+/* The destination is overscanned while it is farther from the camera, so
+   there is no blank rim. Only transform and opacity animate; no filter
+   rasterizes the two full-screen surfaces each frame. */
+@keyframes ray-depth-far {
+  0% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * -2.8vw), 2.1svh, -98px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 5deg)) scale(1.23);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.55, 1);
   }
-  to {
-    transform: translateY(-2svh) scale(1.025);
-    filter: brightness(0.72);
+  32% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * -2.25vw), 1.55svh, -74px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 4deg)) scale(1.185);
+    animation-timing-function: cubic-bezier(0.28, 0.43, 0.49, 0.82);
+  }
+  69% {
+    transform: perspective(940px)
+      translate3d(calc(var(--ray-depth-direction) * -0.65vw), 0.37svh, -14px)
+      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 0.85deg)) scale(1.04);
+    animation-timing-function: cubic-bezier(0.22, 0.64, 0.34, 1);
+  }
+  100% {
+    transform: perspective(940px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
   }
 }
 
-/* Home is the reverse turn: the current print lifts away, uncovering home. */
-:root[data-ray-turn='return']::view-transition-old(root) {
-  z-index: 1;
-  animation-name: ray-turn-lift;
-  animation-direction: reverse;
-}
-
-:root[data-ray-turn='return']::view-transition-new(root) {
-  z-index: 0;
-  animation-name: ray-turn-settle;
-  animation-direction: reverse;
+@media (max-width: 650px) {
+  :root[data-ray-turn] {
+    --ray-depth-run: 680ms;
+    --ray-depth-yaw: 0.66;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

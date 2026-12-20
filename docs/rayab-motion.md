@@ -29,7 +29,6 @@ A tiny parser-time check starts a dark cover before the server-rendered site can
 
 **Footer · Press.** The original wordmark appears as a fine plate, a single ribbon of olive transfer ink rolls through its letters, and the solid ink follows behind. The last frame is the untouched black wordmark, with no loop or permanent ghost. The observer fires once when the logo enters the viewport. Both surfaces retain their static original SVGs under reduced motion.
 
-
 ## Page Turn: navigation
 
 The actual destination lifts across the outgoing page as one tilted sheet, then
@@ -48,3 +47,9 @@ The outgoing view stays in place until Next commits the destination or the
 short network budget expires. Escape hands off immediately. Reduced motion,
 anchors, browser history and modifier clicks retain normal behavior. The same
 turn links the portfolio and the Ibadan film; direct visits never play it.
+
+## Depth Cut
+
+A portfolio navigation now feels like a single camera moving between the actual outgoing and incoming routes. The browser captures the two page states through the View Transition API. The outgoing page moves closer in perspective before it accelerates past the lens; the next page already sits underneath, then comes to the focal plane as the near page dissolves. Both layers overscan the screen while in motion. The fixed header is registered separately, and the homeward handoff changes horizontal direction. This replaces the previous diagonal Page Turn reveal, with no clip path, circle, title card, logo overlay, raster upload, or new dependency. Only transform and opacity animate, keeping full-frame filters off the critical path.
+
+Motion references: [Podium’s motion case study](https://tympanus.net/codrops/2026/06/23/podium-building-a-website-where-running-becomes-storytelling/) for letting the existing content carry the cut, and [Emotion Agency](https://tympanus.net/codrops/2026/12/18/emotion-agency/) for page changes as a continuous camera move, not an inserted overlay. Browser semantics follow [Using the View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using). Reduced-motion, Escape, slow commits, and unsupported browsers retain the existing navigation fallbacks.

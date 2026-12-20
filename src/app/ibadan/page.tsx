@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
-import IbadanFilm from '@/components/ibadan/IbadanFilm'
+import MapoExperience from '@/components/ibadan/mapo/MapoExperience'
 
 export const metadata: Metadata = {
-  title: 'What a City Carries · Ibadan',
-  description:
-    'What a City Carries: a short cinematic web essay in five historical movements, by Rayab.',
+  title: 'What the Hill Can See · Ibadan',
+  description: 'A real-time 3D study of Mapo Hall, its veranda, and the city below.',
   robots: { index: false, follow: true },
 }
 
 export default function IbadanPage() {
-  return <IbadanFilm />
+  return <MapoExperience />
 }

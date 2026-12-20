@@ -1,0 +1,350 @@
+html:has(.mapo-film) {
+  scroll-padding-top: 0;
+}
+.mapo-film {
+  --mapo-paper: #fcf0df;
+  --mapo-warm: #efb77e;
+  --mapo-dim: #cbbba6;
+  --mapo-mono: var(--font-machina), ui-monospace, monospace;
+  color: var(--mapo-paper);
+  background: #241b16;
+}
+.mapo-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: max(690px, 100svh);
+  overflow: hidden;
+}
+.mapo-background,
+.mapo-canvas,
+.mapo-grade {
+  position: absolute;
+  inset: 0;
+}
+.mapo-background img {
+  object-fit: cover;
+  object-position: 58% 49%;
+  filter: brightness(0.79);
+}
+.mapo-canvas {
+  opacity: 0;
+  transition: opacity 0.72s ease;
+}
+.mapo-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mapo-film[data-mapo-webgl='live'] .mapo-canvas {
+  opacity: 1;
+}
+.mapo-grade {
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #16100de8 0%, #17110dbd 17%, #1c150e5e 42%, transparent 72%),
+    linear-gradient(0deg, #16100ff5 0%, #15110d68 15%, transparent 34%),
+    linear-gradient(180deg, #1a120fc7 0%, transparent 18%);
+}
+.mapo-mast,
+.mapo-navigation {
+  position: relative;
+  z-index: 2;
+  margin-inline: clamp(19px, 5.5vw, 92px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.mapo-mast {
+  padding: 23px 0;
+  border-bottom: 1px solid #f6e3c43e;
+}
+.mapo-mast p,
+.mapo-indicator,
+.mapo-logo span {
+  color: var(--mapo-dim);
+  font: 10px/1.25 var(--mapo-mono);
+  letter-spacing: 0.13em;
+}
+.mapo-mast p {
+  margin: 0;
+}
+.mapo-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+.mapo-logo svg {
+  width: 35px;
+  height: 35px;
+}
+.mapo-mast button,
+.mapo-next,
+.mapo-navigation button {
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+}
+.mapo-mast .mapo-archive {
+  padding: 10px 13px;
+  border: 1px solid #f5d4b262;
+  letter-spacing: 0.02em;
+  min-height: 44px;
+  font: 12px var(--mapo-mono);
+}
+.mapo-mast .mapo-archive:hover,
+.mapo-mast .mapo-archive:focus-visible {
+  background: #37291f;
+}
+.mapo-archive span {
+  margin-left: 6px;
+  color: var(--mapo-warm);
+}
+.mapo-scene-copy {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  align-self: center;
+  justify-self: start;
+  margin: 18px 0 28px clamp(19px, 7.1vw, 115px);
+  width: min(605px, 80vw);
+  animation: mapo-words 0.58s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes mapo-words {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.mapo-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 19px;
+  color: #f3d2a9;
+  font: 10px var(--mapo-mono);
+  letter-spacing: 0.16em;
+}
+.mapo-kicker span {
+  width: 17px;
+  height: 1px;
+  background: var(--mapo-warm);
+}
+.mapo-scene-copy h1,
+.mapo-scene-copy h2 {
+  margin: 0 0 22px;
+  font:
+    400 clamp(54px, 7.4vw, 117px) / 0.91 var(--font-montreal),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.078em;
+  word-spacing: 0.035em;
+  text-transform: none;
+  text-shadow: 0 4px 45px #1d140979;
+}
+.mapo-scene-copy h1 em,
+.mapo-scene-copy h2 em {
+  color: var(--mapo-warm);
+  font:
+    italic 0.91em/0.94 Georgia,
+    serif;
+  letter-spacing: -0.062em;
+}
+.mapo-narration {
+  margin: 0 0 23px;
+  max-width: 32ch;
+  color: #f4decb;
+  font:
+    400 clamp(14px, 1.2vw, 18px) / 1.51 var(--font-montreal),
+    system-ui,
+    sans-serif;
+  text-shadow: 0 1px 6px #1a0c05;
+}
+.mapo-scene-copy .mapo-next {
+  pointer-events: auto;
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  background: #e9c09a;
+  color: #26170e;
+  border: 1px solid #f4d3b6;
+  padding: 0 16px;
+  font: 700 13px var(--mapo-mono);
+  transition: background 0.2s ease;
+}
+.mapo-scene-copy .mapo-next:hover {
+  background: #ffe0be;
+}
+.mapo-navigation {
+  padding: 17px 0 20px;
+  border-top: 1px solid #f6e3c451;
+}
+.mapo-navigation nav {
+  display: flex;
+  gap: clamp(13px, 3vw, 50px);
+}
+.mapo-navigation button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mapo-dim);
+  font: 11px var(--mapo-mono);
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.mapo-navigation button[aria-current='step'] {
+  color: #ffdfb6;
+}
+.mapo-step-index {
+  opacity: 0.6;
+}
+.mapo-navigation button[aria-current='step'] .mapo-step-index {
+  opacity: 1;
+  color: var(--mapo-warm);
+}
+.mapo-navigation button:hover {
+  color: #fff;
+}
+.mapo-indicator {
+  text-align: right;
+  display: grid;
+  gap: 5px;
+  white-space: nowrap;
+}
+.mapo-indicator span:first-child {
+  color: var(--mapo-warm);
+}
+.mapo-folio {
+  position: fixed;
+  max-height: 85svh;
+  width: min(700px, calc(100% - 25px));
+  margin: auto;
+  padding: clamp(25px, 6vw, 63px);
+  background: #231a16;
+  color: var(--mapo-paper);
+  border: 1px solid #d3a77a80;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.mapo-folio::backdrop {
+  background: #100b08c9;
+}
+.mapo-folio h2 {
+  font:
+    400 clamp(43px, 8vw, 70px) / 1 var(--font-montreal),
+    sans-serif;
+  text-transform: none;
+  margin: 0 0 21px;
+  letter-spacing: -0.063em;
+}
+.mapo-folio h3 {
+  margin: 31px 0 16px;
+  font-size: 18px;
+}
+.mapo-folio p,
+.mapo-folio li {
+  font:
+    15px/1.56 system-ui,
+    sans-serif;
+  color: #edcdb4;
+}
+.mapo-folio ul {
+  padding-inline-start: 1.25em;
+}
+.mapo-folio a {
+  color: #ffcc98;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mapo-folio details {
+  padding: 11px 0;
+  border-bottom: 1px solid #f3c9a637;
+  scroll-margin: 12px;
+}
+.mapo-folio summary {
+  cursor: pointer;
+  line-height: 1.4;
+}
+.mapo-folio-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  min-width: 44px;
+  min-height: 44px;
+  color: #ffe4cc;
+  border: 1px solid #f3c9a66c;
+  background: #31211a;
+  font: 23px system-ui;
+  cursor: pointer;
+}
+.mapo-film :where(button, a, summary):focus-visible {
+  outline: 2px solid #ffd6a7;
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .mapo-stage {
+    min-height: max(620px, 100svh);
+  }
+  .mapo-mast {
+    padding: 16px 0 11px;
+  }
+  .mapo-mast p {
+    display: none;
+  }
+  .mapo-scene-copy {
+    align-self: end;
+    margin: 0 18px 20px;
+    width: calc(100% - 38px);
+  }
+  .mapo-background img {
+    object-position: 52% 38%;
+  }
+  .mapo-grade {
+    background:
+      linear-gradient(0deg, #18100ef7 0%, #1b1210e5 25%, #19110e7d 46%, transparent 69%),
+      linear-gradient(180deg, #1a120fc9, transparent 23%);
+  }
+  .mapo-kicker {
+    margin-bottom: 11px;
+  }
+  .mapo-scene-copy h1,
+  .mapo-scene-copy h2 {
+    margin-bottom: 13px;
+    font-size: clamp(46px, 11.3vw, 76px);
+    letter-spacing: -0.068em;
+  }
+  .mapo-narration {
+    margin-bottom: 14px;
+    line-height: 1.46;
+    max-width: 36ch;
+  }
+  .mapo-navigation {
+    padding: 5px 0 11px;
+    gap: 0;
+    display: block;
+  }
+  .mapo-navigation nav {
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .mapo-indicator {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapo-canvas,
+  .mapo-next {
+    transition: none;
+  }
+  .mapo-scene-copy {
+    animation: none;
+  }
+}

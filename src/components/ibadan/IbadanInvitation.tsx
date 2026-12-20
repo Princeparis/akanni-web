@@ -7,8 +7,8 @@ export default function IbadanInvitation() {
     <section className="ibadan-invitation" aria-labelledby="ibadan-invitation-title">
       <div className="ibadan-invitation-still">
         <Image
-          src="/ibadan/film/arrival.jpg"
-          alt="Interpretive illustration of a woman carrying a clay vessel towards a hillside settlement"
+          src="/ibadan/film/mapo-street.jpg"
+          alt="Interpretive illustration of Mapo Hall from street level"
           fill
           unoptimized
           sizes="100vw"
@@ -18,13 +18,13 @@ export default function IbadanInvitation() {
       <div className="ibadan-invitation-copy">
         <span>RAYAB / FIELD FILMS / ÌBÀDÀN</span>
         <h2 id="ibadan-invitation-title">
-          What a city
+          What the hill
           <br />
-          <em>carries.</em>
+          <em>can see.</em>
         </h2>
-        <p>An illustrated web film about the things, the work and the people that made Ibadan.</p>
+        <p>A real-time 3D study of Mapo Hall and the city it overlooks.</p>
         <Link href="/ibadan">
-          Watch the film <b aria-hidden="true">↗</b>
+          Enter the scene <b aria-hidden="true">↗</b>
         </Link>
       </div>
     </section>
