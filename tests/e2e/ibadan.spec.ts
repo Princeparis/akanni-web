@@ -588,3 +588,56 @@ test('a model download failure keeps the complete reading journey available', as
   await episode(page, 'mapo')
   await expect(page.getByRole('article', { name: 'Text edition' })).toContainText('1929')
 })
+
+test('atlas waits for assets, then gives way to a populated city', async ({ page }) => {
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/ibadan/models/*.glb', async (route) => {
+    await hold
+    await route.continue()
+  })
+  await page.goto('/ibadan')
+  await page.getByRole('button', { name: 'Entry atmosphere' }).click()
+  await page.getByRole('button', { name: 'Enter the story', exact: true }).click()
+  try {
+    const opening = page.locator('.ibadan-threshold')
+    await expect(opening).toBeVisible()
+    await expect(opening.getByRole('status')).toContainText('Loading portrait studies')
+    await expect(page.locator('main')).toHaveAttribute('data-ready', 'false')
+    await expect(opening.getByRole('button', { name: 'Read without 3D' })).toBeInViewport()
+  } finally {
+    release()
+  }
+  await expect(page.locator('main')).toHaveClass(/phase-story/)
+  await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
+  const stage = page.locator('.ibadan-stage')
+  await expect(stage).toHaveAttribute('data-environment', 'hillside-city')
+  expect(Number(await stage.getAttribute('data-buildings'))).toBeGreaterThan(300)
+  await expect(page.locator('#ibadan-chapter-title')).toBeFocused()
+})
+
+test('a visitor can leave a stalled atlas opening for the text edition', async ({ page }) => {
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/ibadan/models/*.glb', async (route) => {
+    await hold
+    await route.abort()
+  })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/ibadan')
+  await page.getByRole('button', { name: 'Entry atmosphere' }).click()
+  await page.getByRole('button', { name: 'Enter the story', exact: true }).click()
+  try {
+    const opening = page.locator('.ibadan-threshold')
+    await expect(opening).toBeVisible()
+    await opening.getByRole('button', { name: 'Read without 3D' }).click()
+    await expect(page.getByRole('article', { name: 'Text edition' })).toBeVisible()
+    await expect(page.locator('.ibadan-threshold')).toHaveCount(0)
+  } finally {
+    release()
+  }
+})

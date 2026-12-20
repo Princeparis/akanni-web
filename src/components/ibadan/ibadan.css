@@ -1835,3 +1835,192 @@
     display: none;
   }
 }
+
+/* The full-width landscape is the main stage. Object study is a separate mode. */
+.ibadan-app {
+  --ibadan-paper: #fff0df;
+  --ibadan-accent: #f1c498;
+  --ibadan-muted: #d2bfae;
+  --ibadan-sky: #312436;
+  --ibadan-horizon: #915448;
+  --ibadan-haze: #eaae81;
+  background: #17141e;
+}
+.ibadan-app[data-act='2'] {
+  --ibadan-sky: #302832;
+  --ibadan-horizon: #986153;
+  --ibadan-haze: #f5bf90;
+}
+.ibadan-app[data-act='3'] {
+  --ibadan-sky: #352433;
+  --ibadan-horizon: #a05a4e;
+  --ibadan-haze: #e6a477;
+}
+.ibadan-app[data-act='4'] {
+  --ibadan-sky: #253448;
+  --ibadan-horizon: #7d636f;
+  --ibadan-haze: #e3ac8f;
+}
+.ibadan-app[data-act='5'] {
+  --ibadan-sky: #253040;
+  --ibadan-horizon: #89596a;
+  --ibadan-haze: #f5b883;
+}
+.ibadan-app[data-act='6'] {
+  --ibadan-sky: #332639;
+  --ibadan-horizon: #98645e;
+  --ibadan-haze: #f1bd89;
+}
+.ibadan-app .ibadan-atmosphere {
+  background:
+    radial-gradient(ellipse at 72% 37%, var(--ibadan-haze), transparent 34%),
+    linear-gradient(
+      180deg,
+      var(--ibadan-sky) 2%,
+      var(--ibadan-horizon) 42%,
+      #2c2432 74%,
+      #16151e 100%
+    );
+}
+.ibadan-city-sun {
+  position: absolute;
+  top: 18%;
+  right: 25%;
+  width: clamp(52px, 10vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe4bd;
+  box-shadow: 0 0 55px #ffc58a91;
+  opacity: 0.88;
+}
+.ibadan-app .ibadan-atmosphere::after {
+  z-index: 1;
+  opacity: 0.15;
+  mix-blend-mode: soft-light;
+}
+.ibadan-app .ibadan-light {
+  background:
+    linear-gradient(
+      180deg,
+      #170f1bc4 0%,
+      transparent 21%,
+      transparent 37%,
+      #130f1a70 70%,
+      #15121b 100%
+    ),
+    linear-gradient(90deg, #15121be8, #15121b8c 34%, transparent 66%);
+}
+.ibadan-app.phase-cover .ibadan-light {
+  background: linear-gradient(180deg, #15121b91, transparent 20%, #15121b35 40%, #15121bf2 100%);
+}
+.ibadan-app .ibadan-cover {
+  justify-content: center;
+  background: transparent;
+  padding-top: 7vh;
+}
+.ibadan-app .ibadan-cover h1 {
+  font-size: clamp(100px, min(21vw, 31vh), 310px);
+  line-height: 0.83;
+  text-shadow: 0 10px 70px #2816289e;
+}
+.ibadan-app .ibadan-cover .ibadan-cover-subtitle {
+  margin-top: 22px;
+  color: #fff0df;
+  font-size: clamp(14px, 1.95vw, 26px);
+  line-height: 1.09;
+}
+.ibadan-app .ibadan-cover > .ibadan-eyebrow {
+  color: #f9d7b7;
+  letter-spacing: 0.27em;
+}
+.ibadan-app .ibadan-cover > p {
+  color: #ffead7;
+}
+.ibadan-app .ibadan-cover-note {
+  color: #dfcabb;
+}
+.ibadan-app .ibadan-enter {
+  background: #ffe6c7;
+  color: #201824;
+  border-color: #ffe6c7;
+}
+.ibadan-app .ibadan-enter:hover {
+  background: #fff4e6;
+}
+.ibadan-app .ibadan-era {
+  z-index: 3;
+  opacity: 0.6;
+  color: #ffdfba36;
+}
+.ibadan-app .ibadan-spatial-label > span:first-child {
+  color: #ffe7ce;
+}
+.ibadan-app .ibadan-spatial-label > span:last-child {
+  color: #eed2bc;
+}
+.ibadan-app .ibadan-caption {
+  color: var(--ibadan-paper);
+  text-shadow: 0 1px 12px #17131e85;
+}
+.ibadan-app .ibadan-caption-text,
+.ibadan-app .ibadan-caption-links button {
+  color: #f0dfd0;
+}
+.ibadan-app .ibadan-exhibit-label > span:not(.ibadan-eyebrow) {
+  color: #e6cfc0;
+}
+.ibadan-app .ibadan-exhibit-label button {
+  border: 1px solid #efc49f65;
+  padding: 4px 12px;
+  background: #251b28cf;
+  color: #ffe1bd;
+  backdrop-filter: blur(8px);
+}
+.ibadan-app .ibadan-exhibit-label button:hover {
+  background: #3e293c;
+}
+.ibadan-app.is-inspecting .ibadan-city-sun {
+  opacity: 0;
+}
+.ibadan-app.is-inspecting .ibadan-atmosphere {
+  background: radial-gradient(ellipse at 66% 42%, #583e4a 0%, #201824 47%, #14131b 76%);
+}
+.ibadan-app.is-reader .ibadan-atmosphere {
+  background: #14141c;
+}
+.ibadan-app.is-reader .ibadan-city-sun {
+  display: none;
+}
+@media (max-width: 760px) {
+  .ibadan-app .ibadan-cover {
+    padding-top: 0;
+  }
+  .ibadan-app .ibadan-cover h1 {
+    font-size: clamp(72px, 20vw, 140px);
+  }
+  .ibadan-app .ibadan-cover .ibadan-cover-subtitle {
+    margin-top: 15px;
+  }
+  .ibadan-app .ibadan-city-sun {
+    top: 19%;
+    right: 18%;
+  }
+  .ibadan-app .ibadan-light {
+    background: linear-gradient(
+      180deg,
+      #15121b9e,
+      transparent 22%,
+      transparent 30%,
+      #15121be8 63%,
+      #15121b 86%
+    );
+  }
+}
+@media (max-height: 470px) and (orientation: landscape) {
+  .ibadan-app .ibadan-cover {
+    padding-top: 54px;
+  }
+  .ibadan-app .ibadan-cover h1 {
+    font-size: clamp(55px, 20vh, 100px);
+  }
+}
