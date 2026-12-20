@@ -9,12 +9,15 @@ import { useGSAP } from '@gsap/react'
 import { useLenis } from 'lenis/react'
 import { Arrow } from './Icons'
 import { BrandMark } from './Brand'
+import { useIntroReady } from './Intro'
+import './brand-motion.css'
 import HeaderGlass from './HeaderGlass'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Header() {
+  const introReady = useIntroReady()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [sound, setSound] = useState(false)
@@ -178,7 +181,12 @@ export default function Header() {
     <>
       <header ref={header} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <HeaderGlass target={header} route={pathname} paused={open} />
-        <Link href="/" className="wordmark" aria-label="Rayab home">
+        <Link
+          href="/"
+          className="wordmark ray-header-brand"
+          aria-label="Rayab home"
+          data-ray-ready={introReady}
+        >
           <BrandMark className="header-brand-mark" />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">

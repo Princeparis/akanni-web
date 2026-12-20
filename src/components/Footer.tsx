@@ -1,37 +1,33 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Arrow } from './Icons'
 import { BrandWordmark } from './Brand'
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import './brand-motion.css'
 import Reveal from './Reveal'
 import ContactForm from './ContactForm'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
 export default function Footer() {
   const logo = useRef<HTMLAnchorElement>(null)
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia()
-      media.add('(prefers-reduced-motion: no-preference)', () => {
-        const shapes = logo.current?.querySelectorAll('path, rect')
-        if (shapes)
-          gsap.from(shapes, {
-            y: 100,
-            opacity: 0,
-            stagger: 0.09,
-            duration: 1.3,
-            ease: 'expo.out',
-            scrollTrigger: { trigger: logo.current, start: 'top 95%', once: true },
-          })
-      })
-      return () => media.revert()
-    },
-    { scope: logo },
-  )
+  const [signed, setSigned] = useState(false)
+  useEffect(() => {
+    const target = logo.current
+    if (!target || !('IntersectionObserver' in window)) return
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    if (media.matches) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || media.matches) return
+        setSigned(true)
+        observer.disconnect()
+      },
+      { threshold: 0.22 },
+    )
+    observer.observe(target)
+    return () => observer.disconnect()
+  }, [])
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
   async function copyEmail() {
@@ -81,7 +77,13 @@ export default function Footer() {
         </div>
       </div>
       <ContactForm />
-      <Link href="/" ref={logo} className="footer-brand" aria-label="Rayab home">
+      <Link
+        href="/"
+        ref={logo}
+        className="footer-brand"
+        data-ray-signed={signed}
+        aria-label="Rayab home"
+      >
         <BrandWordmark className="footer-brand-wordmark" />
       </Link>
       <div className="footer-bottom">

@@ -1,377 +1,286 @@
-/* A self-contained kinetic identity. All rules belong to the introduction only. */
-.portal-loader {
-  --portal-open: 0px;
-  --portal-white: #e9e8e2;
-  --portal-muted: #8a8a84;
-  --portal-center-x: 60%;
-  --portal-center-y: 43%;
+.ray-intro {
+  --ray-signal: #dfff45;
+  --ray-cut: cubic-bezier(0.76, 0, 0.21, 1);
+  --ray-plate-size: min(40svh, 48vw, 352px);
   position: fixed;
   inset: 0;
-  z-index: 100;
-  overflow: hidden;
+  z-index: 1000;
+  color: var(--ink);
+  overflow: clip;
   isolation: isolate;
-  background: #090a0a;
-  color: var(--portal-white);
-  mask-image: radial-gradient(
-    circle at var(--portal-center-x) var(--portal-center-y),
-    transparent var(--portal-open),
-    #000 calc(var(--portal-open) + 1px)
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at var(--portal-center-x) var(--portal-center-y),
-    transparent var(--portal-open),
-    #000 calc(var(--portal-open) + 1px)
-  );
 }
-.portal-top {
-  z-index: 2;
-  position: absolute;
-  top: 30px;
-  left: 4vw;
-  right: 4vw;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-.portal-loader .intro-mark {
-  width: 36px;
-  height: 36px;
-  color: var(--portal-white);
-}
-.portal-label,
-.portal-skip,
-.portal-phase,
-.portal-signature,
-.portal-hold {
-  font-family: var(--font-machina), sans-serif;
-  text-transform: uppercase;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-}
-.portal-top-note {
-  color: var(--portal-muted);
-}
-.portal-skip {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-  background: transparent;
-  padding: 15px 0 15px 15px;
-}
-.portal-skip > span {
-  font-size: 17px;
-  transition: transform 0.3s;
-}
-.portal-skip:hover > span {
-  transform: translate(3px, -3px);
-}
-.portal-loader button:focus-visible {
-  outline: 1px solid var(--portal-white);
-  outline-offset: 7px;
-}
-.portal-art {
-  position: absolute;
-  left: var(--portal-center-x);
-  top: var(--portal-center-y);
-  width: min(80vw, 96svh);
-  aspect-ratio: 1;
-  /* Individual translate keeps GSAP scale/rotation independent of centering. */
-  margin: 0;
-  translate: -50% -50%;
-  color: var(--portal-white);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-.portal-sculpture {
-  width: 100%;
-  height: 100%;
-  display: block;
-  overflow: visible;
-}
-.portal-axis {
-  position: absolute;
-  background: #e9e8e22b;
-  left: 50%;
-  top: 50%;
-  pointer-events: none;
-}
-.portal-axis-x {
-  width: 11px;
-  height: 1px;
-  transform: translate(-50%, -50%);
-}
-.portal-axis-y {
-  width: 1px;
-  height: 11px;
-  transform: translate(-50%, -50%);
-}
-.portal-orbit-dot {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--portal-white);
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-}
-.portal-phase {
-  position: absolute;
-  left: 4vw;
-  top: 36%;
-  height: 16px;
-  line-height: 16px;
-  overflow: hidden;
-  color: var(--portal-muted);
-}
-.portal-phase-track > span {
-  display: block;
-  height: 16px;
-}
-.portal-headline {
-  position: absolute;
-  left: 4vw;
-  bottom: 22%;
-  font-family: var(--font-machina), sans-serif;
-  font-size: clamp(52px, 7.4vw, 124px);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.075em;
-  pointer-events: none;
-}
-.portal-type-mask {
-  overflow: hidden;
-  padding: 4px 0;
-  margin: -4px 0;
-}
-.portal-headline-line {
-  display: block;
-  transform-origin: left bottom;
-}
-.portal-word-window {
-  height: 1.08em;
-  overflow: hidden;
-}
-.portal-word-track > span {
-  display: block;
-  height: 1.08em;
-  white-space: nowrap;
-}
-.portal-bottom {
-  z-index: 2;
-  position: absolute;
-  left: 4vw;
-  right: 4vw;
-  bottom: 7.5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 30px;
-}
-.portal-signature {
-  display: grid;
-  gap: 10px;
-  padding-bottom: 7px;
-}
-.portal-signature > span:last-child {
-  color: var(--portal-muted);
-  font-size: 8px;
-}
-.portal-hold {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: transparent;
-  min-height: 44px;
-  padding: 12px;
-  margin-bottom: -6px;
-  color: #b1b1aa;
-  user-select: none;
-  touch-action: none;
-}
-.portal-hold-glyph {
-  width: 27px;
-  height: 27px;
-  position: relative;
-  display: block;
-}
-.portal-hold-glyph i {
+
+.ray-intro-panel {
   position: absolute;
   inset: 0;
-  border: 1px solid #e9e8e25e;
-  border-radius: 50%;
-  transition:
-    transform 0.5s,
-    border-color 0.3s;
+  background: #0b0b0b;
+  animation: 0.58s 0.64s var(--ray-cut) both;
 }
-.portal-hold-glyph i:last-child {
-  inset: 6px;
-  border-color: #e9e8e233;
+
+.ray-intro-panel-a {
+  clip-path: polygon(0 0, 84% 0, 17% 100%, 0 100%);
+  animation-name: ray-cut-left;
 }
-.portal-hold:hover .portal-hold-glyph i:first-child,
-.is-held .portal-hold-glyph i:first-child {
-  transform: scale(1.15);
-  border-color: var(--portal-white);
+
+.ray-intro-panel-b {
+  clip-path: polygon(83% 0, 100% 0, 100% 100%, 16% 100%);
+  animation-name: ray-cut-right;
 }
-.is-held .portal-hold-glyph i:last-child {
-  transform: scale(0.55);
-  border-color: var(--portal-white);
-}
-.is-held .portal-art {
-  cursor: grabbing;
-}
-.portal-counter {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  font-size: clamp(58px, 8.6vw, 148px);
-  letter-spacing: -0.09em;
-  font-variant-numeric: tabular-nums;
-  line-height: 0.8;
-}
-.portal-counter > small {
-  font-size: 9px;
-  letter-spacing: 0;
-  color: var(--portal-muted);
-}
-.portal-progress {
+
+.ray-intro-art {
   position: absolute;
-  left: 4vw;
-  right: 4vw;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  animation: ray-art-out 0.34s 0.62s var(--ray-cut) both;
+}
+
+.ray-intro-plane {
+  position: absolute;
+  inset: clamp(62px, 11svh, 106px) clamp(20px, 5vw, 82px);
+  border: 1px solid #f7f6ed24;
+  background:
+    radial-gradient(ellipse at center, #dfff450e, transparent 64%),
+    linear-gradient(90deg, #f7f6ed15 1px, transparent 1px) center / 12.5% 100%,
+    linear-gradient(0deg, #f7f6ed15 1px, transparent 1px) center / 100% 25%;
+}
+
+.ray-intro-axis {
+  position: absolute;
+  width: max(110vw, 140svh);
   height: 1px;
-  bottom: 4%;
-  background: #e9e8e226;
+  background: linear-gradient(90deg, transparent, #dfff4547 26%, #dfff4547 74%, transparent);
+  transform: rotate(-43deg);
 }
-.portal-progress-fill {
+
+.ray-intro-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--ray-plate-size);
+  aspect-ratio: 1;
+}
+
+.ray-intro-plate i {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 1px solid #dfff457a;
+}
+.ray-intro-plate i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.ray-intro-plate i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+.ray-intro-plate i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.ray-intro-plate i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+.ray-intro-mark,
+.ray-intro-echo {
+  grid-area: 1 / 1;
   display: block;
-  width: 100%;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: var(--portal-white);
+  width: 79%;
+  height: auto;
+  overflow: visible;
 }
-@media (min-width: 1800px) {
-  .portal-art {
-    width: 95svh;
+
+.ray-intro-mark {
+  --brand-accent: var(--ray-signal);
+  animation: ray-mark-in 0.56s cubic-bezier(0.18, 0.77, 0.21, 1) both;
+}
+
+.ray-intro-mark path:last-child {
+  transform-box: fill-box;
+  animation: ray-accent-lock 0.45s 0.13s cubic-bezier(0.2, 0.72, 0.23, 1) both;
+}
+
+.ray-intro-echo {
+  color: var(--ray-signal);
+  opacity: 0.27;
+  transform: translate(5%, -5%);
+}
+.ray-intro-echo path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.ray-intro-chrome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  padding: 0 clamp(20px, 5vw, 82px);
+  font:
+    700 clamp(9px, 1vw, 12px) / 1.2 var(--font-machina),
+    sans-serif;
+  letter-spacing: 0.13em;
+  animation: ray-chrome-out 0.3s 0.67s ease-in both;
+}
+
+.ray-intro-top,
+.ray-intro-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(62px, 11svh, 106px);
+  gap: 12px;
+}
+.ray-intro-index {
+  display: flex;
+  gap: clamp(8px, 1.4vw, 19px);
+  align-items: center;
+}
+.ray-intro-pip {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--ray-signal);
+}
+.ray-intro-slash {
+  color: var(--ray-signal);
+}
+.ray-intro-bottom > div {
+  display: grid;
+  gap: 7px;
+}
+.ray-intro-bottom > div:last-child {
+  text-align: right;
+}
+.ray-intro-bottom small {
+  color: #a9a99d;
+  font-size: 0.85em;
+}
+.ray-intro-skip {
+  pointer-events: auto;
+  min-height: 44px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  padding: 0 0 0 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+}
+.ray-intro-skip span {
+  margin-left: 6px;
+  color: var(--ray-signal);
+}
+.ray-intro-skip:focus-visible {
+  outline: 1px solid var(--ray-signal);
+  outline-offset: 4px;
+}
+.ray-intro-clock {
+  position: absolute;
+  pointer-events: none;
+  animation: ray-intro-clock 1.28s linear both;
+}
+
+@keyframes ray-mark-in {
+  from {
+    transform: translate(-3%, 4%) scale(0.92);
+    clip-path: polygon(0 80%, 0 80%, 0 100%, 0 100%);
+  }
+  to {
+    transform: none;
+    clip-path: polygon(0 -110%, 100% -110%, 100% 110%, 0 110%);
   }
 }
-@media (max-width: 760px) {
-  .portal-loader {
-    --portal-center-x: 54%;
-    --portal-center-y: 38%;
+@keyframes ray-accent-lock {
+  from {
+    transform: translate(-82%, 65%);
+    opacity: 0.15;
   }
-  .portal-top {
-    top: max(22px, env(safe-area-inset-top));
-    left: 22px;
-    right: 22px;
-  }
-  .portal-loader .intro-mark {
-    width: 31px;
-    height: 31px;
-  }
-  .portal-top-note {
-    display: none;
-  }
-  .portal-skip {
-    font-size: 8px;
-    gap: 16px;
-  }
-  .portal-art {
-    width: 130vw;
-    max-width: 75svh;
-  }
-  .portal-phase {
-    left: 22px;
-    top: 59%;
-    font-size: 8px;
-  }
-  .portal-headline {
-    left: 22px;
-    bottom: 22%;
-    font-size: clamp(43px, 11vw, 80px);
-  }
-  .portal-bottom {
-    left: 22px;
-    right: 22px;
-    bottom: 7.5%;
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-  .portal-signature {
-    gap: 7px;
-    font-size: 7px;
-  }
-  .portal-signature > span:last-child {
-    font-size: 6px;
-  }
-  .portal-counter {
-    font-size: 65px;
-    gap: 8px;
-    margin-left: auto;
-  }
-  .portal-counter > small {
-    font-size: 7px;
-  }
-  .portal-hold {
-    position: absolute;
-    left: -10px;
-    bottom: 65px;
-    font-size: 7px;
-    gap: 9px;
-  }
-  .portal-hold-glyph {
-    width: 23px;
-    height: 23px;
-  }
-  .portal-progress {
-    left: 22px;
-    right: 22px;
-    bottom: max(4%, env(safe-area-inset-bottom));
+  to {
+    transform: none;
+    opacity: 1;
   }
 }
-@media (max-height: 600px) and (min-width: 761px) {
-  .portal-top {
-    top: 15px;
+@keyframes ray-art-out {
+  to {
+    opacity: 0;
+    transform: scale(1.035);
   }
-  .portal-art {
-    width: 85svh;
+}
+@keyframes ray-chrome-out {
+  to {
+    opacity: 0;
   }
-  .portal-headline {
-    font-size: 10svh;
-    bottom: 24%;
+}
+@keyframes ray-cut-left {
+  to {
+    transform: translateX(-101%);
   }
-  .portal-counter {
-    font-size: 15svh;
+}
+@keyframes ray-cut-right {
+  to {
+    transform: translateX(101%);
   }
-  .portal-phase {
-    top: 32%;
+}
+@keyframes ray-intro-clock {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.01;
   }
 }
 
-@media (max-width: 760px) and (max-height: 720px) {
-  .portal-loader {
-    --portal-center-y: 32%;
+@media (max-width: 560px) and (orientation: portrait) {
+  .ray-intro {
+    --ray-plate-size: min(61vw, 38svh);
   }
-  .portal-art {
-    max-width: 64svh;
+  .ray-intro-panel-a {
+    clip-path: polygon(0 0, 100% 0, 100% 25%, 0 76%);
+    animation-name: ray-cut-up;
   }
-  .portal-phase {
-    top: 52%;
+  .ray-intro-panel-b {
+    clip-path: polygon(0 75%, 100% 24%, 100% 100%, 0 100%);
+    animation-name: ray-cut-down;
   }
-  .portal-headline {
-    bottom: 29%;
+  .ray-intro-plane {
+    background-size:
+      auto,
+      25% 100%,
+      100% 16.66%;
   }
 }
-@media (max-width: 760px) and (max-height: 620px) {
-  .portal-headline {
-    font-size: 38px;
+@media (max-width: 360px) {
+  .ray-intro-bottom small {
+    letter-spacing: 0.05em;
   }
-  .portal-counter {
-    font-size: 52px;
+}
+@keyframes ray-cut-up {
+  to {
+    transform: translateY(-101%);
   }
-  .portal-top {
-    top: 14px;
+}
+@keyframes ray-cut-down {
+  to {
+    transform: translateY(101%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ray-intro {
+    display: none;
   }
 }
