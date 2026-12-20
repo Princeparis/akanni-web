@@ -7,13 +7,13 @@ export default function IbadanInvitation() {
     <section className="ibadan-invitation" aria-labelledby="ibadan-invitation-title">
       <div className="ibadan-invitation-still">
         <Image
-          src="/ibadan/film/mapo-street.jpg"
+          src="/ibadan/mapo/street.webp"
           alt="Interpretive illustration of Mapo Hall from street level"
           fill
           unoptimized
           sizes="100vw"
         />
-        <span>INTERPRETIVE STILL / 001</span>
+        <span>RENDERED STILL / 001</span>
       </div>
       <div className="ibadan-invitation-copy">
         <span>RAYAB / FIELD FILMS / ÌBÀDÀN</span>

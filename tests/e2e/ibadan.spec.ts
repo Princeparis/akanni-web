@@ -64,7 +64,7 @@ test('narrow touch screens still tell the story without WebGL', async ({ browser
     await expect(page.getByRole('heading', { name: 'Cross the threshold.' })).toBeVisible()
     await expect(page.locator('.mapo-background img')).toHaveAttribute(
       'src',
-      '/ibadan/film/mapo.jpg',
+      '/ibadan/mapo/veranda.webp',
     )
   } finally {
     await context.close()

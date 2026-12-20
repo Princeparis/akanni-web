@@ -16,7 +16,7 @@ const beats = [
     emphasized: 'Who gets seen?',
     text: 'Ibadan, 1929. From the street, the stairs and columns make the new civic hall impossible to miss. But the city was making decisions long before the hall was built.',
     action: 'Climb to the veranda',
-    still: '/ibadan/film/mapo-street.jpg',
+    still: '/ibadan/mapo/street.webp',
   },
   {
     label: 'The veranda',
@@ -25,7 +25,7 @@ const beats = [
     emphasized: 'threshold.',
     text: 'From the top of the stair, the building changes scale. The columns cut off the glare. Step into the shade and the street drops out of sight. Stay a moment. Then turn around.',
     action: 'Turn toward the city',
-    still: '/ibadan/film/mapo.jpg',
+    still: '/ibadan/mapo/veranda.webp',
   },
   {
     label: 'The city',
@@ -34,7 +34,7 @@ const beats = [
     emphasized: 'Who made the city?',
     text: 'Past the balustrade, the roofs return: homes, workshops, markets. The hall can command the skyline. It cannot tell you who kept the city running below.',
     action: 'Read the archive',
-    still: '/ibadan/film/present.jpg',
+    still: '/ibadan/mapo/city.webp',
   },
 ] as const
 
@@ -192,7 +192,7 @@ export default function MapoExperience() {
               {graphics === 'live'
                 ? 'REAL-TIME 3D'
                 : graphics === 'still'
-                  ? 'ILLUSTRATED FALLBACK'
+                  ? 'STILL VIEW'
                   : 'MAPO HALL'}
             </span>
             <span>INTERPRETIVE STUDY</span>

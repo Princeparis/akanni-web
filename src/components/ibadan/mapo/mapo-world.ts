@@ -5,7 +5,7 @@ type Rig = { position: XYZ; target: XYZ; fov: number }
 const shots: Rig[] = [
   { position: [19, 2.65, 39], target: [0, 10.9, 0], fov: 48 },
   { position: [-17, 8.65, 7.15], target: [9, 8.7, 8.3], fov: 54 },
-  { position: [-13.85, 9.2, 10.2], target: [-1, 1.6, 84], fov: 51 },
+  { position: [-12.67, 9.16, 6.8], target: [-8.2, 1.4, 84], fov: 51 },
 ]
 const approach: Rig[] = [
   shots[0],
@@ -18,7 +18,7 @@ const approach: Rig[] = [
 const overlook: Rig[] = [
   shots[1],
   { position: [-15.2, 8.8, 7.45], target: [-4, 8.7, 14], fov: 53 },
-  { position: [-14.3, 8.95, 8.2], target: [-3, 4.9, 39], fov: 52 },
+  { position: [-14.3, 8.95, 7.5], target: [-3, 4.9, 39], fov: 52 },
   shots[2],
 ]
 
@@ -84,12 +84,18 @@ function meshScene(scene: T.Scene, mobile: boolean) {
     }
     g.putImageData(p, 0, 0)
     if (kind === 'stone') {
+      g.fillStyle = '#b9ab9b'
+      g.fillRect(0, 0, 256, 256)
       for (let j = 0; j < 11; j++)
         for (let i = -1; i < 8; i++) {
-          g.fillStyle = ['#a9a49c', '#cbc5b6', '#888581', '#b9b19e'][Math.floor(r() * 4)]
+          g.fillStyle = ['#b9b2a2', '#c6beac', '#aca693', '#bfb7a6'][Math.floor(r() * 4)]
           const x = i * 38 + (j % 2) * 19,
             y = j * 24
           g.fillRect(x + 1, y + 1, 36, 22)
+          for (let fleck = 0; fleck < 18; fleck++) {
+            g.fillStyle = fleck % 2 ? '#5d574033' : '#fff3d82c'
+            g.fillRect(x + 2 + r() * 33, y + 2 + r() * 19, 0.8 + r() * 2, 0.7 + r() * 1.5)
+          }
           g.fillStyle = 'rgba(255,255,255,.15)'
           g.fillRect(x + 2, y + 2, 33, 2)
         }
@@ -143,6 +149,23 @@ function meshScene(scene: T.Scene, mobile: boolean) {
     mat: T.Material,
     cast = true,
   ) {
+    // World-sized UVs on retaining stone and the veranda floor prevent a
+    // single mortar pattern stretching into stripes across the entire span.
+    if (
+      ([stone, earthStone, trim, floor, ledge, road] as T.Material[]).includes(mat) &&
+      Math.max(w, d) > 3.5
+    ) {
+      const geometry = new T.BoxGeometry(w, h, d)
+      const uv = geometry.attributes.uv
+      const period = mat === road ? 6.3 : mat === floor ? 4.2 : 3.2
+      for (let i = 0; i < uv.count; i++) {
+        const face = Math.floor(i / 4)
+        const u = face < 2 ? d : w,
+          v = face === 2 || face === 3 ? d : h
+        uv.setXY(i, (uv.getX(i) * u) / period, (uv.getY(i) * v) / period)
+      }
+      return add(geometry, mat, x, y, z, cast)
+    }
     const o = add(geoBox, mat, x, y, z, cast)
     o.scale.set(w, h, d)
     return o
@@ -402,7 +425,24 @@ function meshScene(scene: T.Scene, mobile: boolean) {
     scene.add(node)
   }
   const canopy = new T.IcosahedronGeometry(1, mobile ? 1 : 2)
-  const leaves = new T.InstancedMesh(canopy, m(0xffffff), 1400)
+  const cp = canopy.attributes.position
+  const leafColors = []
+  for (let i = 0; i < cp.count; i++) {
+    const x = cp.getX(i),
+      y = cp.getY(i),
+      z = cp.getZ(i)
+    const rough =
+      Math.sin(x * 13 + y * 4) * Math.sin(z * 10 - x * 9) * 0.15 +
+      Math.sin((x + y + z) * 18) * 0.045
+    const l = 0.77 + 0.15 * y + rough * 0.8
+    cp.setXYZ(i, x * (1 + rough), y * (1 + rough), z * (1 + rough))
+    leafColors.push(l, l, l)
+  }
+  canopy.setAttribute('color', new T.Float32BufferAttribute(leafColors, 3))
+  canopy.computeVertexNormals()
+  const leafMaterial = m(0xffffff)
+  leafMaterial.vertexColors = true
+  const leaves = new T.InstancedMesh(canopy, leafMaterial, 1400)
   const trunks = new T.InstancedMesh(geoBox, m(0x796346), 350)
   let tx = 0,
     lx = 0

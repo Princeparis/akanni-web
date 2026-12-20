@@ -26,7 +26,6 @@ html:has(.mapo-film) {
 .mapo-background img {
   object-fit: cover;
   object-position: 58% 49%;
-  filter: brightness(0.79);
 }
 .mapo-canvas {
   opacity: 0;
