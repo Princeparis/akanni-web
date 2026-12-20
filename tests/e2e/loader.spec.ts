@@ -12,6 +12,8 @@ test('the Rayab sequence releases the page and does not replay within the sessio
       if (!intro) return
       document.documentElement.dataset.rayObserved = JSON.stringify({
         paths: intro.querySelectorAll('.ray-intro-mark path').length,
+        wordmarkPaths: intro.querySelectorAll('.ray-contact-wordmark path').length,
+        contactPrints: intro.querySelectorAll('.ray-contact-print').length,
         inert: document.querySelector('.site-content')?.hasAttribute('inert'),
         overflow: getComputedStyle(document.documentElement).overflow,
       })
@@ -23,9 +25,9 @@ test('the Rayab sequence releases the page and does not replay within the sessio
   const intro = page.getByTestId('brand-intro')
   await expect(page.locator('html')).toHaveAttribute(
     'data-ray-observed',
-    '{"paths":2,"inert":true,"overflow":"hidden"}',
+    '{"paths":2,"wordmarkPaths":6,"contactPrints":2,"inert":true,"overflow":"hidden"}',
   )
-  await expect(intro).toHaveCount(0, { timeout: 3000 })
+  await expect(intro).toHaveCount(0, { timeout: 7000 })
   await expect(page.locator('.site-content')).not.toHaveAttribute('inert', '')
   await expect(page.locator('html')).not.toHaveCSS('overflow', 'hidden')
   await expect(page.locator('.ray-header-brand')).toHaveAttribute('data-ray-ready', 'true')
