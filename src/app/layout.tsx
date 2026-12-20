@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import localFont from 'next/font/local'
 import SiteShell from '@/components/SiteShell'
 import SiteFrame from '@/components/SiteFrame'
-import { introBootstrap, introCriticalStyles } from '@/components/intro-bootstrap'
+import { introBootstrap } from '@/components/intro-bootstrap'
 import './globals.css'
 
 const machinaFont = localFont({
@@ -128,11 +128,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${machinaFont.variable} ${montrealFont.variable} ${kyotoFont.variable} ${BigFont.variable}`}
     >
-      <head>
-        <style dangerouslySetInnerHTML={{ __html: introCriticalStyles }} />
-        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
-      </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introBootstrap }} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

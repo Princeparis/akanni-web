@@ -23,6 +23,37 @@ body {
   font-family: var(--font-machina), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+/* First-paint cover. The parser enables this before rendering page content. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ray-intro] {
+    overflow: hidden;
+  }
+  html[data-ray-intro='primed'] body,
+  html[data-ray-intro='primed'] {
+    background: #0b0b0b;
+  }
+  html[data-ray-intro='primed'] body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    pointer-events: none;
+    background:
+      url('/brand/rayab/rayab_icon.svg') clamp(18px, 4.4vw, 76px)
+        max(20px, env(safe-area-inset-top)) / 35px 35px no-repeat,
+      #0b0b0b;
+  }
+  html[data-ray-intro='primed'] .site-content,
+  html[data-ray-intro='playing'] .site-content,
+  html[data-ray-intro] .skip-link {
+    visibility: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 620px) and (orientation: portrait) {
+  html[data-ray-intro='primed'] body::before {
+    background-size: 27px 27px;
+  }
+}
 ::selection {
   background: var(--blue);
   color: #0b0b0b;
