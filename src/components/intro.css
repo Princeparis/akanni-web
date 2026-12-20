@@ -1,238 +1,340 @@
 .ray-intro {
-  --ray-signal: #dfff45;
-  --ray-cut: cubic-bezier(0.76, 0, 0.21, 1);
-  --ray-plate-size: min(40svh, 48vw, 352px);
+  --ray-paper: #eeecdf;
+  --ray-ink: #171814;
+  --ray-lime: #dfff45;
+  --ray-lens: cubic-bezier(0.21, 0.73, 0.25, 1);
+  --ray-drop: cubic-bezier(0.55, 0.03, 0.12, 0.97);
+  --ray-margin: clamp(18px, 4.4vw, 76px);
   position: fixed;
   inset: 0;
   z-index: 1000;
-  color: var(--ink);
   overflow: clip;
   isolation: isolate;
+  color: var(--ray-paper);
+  background: #111511;
+  animation: ray-contact-clear 0.55s 1.12s ease-out both;
 }
 
-.ray-intro-panel {
+.ray-contact-scene {
   position: absolute;
   inset: 0;
-  background: #0b0b0b;
-  animation: 0.58s 0.64s var(--ray-cut) both;
-}
-
-.ray-intro-panel-a {
-  clip-path: polygon(0 0, 84% 0, 17% 100%, 0 100%);
-  animation-name: ray-cut-left;
-}
-
-.ray-intro-panel-b {
-  clip-path: polygon(83% 0, 100% 0, 100% 100%, 16% 100%);
-  animation-name: ray-cut-right;
-}
-
-.ray-intro-art {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  isolation: isolate;
   overflow: hidden;
   pointer-events: none;
-  animation: ray-art-out 0.34s 0.62s var(--ray-cut) both;
 }
-
-.ray-intro-plane {
+.ray-contact-stock {
   position: absolute;
-  inset: clamp(62px, 11svh, 106px) clamp(20px, 5vw, 82px);
-  border: 1px solid #f7f6ed24;
+  inset: 0 34% 0 0;
   background:
-    radial-gradient(ellipse at center, #dfff450e, transparent 64%),
-    linear-gradient(90deg, #f7f6ed15 1px, transparent 1px) center / 12.5% 100%,
-    linear-gradient(0deg, #f7f6ed15 1px, transparent 1px) center / 100% 25%;
+    radial-gradient(ellipse at 21% 105%, #99978260, transparent 55%),
+    linear-gradient(111deg, #f3f0e4, var(--ray-paper) 70%, #cbc9b9);
+  animation: ray-stock-pass 0.7s 0.96s var(--ray-drop) both;
 }
 
-.ray-intro-axis {
+/* Two optical passes share a single existing image request. */
+.ray-contact-portrait {
   position: absolute;
-  width: max(110vw, 140svh);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #dfff4547 26%, #dfff4547 74%, transparent);
-  transform: rotate(-43deg);
+  inset: 0 0 0 34%;
+  overflow: hidden;
+  background: #1f2825;
+  clip-path: inset(0);
+  animation: ray-aperture 1.66s var(--ray-lens) both;
 }
-
-.ray-intro-plate {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--ray-plate-size);
-  aspect-ratio: 1;
-}
-
-.ray-intro-plate i {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border: 1px solid #dfff457a;
-}
-.ray-intro-plate i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-width: 1px 0 0 1px;
-}
-.ray-intro-plate i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-width: 1px 1px 0 0;
-}
-.ray-intro-plate i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-width: 0 0 1px 1px;
-}
-.ray-intro-plate i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-width: 0 1px 1px 0;
-}
-
-.ray-intro-mark,
-.ray-intro-echo {
-  grid-area: 1 / 1;
-  display: block;
-  width: 79%;
-  height: auto;
-  overflow: visible;
-}
-
-.ray-intro-mark {
-  --brand-accent: var(--ray-signal);
-  animation: ray-mark-in 0.56s cubic-bezier(0.18, 0.77, 0.21, 1) both;
-}
-
-.ray-intro-mark path:last-child {
-  transform-box: fill-box;
-  animation: ray-accent-lock 0.45s 0.13s cubic-bezier(0.2, 0.72, 0.23, 1) both;
-}
-
-.ray-intro-echo {
-  color: var(--ray-signal);
-  opacity: 0.27;
-  transform: translate(5%, -5%);
-}
-.ray-intro-echo path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.ray-intro-chrome {
+.ray-contact-negative,
+.ray-contact-positive {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  pointer-events: none;
-  padding: 0 clamp(20px, 5vw, 82px);
-  font:
-    700 clamp(9px, 1vw, 12px) / 1.2 var(--font-machina),
-    sans-serif;
-  letter-spacing: 0.13em;
-  animation: ray-chrome-out 0.3s 0.67s ease-in both;
+  background-image: url('/images/hero-poster.jpg');
+  background-position: 51% 43%;
+  background-size: cover;
+}
+.ray-contact-negative {
+  filter: grayscale(1) brightness(0.8) contrast(1.27);
+  animation: ray-optical-pull 1.7s var(--ray-lens) both;
+}
+.ray-contact-positive {
+  filter: saturate(0.74) contrast(1.05);
+  animation:
+    ray-optical-pull 1.7s var(--ray-lens) both,
+    ray-develop 0.6s 0.55s var(--ray-drop) both;
+}
+.ray-contact-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #16181283, transparent 44%),
+    linear-gradient(0deg, #0b100ab0, transparent 42%);
 }
 
-.ray-intro-top,
-.ray-intro-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: clamp(62px, 11svh, 106px);
-  gap: 12px;
+.ray-contact-lockup {
+  position: absolute;
+  bottom: clamp(48px, 11svh, 118px);
+  left: var(--ray-margin);
+  width: min(80vw, 1180px);
 }
-.ray-intro-index {
-  display: flex;
-  gap: clamp(8px, 1.4vw, 19px);
-  align-items: center;
-}
-.ray-intro-pip {
-  display: block;
-  width: 7px;
-  height: 7px;
-  background: var(--ray-signal);
-}
-.ray-intro-slash {
-  color: var(--ray-signal);
-}
-.ray-intro-bottom > div {
-  display: grid;
-  gap: 7px;
-}
-.ray-intro-bottom > div:last-child {
-  text-align: right;
-}
-.ray-intro-bottom small {
-  color: #a9a99d;
-  font-size: 0.85em;
-}
+.ray-contact-credit,
+.ray-contact-note,
+.ray-contact-id,
 .ray-intro-skip {
-  pointer-events: auto;
-  min-height: 44px;
-  color: var(--ink);
-  background: transparent;
-  border: none;
-  padding: 0 0 0 10px;
-  cursor: pointer;
+  font:
+    700 clamp(8px, 0.76vw, 12px) / 1.25 var(--font-machina),
+    sans-serif;
+  letter-spacing: 0.115em;
+}
+.ray-contact-credit,
+.ray-contact-note {
+  width: min(28vw, 460px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ray-ink);
+}
+.ray-contact-credit {
+  padding-bottom: clamp(11px, 2.4vh, 22px);
+  animation:
+    ray-type-rise 0.45s 0.14s var(--ray-lens) both,
+    ray-film-caption 0.26s 1.07s ease-out forwards;
+}
+.ray-contact-credit em {
+  font-family: var(--font-kyoto), serif;
+  letter-spacing: 0;
+  font-size: clamp(14px, 2.7vw, 38px);
+  line-height: 1;
+  font-weight: 500;
   white-space: nowrap;
-  letter-spacing: inherit;
+}
+.ray-contact-note {
+  margin-top: clamp(8px, 1.8vh, 21px);
+  animation:
+    ray-type-rise 0.52s 0.25s var(--ray-lens) both,
+    ray-film-caption 0.26s 1.07s ease-out forwards;
+}
+.ray-contact-type {
+  display: grid;
+  mix-blend-mode: difference;
+  animation: ray-title-depart 0.52s 1.05s var(--ray-drop) both;
+  color: #f5f2e4;
+}
+.ray-contact-wordmark,
+.ray-contact-echo {
+  width: 100%;
+  height: auto;
+  display: block;
+  grid-area: 1 / 1;
+  overflow: visible;
+  --brand-accent: currentColor;
+}
+.ray-contact-echo {
+  color: #dfff45;
+  animation: ray-misregister 0.69s 0.07s var(--ray-lens) both;
+}
+.ray-contact-wordmark {
+  animation: ray-title-print 0.63s 0.15s var(--ray-lens) both;
+}
+
+.ray-contact-id {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  left: var(--ray-margin);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ray-ink);
+  animation: ray-film-caption 0.3s 1.17s ease-out both;
+}
+.ray-intro-mark {
+  width: 35px;
+  height: 35px;
+  --brand-accent: #718508;
+}
+
+.ray-contact-prints {
+  position: absolute;
+  top: 16%;
+  left: clamp(22px, 13vw, 210px);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 1.2vw, 22px);
+  animation: ray-film-caption 0.26s 1.18s ease-out both;
+}
+.ray-contact-print {
+  display: flex;
+  gap: 6px;
+  flex-direction: column;
+  padding: 5px 5px 6px;
+  width: clamp(63px, 10vw, 160px);
+  border: 1px solid #191b1755;
+  background: #ebe8d7;
+  box-shadow: 0 10px 24px #1b1f1824;
+  color: var(--ray-ink);
+  font:
+    700 clamp(5px, 0.57vw, 9px) / 1.08 var(--font-machina),
+    sans-serif;
+  letter-spacing: 0.09em;
+  transform: rotate(-6deg);
+  animation: ray-contact-feed 0.6s 0.13s var(--ray-lens) both;
+}
+.ray-contact-print:nth-child(2) {
+  margin-top: 12%;
+  transform: rotate(6deg) translateY(6%);
+  animation-delay: 0.23s;
+}
+.ray-contact-frame {
+  width: 100%;
+  aspect-ratio: 1.25;
+  background: #25271e center / cover no-repeat;
+}
+.ray-contact-fx {
+  background-image: url('/stories/Story-fxapp.webp');
+}
+.ray-contact-pulsate {
+  background-image: url('/stories/Story-Pulsate-Branding.webp');
+}
+
+.ray-intro-skip {
+  position: absolute;
+  z-index: 2;
+  right: var(--ray-margin);
+  top: max(14px, env(safe-area-inset-top));
+  min-height: 44px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 12px;
+  color: #fff;
+  background: #101510;
+  border: 1px solid #e0e2d86b;
+  cursor: pointer;
   text-transform: uppercase;
 }
 .ray-intro-skip span {
-  margin-left: 6px;
-  color: var(--ray-signal);
+  color: var(--ray-lime);
 }
 .ray-intro-skip:focus-visible {
-  outline: 1px solid var(--ray-signal);
+  outline: 2px solid var(--ray-lime);
   outline-offset: 4px;
 }
+.ray-contact-handoff,
 .ray-intro-clock {
   position: absolute;
   pointer-events: none;
-  animation: ray-intro-clock 1.28s linear both;
+}
+.ray-contact-handoff {
+  animation: ray-intro-clock 0.01s 0.99s both;
+}
+.ray-intro-clock {
+  animation: ray-intro-clock 1.68s linear both;
 }
 
-@keyframes ray-mark-in {
-  from {
-    transform: translate(-3%, 4%) scale(0.92);
-    clip-path: polygon(0 80%, 0 80%, 0 100%, 0 100%);
-  }
+@keyframes ray-stock-pass {
   to {
-    transform: none;
-    clip-path: polygon(0 -110%, 100% -110%, 100% 110%, 0 110%);
+    transform: translateX(-12%);
+    opacity: 0;
   }
 }
-@keyframes ray-accent-lock {
+@keyframes ray-aperture {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  39% {
+    clip-path: inset(0);
+  }
+  71% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  100% {
+    clip-path: inset(0);
+    transform: translateX(-31%) scaleX(1.54);
+  }
+}
+@keyframes ray-optical-pull {
+  0% {
+    transform: translateX(6%) scale(1.14);
+  }
+  58% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+@keyframes ray-develop {
   from {
-    transform: translate(-82%, 65%);
-    opacity: 0.15;
+    clip-path: inset(100% 0 0);
+    opacity: 0.34;
   }
   to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes ray-misregister {
+  from {
+    clip-path: inset(18% 0 29%);
+    transform: translate(-8%, 0);
+    opacity: 0.37;
+  }
+  45% {
+    clip-path: inset(0);
+    transform: translate(1.8%, -3%);
+    opacity: 0.65;
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes ray-title-print {
+  from {
+    clip-path: inset(50% 0 50%);
+    transform: translateX(-9%);
+    opacity: 0.55;
+  }
+  48% {
+    clip-path: inset(0 0 17%);
+  }
+  to {
+    clip-path: inset(0);
     transform: none;
     opacity: 1;
   }
 }
-@keyframes ray-art-out {
+@keyframes ray-title-depart {
   to {
     opacity: 0;
-    transform: scale(1.035);
+    transform: translate(-2%, 12%);
   }
 }
-@keyframes ray-chrome-out {
+@keyframes ray-type-rise {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes ray-contact-feed {
+  from {
+    opacity: 0;
+    translate: -28px 64px;
+    rotate: -10deg;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+    rotate: none;
+  }
+}
+@keyframes ray-film-caption {
   to {
     opacity: 0;
   }
 }
-@keyframes ray-cut-left {
+@keyframes ray-contact-clear {
   to {
-    transform: translateX(-101%);
-  }
-}
-@keyframes ray-cut-right {
-  to {
-    transform: translateX(101%);
+    opacity: 0;
   }
 }
 @keyframes ray-intro-clock {
@@ -244,41 +346,85 @@
   }
 }
 
-@media (max-width: 560px) and (orientation: portrait) {
-  .ray-intro {
-    --ray-plate-size: min(61vw, 38svh);
+@media (max-width: 620px) and (orientation: portrait) {
+  .ray-contact-stock {
+    inset: 44% 0 0;
+    animation-name: ray-mobile-stock;
   }
-  .ray-intro-panel-a {
-    clip-path: polygon(0 0, 100% 0, 100% 25%, 0 76%);
-    animation-name: ray-cut-up;
+  .ray-contact-portrait {
+    inset: 0 0 42%;
+    animation-name: ray-mobile-aperture;
   }
-  .ray-intro-panel-b {
-    clip-path: polygon(0 75%, 100% 24%, 100% 100%, 0 100%);
-    animation-name: ray-cut-down;
+  .ray-contact-negative,
+  .ray-contact-positive {
+    background-position: 51% 35%;
   }
-  .ray-intro-plane {
-    background-size:
-      auto,
-      25% 100%,
-      100% 16.66%;
+  .ray-contact-portrait::after {
+    background: linear-gradient(0deg, #0b100ac4, transparent 33%);
+  }
+  .ray-contact-lockup {
+    left: var(--ray-margin);
+    bottom: 13svh;
+    width: calc(100% - 2 * var(--ray-margin));
+  }
+  .ray-contact-credit,
+  .ray-contact-note {
+    width: 100%;
+  }
+  .ray-contact-id {
+    color: var(--ray-paper);
+  }
+  .ray-intro-mark {
+    --brand-accent: var(--ray-lime);
+    width: 27px;
+    height: 27px;
+  }
+  .ray-contact-prints {
+    top: 49%;
+    left: var(--ray-margin);
+  }
+  .ray-contact-print {
+    width: clamp(51px, 16vw, 92px);
+    padding: 4px;
   }
 }
-@media (max-width: 360px) {
-  .ray-intro-bottom small {
-    letter-spacing: 0.05em;
+@keyframes ray-mobile-aperture {
+  0% {
+    clip-path: inset(0 0 100%);
+  }
+  38% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  73% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  100% {
+    clip-path: inset(0);
+    transform: scaleY(1.76);
   }
 }
-@keyframes ray-cut-up {
+@keyframes ray-mobile-stock {
   to {
-    transform: translateY(-101%);
-  }
-}
-@keyframes ray-cut-down {
-  to {
-    transform: translateY(101%);
+    transform: translateY(10%);
+    opacity: 0;
   }
 }
 
+@media (max-height: 455px) and (orientation: landscape) {
+  .ray-contact-prints {
+    top: 20%;
+    left: 16%;
+  }
+  .ray-contact-print {
+    width: 70px;
+  }
+  .ray-contact-lockup {
+    bottom: 8svh;
+    width: 66vw;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ray-intro {
     display: none;

@@ -12,7 +12,7 @@ import {
 } from 'react'
 import { usePathname } from 'next/navigation'
 import { useLenis } from 'lenis/react'
-import { BrandMark } from './Brand'
+import { BrandMark, BrandWordmark } from './Brand'
 import { isStandaloneExperience } from './site-routes'
 import './intro.css'
 
@@ -49,7 +49,7 @@ function BrandLoader({
       skip.current?.focus()
     onPreference()
     // The sequence must never leave the page blocked if CSS animations don't complete.
-    const deadline = window.setTimeout(() => finish(document.activeElement === skip.current), 1450)
+    const deadline = window.setTimeout(() => finish(document.activeElement === skip.current), 1950)
     return () => {
       clearTimeout(deadline)
       media.removeEventListener('change', onPreference)
@@ -65,43 +65,48 @@ function BrandLoader({
       role="dialog"
       aria-modal="true"
     >
-      <div className="ray-intro-panel ray-intro-panel-a" onAnimationStart={reveal} />
-      <div className="ray-intro-panel ray-intro-panel-b" />
-      <div className="ray-intro-art" aria-hidden="true">
-        <div className="ray-intro-plane" />
-        <div className="ray-intro-axis" />
-        <div className="ray-intro-plate">
-          <i />
-          <i />
-          <i />
-          <i />
-          <BrandMark className="ray-intro-echo" />
-          <BrandMark className="ray-intro-mark" />
+      <div className="ray-contact-scene" aria-hidden="true">
+        <div className="ray-contact-stock" />
+        <div className="ray-contact-portrait">
+          <div className="ray-contact-negative" />
+          <div className="ray-contact-positive" />
         </div>
-      </div>
-      <div className="ray-intro-chrome">
-        <div className="ray-intro-top">
-          <div className="ray-intro-index" aria-hidden="true">
-            <span className="ray-intro-pip" />
-            <span>RAYAB</span>
-            <span className="ray-intro-slash">/</span>
-            <span>PORTFOLIO</span>
+        <div className="ray-contact-prints">
+          <div className="ray-contact-print">
+            <div className="ray-contact-frame ray-contact-fx" />
+            <span>01 / FXAPP</span>
           </div>
-          <button ref={skip} type="button" className="ray-intro-skip" onClick={() => finish(true)}>
-            Skip intro <span aria-hidden="true">↗</span>
-          </button>
+          <div className="ray-contact-print">
+            <div className="ray-contact-frame ray-contact-pulsate" />
+            <span>02 / PULSATE</span>
+          </div>
         </div>
-        <div className="ray-intro-bottom" aria-hidden="true">
-          <div>
-            <span>YUSUFF RIDWAN AKANNI</span>
-            <small>STRATEGY · CRAFT · SOFTWARE</small>
+        <div className="ray-contact-lockup">
+          <div className="ray-contact-credit">
+            <span>YUSUFF RIDWAN</span>
+            <em>Creative engineer</em>
           </div>
-          <div>
+          <div className="ray-contact-type">
+            <BrandWordmark className="ray-contact-echo" />
+            <BrandWordmark className="ray-contact-wordmark" />
+          </div>
+          <div className="ray-contact-note">
+            <span>DESIGN / CODE / IMAGE</span>
             <span>NG ↗ WORLDWIDE</span>
-            <small>INDEPENDENT BY DESIGN</small>
           </div>
         </div>
+        <div className="ray-contact-id">
+          <BrandMark className="ray-intro-mark" />
+          <span>
+            RAYAB
+            <br /> SELECTED WORK
+          </span>
+        </div>
       </div>
+      <button ref={skip} type="button" className="ray-intro-skip" onClick={() => finish(true)}>
+        Skip intro <span aria-hidden="true">↗</span>
+      </button>
+      <span className="ray-contact-handoff" aria-hidden="true" onAnimationStart={reveal} />
       <span
         className="ray-intro-clock"
         aria-hidden="true"

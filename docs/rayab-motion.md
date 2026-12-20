@@ -1,15 +1,18 @@
-# Rayab motion direction: The Diagonal Cut
+# Rayab: Contact Print
 
-The angles and two pieces of the supplied Rayab icon are the animation primitives. The icon appears inside a measured registration frame: soft-white ink, lime accent, near-black field. The accent seats last, and two diagonal panels pull away from the actual page. Portrait phones open top to bottom rather than left to right to preserve the cut across a narrow screen. No logo silhouette was redrawn, and the sequence fetches no new asset.
+The first pass put the Rayab icon inside a generic construction grid. This version treats the first visit as a short title sequence about the work and its maker. It uses the untouched brand vectors, the same portrait as the live homepage hero, and two existing project images (FXApp and Pulsate). The palette is paper, ink and the existing lime accent.
 
-The header uses one entrance accent and, on pointer hover or keyboard focus, a brief displacement along the cut. The footer brings in the original wordmark letter by letter, left to right, once upon entering view. The mark stays still between those events. No WebGL, video, continuous ticker, or new dependency is part of the intro.
+- **Feed:** two small prints move into the off-white stock while the portrait develops from a tight monochrome crop. The paper and image are balanced horizontally on desktop and stacked on portrait phones.
+- **Register:** the original wordmark first prints slightly out of register, then sharpens into its exact silhouette across the paper and image. The type changes ink against the surface, not by altering the logo curves.
+- **Transfer:** color returns through the portrait, the editorial layers dissolve and the underlying page begins before the transition ends. It is not a geometric wipe.
+- **Echo:** the header icon's accent registers from the side; the footer wordmark's letters register once as they enter view.
 
-This is a brand bumper, not a progress indicator. It runs for about 1.3 s on the first full entry to the portfolio per tab session, not on in-site navigation or on reload. Hash entry, standalone experiences such as Ibadan, and reduced-motion users go directly to content. Skip and Escape remove it immediately and focus the main content. Without scripting there is no interstitial, and a 1.45 s fallback releases it if its CSS clock fails.
+## Source decisions
 
-## Reference decisions
+- [Igloo Inc (Awwwards)](https://www.awwwards.com/sites/igloo-inc): open on a composed world, not a generic utility screen. Do not copy its WebGL surface or use additional GPU rendering.
+- [Brandon Yasin (Awwwards)](https://www.awwwards.com/sites/brandon-yasin) and [the build notes (Codrops)](https://tympanus.net/codrops/2026/11/04/brandon-yasin-portfolio/): borrow the relationship between physical print and digital timing, and let the page work be the reveal. Do not borrow the curtain.
+- [Dondre Green (Awwwards)](https://www.awwwards.com/sites/dondre-green) and [the build notes (Codrops)](https://tympanus.net/codrops/2025/01/07/case-study-dondre-green/): let the maker's footage and type establish identity rather than relying on a progress number; no random-letters grid here.
+- [The developer's Image Trail Intro (Codrops)](https://tympanus.net/codrops/2022/05/03/image-trail-animation-for-an-intro/): use image arrival and scale to support a compositional change. Here there are only two images and they remain readable.
+- [Movie titles on Pinterest](https://guide.pinterest.com/design/movie-with-title/): build a title-card hierarchy first; treat motion as the cut between compositions.
 
-- [R—K ’26, via Codrops](https://tympanus.net/codrops/2026/04/07/r-k-26-the-thinking-and-code-behind-a-portfolio-led-by-presence/): make the opening itself the page reveal. Rayab uses its own diagonal instead of R—K's expanding rectangular aperture.
-- [Igloo Inc, Awwwards](https://www.awwwards.com/sites/igloo-inc): a reference for treating the entry as a designed scene. Rayab deliberately does not take the WebGL approach.
-- [Studio Dumbar: DEMO 2025](https://studiodumbar.com/work/demo-2025): let motion express the identity rather than layer effects on top of it.
-- [Pinterest: Best Logo Animations](https://guide.pinterest.com/design/best-logo-animations/): put legibility first; keep the animation brief and stop on the intact mark.
-- [Gabriel Contassot's portfolio, via Codrops](https://tympanus.net/codrops/2024/04/24/case-study-gabriel-contassots-portfolio-2024/): a useful comparison for editorial restraint, but the project explicitly uses simulated progress. This implementation has no counter.
+No new external requests, dependency, video, WebGL, or simulated loading progress. The optional portfolio images already exist on the site, and the photo request is shared with the hero. A missing image does not delay access. The sequence finishes in about 1.68 seconds, with a 1.95-second fallback, and never replays on internal navigation. Deep links, standalone experiences (including Ibadan), reduced motion, and JavaScript-disabled visits bypass it. Skip and Escape return focus to main content.

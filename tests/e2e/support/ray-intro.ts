@@ -6,7 +6,7 @@ export async function extendIntroForInput(page: Page) {
   await page.addInitScript(() => {
     const original = window.setTimeout.bind(window)
     window.setTimeout = (handler, delay, ...args) =>
-      original(handler, delay === 1450 ? 6500 : delay, ...args)
+      original(handler, delay === 1950 ? 6500 : delay, ...args)
     const addStyles = () => {
       if (!document.head) return false
       const style = document.createElement('style')

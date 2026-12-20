@@ -38,7 +38,7 @@
 }
 @keyframes ray-nav-key {
   from {
-    transform: translate(-36%, 36%);
+    transform: translate(-50%, 5%);
     opacity: 0.55;
   }
   to {
@@ -52,13 +52,13 @@
     transform: none;
   }
   35% {
-    transform: translate(2px, -2px);
+    transform: translate(2px, 0);
   }
 }
 @keyframes ray-footer-type {
   from {
-    transform: translate(-3%, 21%);
-    clip-path: polygon(0 0, 100% 0, 100% 46%, 0 88%);
+    transform: translate(-8%, 2%);
+    clip-path: polygon(0 0, 78% 0, 78% 100%, 0 100%);
     opacity: 0.62;
   }
   to {
