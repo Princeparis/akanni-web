@@ -1,7 +1,10 @@
 import { test, expect } from '@playwright/test'
+import { extendIntroForInput } from './support/ray-intro'
 
 test.beforeEach(async ({ page }, testInfo) => {
-  if (!testInfo.title.includes('branded intro')) {
+  if (testInfo.title.includes('branded intro')) {
+    await extendIntroForInput(page)
+  } else {
     await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
   }
 })
