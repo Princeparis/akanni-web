@@ -1,69 +1,229 @@
+/* Three impressions of the same supplied geometry. Resting marks are the unmodified ink layer. */
+.ray-header-stage,
+.ray-footer-stage {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+
+.ray-header-stage > svg {
+  display: block;
+  overflow: visible;
+}
+
+.ray-header-offset,
+.ray-header-register,
+.ray-footer-stage .ray-footer-plate,
+.ray-footer-stage .ray-footer-transfer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ray-header-offset {
+  color: #dfff45;
+  --brand-accent: #dfff45;
+}
+
+.ray-header-register {
+  color: #f7f6ed;
+  --brand-accent: #dfff45;
+}
+
+.ray-header-register path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+
+.ray-header-register path:last-child {
+  stroke: var(--brand-accent);
+}
+
+.ray-footer-stage .ray-footer-plate {
+  color: #34440b;
+  --brand-accent: currentColor;
+}
+
+.ray-footer-plate path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ray-footer-stage .ray-footer-transfer {
+  color: #65772c;
+  --brand-accent: currentColor;
+  mix-blend-mode: multiply;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .ray-header-brand[data-ray-ready='true'] .header-brand-mark > path:last-child {
+  .ray-header-stage:not([data-ray-impression='0']) .header-brand-mark > path:first-child {
     transform-box: fill-box;
-    animation: ray-nav-key 0.54s cubic-bezier(0.2, 0.76, 0.23, 1);
+    animation: ray-index-body 0.61s cubic-bezier(0.23, 0.62, 0.24, 1) both;
   }
-  .ray-header-brand:focus-visible .header-brand-mark {
-    animation: ray-nav-cut 0.46s cubic-bezier(0.2, 0.76, 0.23, 1);
-  }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path {
+  .ray-header-stage:not([data-ray-impression='0']) .header-brand-mark > path:last-child {
     transform-box: fill-box;
-    animation: ray-footer-type 0.66s cubic-bezier(0.18, 0.78, 0.24, 1) backwards;
+    transform-origin: 54% 56%;
+    animation: ray-index-key 0.68s cubic-bezier(0.22, 0.72, 0.29, 1) both;
   }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path:nth-child(1) {
-    animation-delay: 0.18s;
+  .ray-header-stage:not([data-ray-impression='0']) .ray-header-offset {
+    animation: ray-index-offset 0.56s cubic-bezier(0.3, 0.65, 0.21, 1) both;
   }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path:nth-child(2) {
-    animation-delay: 0.135s;
+  .ray-header-stage:not([data-ray-impression='0']) .ray-header-register {
+    animation: ray-index-register 0.56s cubic-bezier(0.28, 0.69, 0.28, 1) both;
   }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path:nth-child(3) {
-    animation-delay: 0.09s;
+
+  .footer-brand[data-ray-signed='true'] {
+    --ray-press-curve: cubic-bezier(0.53, 0.02, 0.21, 1);
   }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path:nth-child(4) {
-    animation-delay: 0.045s;
+  .footer-brand[data-ray-signed='true'] .ray-footer-plate {
+    animation: ray-press-plate 1.25s var(--ray-press-curve) both;
   }
-  .footer-brand[data-ray-signed='true'] .footer-brand-wordmark > path:last-child {
-    animation-delay: 0.22s;
+  .footer-brand[data-ray-signed='true'] .ray-footer-transfer {
+    animation: ray-press-travel 1.02s 0.06s var(--ray-press-curve) both;
+  }
+  .footer-brand[data-ray-signed='true'] .ray-footer-ink {
+    animation: ray-press-print 1.05s 0.1s var(--ray-press-curve) both;
   }
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .ray-header-brand:hover .header-brand-mark {
-    animation: ray-nav-cut 0.46s cubic-bezier(0.2, 0.76, 0.23, 1);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .ray-header-brand .header-brand-mark {
     transition: none;
   }
 }
-@keyframes ray-nav-key {
-  from {
-    transform: translate(-50%, 5%);
-    opacity: 0.55;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-@keyframes ray-nav-cut {
+
+@keyframes ray-index-body {
   0%,
   100% {
     transform: none;
   }
-  35% {
-    transform: translate(2px, 0);
+  24% {
+    transform: translate(-4%, 0) skewX(-8deg);
+  }
+  60% {
+    transform: translate(1.5%, 0) skewX(2deg);
   }
 }
-@keyframes ray-footer-type {
-  from {
-    transform: translate(-8%, 2%);
-    clip-path: polygon(0 0, 78% 0, 78% 100%, 0 100%);
-    opacity: 0.62;
-  }
-  to {
+
+@keyframes ray-index-key {
+  0%,
+  100% {
     transform: none;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  28% {
+    transform: translate(24%, -69%) rotate(-28deg);
+  }
+  61% {
+    transform: translate(3%, 5%) rotate(7deg);
+  }
+  82% {
+    transform: translate(-3%, -5%) rotate(-2deg);
+  }
+}
+
+@keyframes ray-index-offset {
+  0% {
+    opacity: 0;
+    transform: none;
+    clip-path: inset(53% 1% 29% 1%);
+  }
+  26% {
+    opacity: 0.89;
+    transform: translate(16%, -5%);
+    clip-path: inset(23% 1% 58% 1%);
+  }
+  56% {
+    opacity: 0.58;
+    transform: translate(-4%, 3%);
+    clip-path: inset(56% 1% 26% 1%);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+    clip-path: inset(73% 1% 18% 1%);
+  }
+}
+
+@keyframes ray-index-register {
+  0%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  35% {
+    opacity: 0.58;
+    transform: translate(6%, 0);
+  }
+  69% {
+    opacity: 0.24;
+    transform: translate(1%, 0);
+  }
+}
+
+/* The diagonal belongs to the press front, not to a full-page transition. */
+@keyframes ray-press-plate {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate(1.1%, -5%);
+  }
+  31% {
+    opacity: 0.52;
+    clip-path: inset(0 31% 0 0);
+  }
+  63% {
+    opacity: 0.51;
+    clip-path: inset(0);
+    transform: translate(0.55%, -3%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+
+@keyframes ray-press-travel {
+  0% {
+    opacity: 0;
+    clip-path: polygon(-21% 0, -7% 0, -10% 100%, -26% 100%);
+    transform: translate(1.1%, -3.5%);
+  }
+  25% {
+    opacity: 0.64;
+  }
+  74% {
+    opacity: 0.51;
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(106% 0, 123% 0, 120% 100%, 102% 100%);
+    transform: none;
+  }
+}
+
+@keyframes ray-press-print {
+  0% {
+    opacity: 0.5;
+    clip-path: polygon(-3% -4%, -3% -4%, -7% 104%, -7% 104%);
+    transform: translate(-1.25%, 3.5%);
+  }
+  42% {
     opacity: 1;
+  }
+  82% {
+    clip-path: polygon(-3% -4%, 106% -4%, 102% 104%, -3% 104%);
+  }
+  100% {
+    clip-path: polygon(-3% -4%, 107% -4%, 105% 104%, -3% 104%);
+    transform: none;
   }
 }

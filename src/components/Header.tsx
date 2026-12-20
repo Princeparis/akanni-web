@@ -18,6 +18,28 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function Header() {
   const introReady = useIntroReady()
+  const [brandImpression, setBrandImpression] = useState(0)
+  const brandPlayed = useRef(false)
+  function impressBrand() {
+    if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return
+    brandPlayed.current = true
+    setBrandImpression((impression) => impression + 1)
+  }
+  useEffect(() => {
+    if (!introReady || brandPlayed.current) return
+    const delay = document.querySelector('.brand-intro') ? 685 : 180
+    const deadline = window.setTimeout(() => {
+      if (
+        brandPlayed.current ||
+        !window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+      )
+        return
+      brandPlayed.current = true
+      setBrandImpression(1)
+    }, delay)
+    return () => window.clearTimeout(deadline)
+  }, [introReady])
+
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [sound, setSound] = useState(false)
@@ -186,8 +208,22 @@ export default function Header() {
           className="wordmark ray-header-brand"
           aria-label="Rayab home"
           data-ray-ready={introReady}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== 'touch') impressBrand()
+          }}
+          onFocus={(event) => {
+            if (event.currentTarget.matches(':focus-visible')) impressBrand()
+          }}
         >
-          <BrandMark className="header-brand-mark" />
+          <span
+            key={brandImpression}
+            className="ray-header-stage"
+            data-ray-impression={brandImpression}
+          >
+            <BrandMark className="header-brand-mark" />
+            <BrandMark className="ray-header-offset" />
+            <BrandMark className="ray-header-register" />
+          </span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (

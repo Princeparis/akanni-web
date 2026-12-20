@@ -84,7 +84,11 @@ export default function Footer() {
         data-ray-signed={signed}
         aria-label="Rayab home"
       >
-        <BrandWordmark className="footer-brand-wordmark" />
+        <span className="ray-footer-stage">
+          <BrandWordmark className="footer-brand-wordmark ray-footer-ink" />
+          <BrandWordmark className="footer-brand-wordmark ray-footer-plate" />
+          <BrandWordmark className="footer-brand-wordmark ray-footer-transfer" />
+        </span>
       </Link>
       <div className="footer-bottom">
         <div className="footer-socials">

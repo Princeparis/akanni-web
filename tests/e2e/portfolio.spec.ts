@@ -22,7 +22,7 @@ test('branded intro plays, releases the page, and uses the supplied Rayab SVG id
   await expect(page.locator('.site-content')).not.toHaveAttribute('inert', '')
   await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
   await expect(page.locator('.header-brand-mark')).toHaveAttribute('viewBox', '0 0 563 568')
-  await expect(page.locator('.footer-brand-wordmark')).toHaveAttribute('viewBox', '0 0 1283 238')
+  await expect(page.locator('.ray-footer-ink')).toHaveAttribute('viewBox', '0 0 1283 238')
   expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(
     /machina/i,
   )
