@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import { IBADAN_ROUTE } from './site-routes'
 import './route-turn.css'
 
 type Options = { replace?: boolean; scroll?: boolean }
@@ -28,7 +29,10 @@ export const useTurnNavigation = () => useContext(TurnContext)
 
 const NETWORK_BUDGET_MS = 1100
 const isPortfolioPath = (path: string) =>
-  path === '/' || path === '/gallery' || /^\/(portfolio|playground)(\/[a-z0-9-]+)?$/.test(path)
+  path === '/' ||
+  path === '/gallery' ||
+  path === IBADAN_ROUTE ||
+  /^\/(portfolio|playground)(\/[a-z0-9-]+)?$/.test(path)
 
 export default function RouteTurn({ children }: { children: ReactNode }) {
   const pathname = usePathname()

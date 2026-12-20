@@ -46,5 +46,5 @@ informs snapshot timing and the bypass when browser support is absent.
 
 The outgoing view stays in place until Next commits the destination or the
 short network budget expires. Escape hands off immediately. Reduced motion,
-anchors, browser history and modifier clicks retain normal behavior. Ibadan
-keeps its own story entrance, independent of global navigation.
+anchors, browser history and modifier clicks retain normal behavior. The same
+turn links the portfolio and the Ibadan film; direct visits never play it.

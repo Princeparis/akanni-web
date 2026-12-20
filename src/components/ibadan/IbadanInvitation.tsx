@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import './invitation.css'
 
 export default function IbadanInvitation() {

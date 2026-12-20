@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { BrandMark } from '@/components/Brand'
 import { ibadanChapters, ibadanEdition, ibadanSources } from '@/data/ibadan'

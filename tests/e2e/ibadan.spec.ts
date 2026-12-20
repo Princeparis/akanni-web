@@ -20,6 +20,7 @@ test('Mapo deep-links, reverses angle, and distinguishes illustration from later
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/ibadan?chapter=mapo', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.ibf-issue')).toHaveText('03 / 05', { timeout: 15000 })
   const scene = page.locator('#mapo')
   await expect(scene.getByRole('heading', { name: 'What power looked over.' })).toBeVisible()
   await expect(scene.locator('[data-mapo-shot]')).toHaveAttribute('data-mapo-shot', 'street')
