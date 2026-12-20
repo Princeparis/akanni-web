@@ -4,6 +4,7 @@ import SelectedWork from '@/components/SelectedWork'
 import About from '@/components/About'
 import Reveal from '@/components/Reveal'
 import MagneticLink from '@/components/MagneticLink'
+import RayLink from '@/components/RayLink'
 import { Asterisk } from '@/components/Icons'
 import IbadanInvitation from '@/components/ibadan/IbadanInvitation'
 
@@ -36,7 +37,11 @@ export default function Home() {
         </Reveal>
         <div className="visual-teaser-images">
           {[4, 8, 11].map((number, i) => (
-            <a key={number} href="/gallery" aria-label={`Explore visual diary, image ${i + 1}`}>
+            <RayLink
+              key={number}
+              href="/gallery"
+              aria-label={`Explore visual diary, image ${i + 1}`}
+            >
               <Image
                 width={500}
                 height={600}
@@ -44,7 +49,7 @@ export default function Home() {
                 src={`/assets/img${number}.jpeg`}
                 alt="Photography from Akanni’s visual diary"
               />
-            </a>
+            </RayLink>
           ))}
         </div>
         <div className="visual-teaser-bottom">

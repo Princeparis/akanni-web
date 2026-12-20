@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import { useRef, type ReactNode, type MouseEvent } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'

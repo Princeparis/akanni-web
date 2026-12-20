@@ -13,7 +13,7 @@ import {
 import { usePathname } from 'next/navigation'
 import { useLenis } from 'lenis/react'
 import { BrandMark, BrandWordmark } from './Brand'
-import { INTRO_ATTRIBUTE, INTRO_STORAGE_KEY } from './intro-bootstrap'
+import { INTRO_ATTRIBUTE, INTRO_RELEASE_WATCHDOG_MS, INTRO_STORAGE_KEY } from './intro-bootstrap'
 import './intro.css'
 
 const IntroContext = createContext(true)
@@ -48,7 +48,10 @@ function BrandLoader({
       skip.current?.focus()
     onPreference()
     // The sequence must never leave the page blocked if CSS animations don't complete.
-    const deadline = window.setTimeout(() => finish(document.activeElement === skip.current), 1950)
+    const deadline = window.setTimeout(
+      () => finish(document.activeElement === skip.current),
+      INTRO_RELEASE_WATCHDOG_MS,
+    )
     return () => {
       clearTimeout(deadline)
       media.removeEventListener('change', onPreference)

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import Image from 'next/image'
 import { useRef, useState, type MouseEvent } from 'react'
 import gsap from 'gsap'

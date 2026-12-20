@@ -12,7 +12,7 @@
   isolation: isolate;
   color: var(--ray-ink);
   background: var(--ray-paper);
-  animation: ray-contact-clear 0.55s 1.12s ease-out both;
+  animation: ray-contact-clear 0.61s 1.86s ease-out both;
 }
 
 .ray-contact-scene {
@@ -29,7 +29,7 @@
     radial-gradient(ellipse at 14% 100%, #2c30204d, transparent 62%),
     linear-gradient(115deg, var(--ray-paper), #121310 72%, #1a1b16);
   border-inline-end: 1px solid #f7f6ed25;
-  animation: ray-stock-pass 0.7s 0.96s var(--ray-drop) both;
+  animation: ray-stock-pass 0.72s 1.63s var(--ray-drop) both;
 }
 
 /* Two optical passes share a single existing image request. */
@@ -39,7 +39,7 @@
   overflow: hidden;
   background: #171a16;
   clip-path: inset(0);
-  animation: ray-aperture 1.66s var(--ray-lens) both;
+  animation: ray-aperture 2.45s var(--ray-lens) both;
 }
 .ray-contact-negative,
 .ray-contact-positive {
@@ -51,13 +51,13 @@
 }
 .ray-contact-negative {
   filter: grayscale(1) brightness(0.8) contrast(1.27);
-  animation: ray-optical-pull 1.7s var(--ray-lens) both;
+  animation: ray-optical-pull 2.46s var(--ray-lens) both;
 }
 .ray-contact-positive {
   filter: saturate(0.7) brightness(0.9) contrast(1.05);
   animation:
-    ray-optical-pull 1.7s var(--ray-lens) both,
-    ray-develop 0.6s 0.55s var(--ray-drop) both;
+    ray-optical-pull 2.46s var(--ray-lens) both,
+    ray-develop 0.73s 0.75s var(--ray-drop) both;
 }
 .ray-contact-portrait::after {
   content: '';
@@ -96,7 +96,7 @@
   padding-bottom: clamp(11px, 2.4vh, 22px);
   animation:
     ray-type-rise 0.45s 0.14s var(--ray-lens) both,
-    ray-film-caption 0.26s 1.07s ease-out forwards;
+    ray-film-caption 0.34s 1.64s ease-out forwards;
 }
 .ray-contact-credit em {
   font-family: var(--font-montreal), sans-serif;
@@ -110,11 +110,11 @@
   margin-top: clamp(8px, 1.8vh, 21px);
   animation:
     ray-type-rise 0.52s 0.25s var(--ray-lens) both,
-    ray-film-caption 0.26s 1.07s ease-out forwards;
+    ray-film-caption 0.34s 1.64s ease-out forwards;
 }
 .ray-contact-type {
   display: grid;
-  animation: ray-title-depart 0.52s 1.05s var(--ray-drop) both;
+  animation: ray-title-depart 0.6s 1.6s var(--ray-drop) both;
   color: var(--ray-ink);
 }
 .ray-contact-wordmark,
@@ -142,7 +142,7 @@
   align-items: center;
   gap: 11px;
   color: var(--ray-ink);
-  animation: ray-film-caption 0.3s 1.17s ease-out both;
+  animation: ray-film-caption 0.4s 1.74s ease-out both;
 }
 .ray-intro-mark {
   width: 35px;
@@ -157,7 +157,7 @@
   display: flex;
   align-items: flex-start;
   gap: clamp(8px, 1.2vw, 22px);
-  animation: ray-film-caption 0.26s 1.18s ease-out both;
+  animation: ray-film-caption 0.36s 1.72s ease-out both;
 }
 .ray-contact-print {
   display: flex;
@@ -222,10 +222,10 @@
   pointer-events: none;
 }
 .ray-contact-handoff {
-  animation: ray-intro-clock 0.01s 0.99s both;
+  animation: ray-intro-clock 0.01s 1.76s both;
 }
 .ray-intro-clock {
-  animation: ray-intro-clock 1.68s linear both;
+  animation: ray-intro-clock 2.48s linear both;
 }
 
 @keyframes ray-stock-pass {
@@ -238,10 +238,10 @@
   0% {
     clip-path: inset(0 100% 0 0);
   }
-  39% {
+  29% {
     clip-path: inset(0);
   }
-  71% {
+  73% {
     clip-path: inset(0);
     transform: none;
   }
@@ -391,7 +391,7 @@
   0% {
     clip-path: inset(0 0 100%);
   }
-  38% {
+  29% {
     clip-path: inset(0);
     transform: none;
   }

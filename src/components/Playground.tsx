@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import Image from 'next/image'
 import matterPreview from '../../public/assets/playground/matter-preview.webp'
 import pulsePreview from '../../public/assets/playground/pulse-preview.webp'

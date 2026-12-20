@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import { useEffect, useRef, useState } from 'react'
 import { experiments } from '@/data/experiments'
 import CanvasScene from './CanvasScene'

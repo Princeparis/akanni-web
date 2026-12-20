@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
@@ -10,6 +10,7 @@ import { useLenis } from 'lenis/react'
 import { Arrow } from './Icons'
 import { BrandMark } from './Brand'
 import { useIntroReady } from './Intro'
+import { useSpliceNavigation } from './RouteSplice'
 import './brand-motion.css'
 import HeaderGlass from './HeaderGlass'
 import { CONTACT_EMAIL } from '@/lib/contact'
@@ -18,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function Header() {
   const introReady = useIntroReady()
+  const splice = useSpliceNavigation()
   const [brandImpression, setBrandImpression] = useState(0)
   const brandPlayed = useRef(false)
   function impressBrand() {
@@ -134,7 +136,7 @@ export default function Header() {
     const finish = () => {
       menu.current?.close()
       setOpen(false)
-      if (destination) router.push(destination)
+      if (destination && !splice(destination)) router.push(destination)
     }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       finish()

@@ -96,13 +96,13 @@ export default function IbadanInvitation() {
           A city made <em>and remade.</em>
         </p>
         <p>
-          A place I come from. Pick a point on the atlas to see who shaped the city and what they
-          left behind.
+          A place I come from. Pick a point on the atlas, then step inside a 3D diorama shaped by
+          the chapter’s history.
         </p>
         <div className="ibadan-invitation-note">
           <span>06 ACTS</span>
           <span>18 CHAPTERS</span>
-          <span>3D + TEXT</span>
+          <span>DIORAMAS + TEXT</span>
         </div>
       </div>
       <div className="ibadan-invitation-atlas" aria-label="Four moments from Ibadan’s history">
@@ -154,9 +154,6 @@ export default function IbadanInvitation() {
             href={href}
             onClick={(event) => {
               if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-              try {
-                sessionStorage.setItem('ibadan-enter-from-home', 'true')
-              } catch {}
               if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
               event.preventDefault()
               if (leaving) return

@@ -1,5 +1,8 @@
 import type { Page } from '@playwright/test'
-import { INTRO_PRIME_BUDGET } from '../../../src/components/intro-bootstrap'
+import {
+  INTRO_PRIME_BUDGET,
+  INTRO_RELEASE_WATCHDOG_MS,
+} from '../../../src/components/intro-bootstrap'
 
 // The browser driver and app compete for CPU on CI. Keep the real animation
 // duration, but leave time to reliably inspect the pre-hydration boundary.
@@ -15,10 +18,10 @@ export async function extendPrimeForTest(page: Page) {
 // The automatic-release test below exercises the real, unmodified duration.
 export async function extendIntroForInput(page: Page) {
   await extendPrimeForTest(page)
-  await page.addInitScript(() => {
+  await page.addInitScript((watchdog) => {
     const original = window.setTimeout.bind(window)
     window.setTimeout = (handler, delay, ...args) =>
-      original(handler, delay === 1950 ? 6500 : delay, ...args)
+      original(handler, delay === watchdog ? 6500 : delay, ...args)
     const addStyles = () => {
       if (!document.head) return false
       const style = document.createElement('style')
@@ -32,5 +35,5 @@ export async function extendIntroForInput(page: Page) {
       })
       observer.observe(document, { childList: true, subtree: true })
     }
-  })
+  }, INTRO_RELEASE_WATCHDOG_MS)
 }

@@ -1,0 +1,281 @@
+/* One splice in a strip of contact prints. Pure compositor motion on the
+   outer layers; the portfolio stock and images do not require WebGL. */
+.ray-splice {
+  --stock: #0b0b0b;
+  --ink: #f7f6ed;
+  --lime: #d9fe62;
+  --sp-axis: cubic-bezier(0.72, 0.06, 0.18, 1);
+  position: fixed;
+  z-index: 995;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: none;
+  isolation: isolate;
+  color: var(--ink);
+  font:
+    700 clamp(9px, 1vw, 12px) / 1.1 var(--font-machina),
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.ray-splice-gate,
+.ray-splice-stock {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ray-splice-gate {
+  background: var(--stock);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.ray-splice-stock {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 70% 83%, #24271a 0%, transparent 40%),
+    linear-gradient(120deg, #131510 0%, #0c0d0a 46%, #131512 100%);
+}
+.ray-splice-stock::before {
+  content: '';
+  position: absolute;
+  inset: 4.6vh 4.5vw;
+  border: 1px solid #f7f6ed29;
+  pointer-events: none;
+}
+.ray-splice-perf {
+  position: absolute;
+  height: 4px;
+  right: 4.5vw;
+  left: 4.5vw;
+  background: repeating-linear-gradient(90deg, #e6e8d5 0 8px, transparent 8px 22px);
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, black, #0005 35%, #0005 65%, black);
+}
+.ray-splice-perf-top {
+  top: calc(4.6vh + 11px);
+}
+.ray-splice-perf-bottom {
+  bottom: calc(4.6vh + 11px);
+}
+.ray-splice-stock-id {
+  position: absolute;
+  top: 10vh;
+  left: 8vw;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.ray-splice-stock-id svg {
+  width: clamp(24px, 3vw, 43px);
+  height: auto;
+  --brand-accent: var(--lime);
+}
+.ray-splice-composition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: clamp(10px, 2vw, 35px);
+  width: min(66vw, 760px);
+  position: relative;
+  transform: rotate(-9deg) translateY(-3svh);
+}
+.ray-splice-card {
+  color: var(--ink);
+  min-width: 0;
+  padding: clamp(5px, 1vw, 12px);
+  border: 1px solid #f7f6ed81;
+  box-shadow: 0 20px 55px #0008;
+  background: #22241d;
+}
+.ray-splice-card-out {
+  transform: translateY(-15%) scale(0.92);
+  opacity: 0.68;
+  filter: grayscale(1);
+}
+.ray-splice-card-in {
+  transform: translateY(13%) scale(1.08);
+  border-color: var(--splice-tint, var(--lime));
+}
+.ray-splice-card-window {
+  aspect-ratio: 1.55;
+  display: flex;
+  align-items: flex-end;
+  padding: 5%;
+  position: relative;
+  background-color: #161713;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ray-splice-card-window::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #0b0b0bd1, transparent 75%),
+    repeating-linear-gradient(120deg, #b4bd981c 0 1px, transparent 1px 12px);
+}
+.ray-splice-card-window span {
+  font-family: var(--font-machina), sans-serif;
+  font-size: clamp(24px, 5.4vw, 75px);
+  font-weight: 1000;
+  letter-spacing: -0.1em;
+  line-height: 0.9;
+}
+.ray-splice-card > div:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+.ray-splice-card > div:last-child span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ray-splice-seam {
+  position: absolute;
+  z-index: 2;
+  top: -16%;
+  bottom: -16%;
+  left: 50%;
+  width: 2px;
+  background: var(--lime);
+  box-shadow: 0 0 40px #d9fe625c;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+.ray-splice-destination {
+  position: absolute;
+  right: 8vw;
+  bottom: 10vh;
+  left: 8vw;
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.ray-splice-destination span {
+  color: var(--lime);
+}
+.ray-splice-destination strong {
+  font:
+    1000 clamp(30px, 8.5vw, 130px) / 0.81 var(--font-machina),
+    sans-serif;
+  letter-spacing: -0.085em;
+}
+.ray-splice[data-ray-splice='close'] .ray-splice-gate {
+  animation: splice-draw 0.29s var(--sp-axis) both;
+}
+.ray-splice[data-ray-splice='close'] .ray-splice-stock {
+  animation: splice-register 0.3s var(--sp-axis) both;
+}
+.ray-splice[data-ray-splice='hold'] .ray-splice-seam,
+.ray-splice[data-ray-splice='open'] .ray-splice-seam {
+  animation: splice-flare 0.34s var(--sp-axis) both;
+}
+.ray-splice[data-ray-splice='open'] .ray-splice-gate {
+  animation: splice-release 0.51s var(--sp-axis) both;
+}
+.ray-splice[data-ray-splice='open'] .ray-splice-stock {
+  animation: splice-reel 0.48s var(--sp-axis) both;
+}
+@keyframes splice-draw {
+  from {
+    clip-path: polygon(0 130%, 100% 100%, 100% 130%, 0 130%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes splice-register {
+  0% {
+    clip-path: inset(100% 0 0);
+    transform: translateY(5%);
+  }
+  100% {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes splice-flare {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  49% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0.58;
+  }
+}
+@keyframes splice-release {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+}
+@keyframes splice-reel {
+  0% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  55% {
+    clip-path: inset(0 0 36%);
+    transform: translateY(-12%);
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+    transform: translateY(-22%);
+  }
+}
+@media (max-width: 690px) {
+  .ray-splice-stock-id {
+    left: 8vw;
+    top: 11svh;
+  }
+  .ray-splice-composition {
+    width: 82vw;
+    gap: 12px;
+  }
+  .ray-splice-card > div:last-child {
+    font-size: clamp(7px, 2.1vw, 11px);
+  }
+  .ray-splice-card > div:last-child span:first-child {
+    flex: none;
+  }
+  .ray-splice-destination {
+    bottom: 12svh;
+  }
+  .ray-splice-destination strong {
+    font-size: clamp(36px, 10vw, 84px);
+  }
+}
+@media (max-height: 475px) and (orientation: landscape) {
+  .ray-splice-composition {
+    width: min(50vw, 510px);
+    transform: rotate(-7deg) translateY(-4vh);
+  }
+  .ray-splice-destination strong {
+    font-size: min(8vw, 16vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ray-splice {
+    display: none;
+  }
+}

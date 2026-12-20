@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { projects, getProject } from '@/data/projects'

@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '@/components/RayLink'
 import dynamic from 'next/dynamic'
 import { useRef } from 'react'
 import gsap from 'gsap'

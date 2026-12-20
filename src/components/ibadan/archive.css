@@ -1,0 +1,832 @@
+.ida {
+  --night: #17141c;
+  --paper: #f2dec8;
+  --glow: #f8bf8f;
+  --muted: #c8aa9f;
+  --line: #b88b7549;
+  --body: var(--font-montreal), system-ui, sans-serif;
+  color: var(--paper);
+  background: var(--night);
+  min-height: 100svh;
+  font-family: var(--body);
+  width: 100%;
+  overflow: clip;
+  color-scheme: dark;
+}
+.ida *,
+.ida *::before,
+.ida *::after {
+  box-sizing: border-box;
+}
+.ida button {
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.ida :where(a, button, summary):focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 4px;
+}
+.ida :where(p, h1, h2, h3, h4) {
+  margin: 0;
+}
+.ida :where(a) {
+  color: inherit;
+}
+.ida-top {
+  height: 76px;
+  padding: 0 clamp(18px, 4vw, 67px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
+  background: #18131b;
+  border-bottom: 1px solid var(--line);
+}
+.ida-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font:
+    10px/1.32 var(--font-machina),
+    monospace;
+  letter-spacing: 0.09em;
+}
+.ida-brand svg {
+  width: 32px;
+  height: 32px;
+  color: var(--paper);
+  --brand-green: #eca979;
+}
+.ida-edition {
+  font:
+    10px/1.43 var(--font-machina),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  text-align: center;
+  color: var(--muted);
+}
+.ida-menu {
+  display: flex;
+  gap: 8px;
+}
+.ida-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font:
+    10px var(--font-machina),
+    monospace;
+}
+.ida-menu i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.ida-menu [aria-pressed='true'] i {
+  background: var(--glow);
+  box-shadow: 0 0 8px var(--glow);
+}
+.ida-menu button:hover,
+.ida-secondary:hover,
+.ida-actions button:hover {
+  border-color: var(--glow);
+}
+.ida-audio-note {
+  position: absolute;
+  z-index: 7;
+  right: 15px;
+  max-width: min(350px, 90vw);
+  padding: 8px 12px;
+  background: var(--night);
+  color: var(--paper);
+}
+
+.ida-cover {
+  min-height: max(660px, calc(100svh - 76px));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding: 48px clamp(22px, 8vw, 122px) 90px;
+  background:
+    linear-gradient(113deg, #18121d 14%, #1c1624ed 43%, #1f1828ad 76%),
+    radial-gradient(ellipse at 78% 40%, #52323e, #22182b 54%, #18131b);
+}
+.ida-cover-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ida-cover-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #f4986a12 0 1px, transparent 1px 5px);
+  opacity: 0.2;
+}
+.ida-cover-art svg {
+  position: absolute;
+  width: min(95vw, 1420px);
+  height: 100%;
+  left: 18%;
+  top: 0;
+  fill: none;
+  stroke: #e4957352;
+  stroke-width: 1;
+}
+.ida-cover-art path {
+  stroke: #ffd096ba;
+  stroke-dasharray: 3 9;
+}
+.ida-cover-art circle {
+  fill: var(--glow);
+}
+.ida-cover-art > span {
+  position: absolute;
+  top: 15%;
+  right: 8%;
+  font:
+    11px var(--font-machina),
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.13em;
+}
+.ida-cover-copy {
+  max-width: 720px;
+}
+.ida-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font:
+    10px/1.4 var(--font-machina),
+    monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ida-kicker span {
+  border: 1px solid var(--line);
+  color: var(--glow);
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+.ida-cover h1 {
+  font:
+    400 clamp(103px, 18.5vw, 278px) / 0.76 var(--font-montreal),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.11em;
+  margin: 36px 0 25px;
+  white-space: nowrap;
+}
+.ida-cover h1 span {
+  color: var(--glow);
+}
+.ida-cover-line {
+  font-size: clamp(25px, 5vw, 68px);
+  line-height: 0.92;
+  letter-spacing: -0.052em;
+}
+.ida-cover-line em {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  color: var(--glow);
+}
+.ida-cover-deck {
+  max-width: 390px;
+  margin: 24px 0 26px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.56;
+}
+.ida-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ida .ida-primary,
+.ida .ida-secondary {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  font:
+    11px/1.2 var(--font-machina),
+    monospace;
+  letter-spacing: 0.035em;
+}
+.ida .ida-primary {
+  background: var(--glow);
+  color: #25141d;
+  border-color: var(--glow);
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+}
+.ida .ida-primary:hover {
+  background: #ffe0c1;
+  color: #1c1220;
+}
+.ida-cover-foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 13px;
+  padding: 17px clamp(20px, 4vw, 67px);
+  border-top: 1px solid var(--line);
+  font:
+    9px var(--font-machina),
+    monospace;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.ida-journey {
+  display: grid;
+  grid-template-columns: minmax(272px, min(34vw, 490px)) minmax(0, 1fr);
+  grid-template-rows: minmax(440px, 1fr) 62px;
+  height: max(650px, calc(100svh - 76px));
+  min-width: 0;
+}
+.ida-screen {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #22192d;
+}
+.ida-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px #100b17aa;
+  background:
+    linear-gradient(180deg, #1d1620aa, transparent 21%, transparent 74%, #1d1620cc),
+    repeating-linear-gradient(0deg, #ffc0930a 0 1px, transparent 1px 4px);
+}
+.ida-canvas,
+.ida-poster {
+  position: absolute;
+  inset: 0;
+}
+.ida-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  max-width: none;
+}
+.ida-canvas canvas:active {
+  cursor: grabbing;
+}
+.ida-poster {
+  background-size: min(60%, 56vh) auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #2a1c2d;
+  opacity: 0.68;
+}
+.ida-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.ida-pins button {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ebbb98aa;
+  background: #221525eb;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px #1b122255;
+  color: var(--glow);
+  pointer-events: auto;
+  font:
+    12px var(--font-machina),
+    monospace;
+}
+.ida-pins button:hover {
+  color: var(--night);
+  background: var(--glow);
+}
+.ida-pins button[hidden] {
+  display: none;
+}
+.ida-view-label {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 24px;
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+}
+.ida-view-label b,
+.ida-view-edge,
+.ida-scene-footer > span {
+  font:
+    10px/1.2 var(--font-machina),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--glow);
+}
+.ida-view-label span {
+  font-size: clamp(17px, 2.65vw, 33px);
+  letter-spacing: -0.03em;
+}
+.ida-view-edge {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  top: 24px;
+  display: grid;
+  text-align: right;
+  gap: 8px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.ida-scene-footer {
+  position: absolute;
+  z-index: 5;
+  bottom: 16px;
+  left: 23px;
+  right: 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.ida-orbit {
+  display: flex;
+  pointer-events: auto;
+}
+.ida-orbit button {
+  width: 46px;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: #211825ee;
+}
+.ida-orbit button + button {
+  border-left: 0;
+}
+.ida-orbit button:hover {
+  background: #744f60;
+}
+.ida-chapter {
+  grid-column: 1;
+  grid-row: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #694657 #211826;
+  border-right: 1px solid var(--line);
+  padding: clamp(21px, 4vw, 58px);
+  padding-top: clamp(23px, 3.6vw, 55px);
+  background: linear-gradient(161deg, #241a28, #19151f 73%);
+}
+.ida-heading {
+  padding: 25px 0 24px;
+  animation: ida-caption 0.58s cubic-bezier(0.18, 0.62, 0.21, 1) both;
+}
+@keyframes ida-caption {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ida-date {
+  color: var(--glow);
+  font:
+    12px var(--font-machina),
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ida-heading h1 {
+  font:
+    400 clamp(37px, 4.15vw, 69px) / 0.92 var(--font-montreal),
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 12px 0 17px;
+  overflow-wrap: anywhere;
+}
+.ida-heading h1:focus {
+  outline: none;
+}
+.ida-heading p,
+.ida-field-note p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ida-sights {
+  border-top: 1px solid var(--line);
+}
+.ida-sights-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.ida-sights-top span,
+.ida-sights-top button,
+.ida-story-options button,
+.ida-disclaimer {
+  font:
+    10px/1.43 var(--font-machina),
+    monospace;
+  letter-spacing: 0.045em;
+  color: var(--muted);
+}
+.ida-sights-top button {
+  min-height: 44px;
+  padding: 7px 2px;
+}
+.ida-sights-top button[aria-pressed='true'] {
+  color: var(--glow);
+}
+.ida .ida-sight {
+  display: grid;
+  grid-template-columns: 26px 1fr 16px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: 45px;
+  padding: 5px 8px;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.ida-sight span,
+.ida-sight b {
+  color: var(--glow);
+  font:
+    10px var(--font-machina),
+    monospace;
+}
+.ida-sight strong {
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.2;
+}
+.ida-sight[aria-pressed='true'],
+.ida-sight:hover {
+  background: #f8bf8f19;
+}
+.ida-field-note {
+  padding: 15px 9px 9px;
+  border-left: 1px solid var(--line);
+}
+.ida-field-note h2 {
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: normal;
+  color: var(--glow);
+  margin-bottom: 7px;
+}
+.ida-field-note a {
+  font:
+    10px var(--font-machina),
+    monospace;
+  display: inline-block;
+  padding: 10px 0;
+  color: var(--glow);
+}
+.ida-story-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 13px;
+  margin-top: 14px;
+}
+.ida-story-options button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  padding: 0;
+}
+.ida-story-options button:hover {
+  color: var(--glow);
+}
+.ida-disclaimer {
+  margin-top: 6px;
+}
+.ida-transport {
+  grid-row: 2;
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr minmax(150px, auto) auto 1fr;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 0 clamp(16px, 4vw, 68px);
+  background: #18131b;
+}
+.ida-transport button {
+  min-height: 44px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ida-transport > button:first-child {
+  justify-self: start;
+}
+.ida-transport > button:last-child {
+  justify-self: end;
+  color: var(--glow);
+}
+.ida-transport > button span {
+  font:
+    11px var(--font-machina),
+    monospace;
+}
+.ida-transport button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+.ida-act-track {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.ida-act-track button {
+  position: relative;
+  color: var(--muted);
+  font:
+    10px var(--font-machina),
+    monospace;
+  min-width: 44px;
+}
+.ida-act-track button::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 7px;
+  right: 7px;
+  height: 2px;
+  background: var(--line);
+}
+.ida-act-track button[data-current='true'],
+.ida-act-track button:hover {
+  color: var(--glow);
+}
+.ida-act-track button[data-current='true']::before {
+  background: var(--glow);
+}
+.ida-progress {
+  white-space: nowrap;
+  color: var(--muted);
+  font:
+    10px var(--font-machina),
+    monospace;
+}
+
+.ida-dialog {
+  position: fixed;
+  background: #231826;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  padding: clamp(18px, 4vw, 54px);
+  width: min(740px, calc(100vw - 24px));
+  max-height: 85svh;
+  overflow: auto;
+}
+.ida-dialog::backdrop {
+  background: #160d19b8;
+  backdrop-filter: blur(5px);
+}
+.ida-dialog-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ida-dialog-top button {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+  text-align: center;
+  border: 1px solid var(--line);
+}
+.ida-dialog h2 {
+  font-size: clamp(37px, 6vw, 72px);
+  letter-spacing: -0.058em;
+  font-weight: 400;
+  line-height: 1;
+  padding: 20px 0;
+}
+.ida-dialog h3 {
+  font-weight: normal;
+  font-size: 23px;
+  letter-spacing: -0.031em;
+  margin: 22px 0 9px;
+}
+.ida-dialog h4 {
+  font-weight: normal;
+  font-size: 16px;
+  margin: 8px 0;
+}
+.ida-dialog p,
+.ida-dialog ul {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--muted);
+  margin-bottom: 11px;
+}
+.ida-dialog a,
+.ida-dialog section > span {
+  color: var(--glow);
+}
+.ida-dialog section > span {
+  font:
+    10px var(--font-machina),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+.ida-index {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 20px;
+}
+.ida-index section,
+.ida-source {
+  padding: 14px;
+  border: 1px solid var(--line);
+}
+.ida-index h3 {
+  margin: 9px 0;
+}
+.ida-index button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  gap: 3px 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.2;
+}
+.ida-index button span {
+  grid-column: 1/-1;
+  font:
+    9px var(--font-machina),
+    monospace;
+  color: var(--muted);
+}
+.ida-index button b {
+  color: var(--glow);
+  font-weight: normal;
+}
+.ida-source {
+  margin: 12px 0;
+}
+.ida-dialog details {
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.ida-dialog details summary {
+  min-height: 38px;
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--glow);
+}
+.ida-dialog details button {
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  color: var(--glow);
+}
+@media (max-width: 760px) {
+  .ida-top {
+    height: 64px;
+    padding-inline: 16px;
+  }
+  .ida-brand svg {
+    width: 25px;
+    height: 25px;
+  }
+  .ida-brand {
+    font-size: 9px;
+  }
+  .ida-edition {
+    display: none;
+  }
+  .ida-cover {
+    min-height: max(580px, calc(100svh - 64px));
+    padding-top: 40px;
+  }
+  .ida-cover h1 {
+    font-size: clamp(91px, 23vw, 150px);
+  }
+  .ida-cover-art svg {
+    width: 142%;
+    left: 0;
+  }
+  .ida-cover-art > span {
+    top: 9%;
+    right: 5%;
+    font-size: 9px;
+  }
+  .ida-journey {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100svh - 64px);
+  }
+  .ida-screen {
+    order: 0;
+    min-height: clamp(270px, 43svh, 400px);
+  }
+  .ida-canvas canvas {
+    touch-action: pan-y;
+  }
+  .ida-chapter {
+    order: 1;
+    padding: 20px 18px;
+    border: 0;
+    overflow: visible;
+  }
+  .ida-transport {
+    order: 2;
+    min-height: 64px;
+    gap: 8px;
+    margin-top: auto;
+    grid-template-columns: auto 1fr auto;
+    padding: 0 12px;
+  }
+  .ida-transport > button {
+    min-width: 44px;
+  }
+  .ida-transport > button span,
+  .ida-progress {
+    display: none;
+  }
+  .ida-act-track {
+    gap: 1px;
+  }
+  .ida-act-track button {
+    min-width: min(12vw, 44px);
+  }
+  .ida-view-label {
+    left: 16px;
+    top: 15px;
+  }
+  .ida-view-label span {
+    font-size: 21px;
+  }
+  .ida-view-edge {
+    right: 16px;
+    top: 16px;
+    font-size: 8px;
+  }
+  .ida-scene-footer {
+    left: 16px;
+    right: 16px;
+    bottom: 10px;
+  }
+  .ida-heading {
+    padding: 17px 0 18px;
+  }
+  .ida-heading h1 {
+    font-size: clamp(40px, 10vw, 69px);
+  }
+  .ida-index {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ida-heading {
+    animation: none;
+  }
+}
