@@ -4,7 +4,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import { IbadanThreshold } from './IbadanThreshold'
 import './invitation.css'
+import './threshold.css'
 
 export default function IbadanInvitation() {
   const router = useRouter(),
@@ -59,7 +61,7 @@ export default function IbadanInvitation() {
       </div>
       {leaving && (
         <div className="ibadan-invitation-veil" aria-hidden="true">
-          <span>Ìbàdàn</span>
+          <IbadanThreshold stage={0} />
         </div>
       )}
     </section>

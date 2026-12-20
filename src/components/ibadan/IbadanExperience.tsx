@@ -5,12 +5,14 @@ import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ibadanActs, ibadanChapters, ibadanEdition, ibadanSources } from '@/data/ibadan'
 import { BrandMark } from '@/components/Brand'
+import { IbadanThreshold } from './IbadanThreshold'
 import { IbadanAudio } from './ibadan-audio'
 import type { IbadanScene } from './ibadan-scene'
 import { useIbadanFullscreen } from './use-ibadan-fullscreen'
 import { useIbadanNarration } from './use-ibadan-narration'
 import { ibadanGallery } from '@/data/ibadan-gallery'
 import './ibadan.css'
+import './threshold.css'
 
 type Panel = 'journey' | 'evidence' | 'people' | 'audio' | null
 function Icon({ name }: { name: 'sound' | 'screen' | 'menu' | 'close' | 'voice' }) {
@@ -68,6 +70,7 @@ export default function IbadanExperience() {
     [chapter, setChapter] = useState(0),
     [view, setView] = useState(-1)
   const [inspecting, setInspecting] = useState(false)
+  const [loadStage, setLoadStage] = useState(0)
   const [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false),
     [retry, setRetry] = useState(0),
@@ -93,16 +96,14 @@ export default function IbadanExperience() {
   const previewChapter = ibadanChapters[preview]
   const exhibit = ibadanGallery[current.id]
   const started = phase !== 'cover'
-  const homeArrival = useRef(false)
 
   useEffect(() => {
     if (sessionStorage.getItem('ibadan-enter-from-home') !== 'true') return
     sessionStorage.removeItem('ibadan-enter-from-home')
-    homeArrival.current = true
     entered.current = true
     soundWanted.current = false
     setSoundPreference(false)
-    setPhase('opening')
+    setPhase(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'story' : 'opening')
   }, [])
   useEffect(() => {
     const ambience = new IbadanAudio()
@@ -134,16 +135,24 @@ export default function IbadanExperience() {
   useEffect(() => {
     let cancelled = false
     setReady(false)
+    setLoadStage(0)
     setFailed(false)
     void import('./ibadan-scene')
       .then(async ({ createIbadanScene }) => {
         if (cancelled || !host.current) return
+        setLoadStage(1)
         try {
-          const engine = await createIbadanScene(host.current, () => {
-            setFailed(true)
-            setReady(false)
-            if (entered.current) setReader(true)
-          })
+          const engine = await createIbadanScene(
+            host.current,
+            () => {
+              setFailed(true)
+              setReady(false)
+              if (entered.current) setReader(true)
+            },
+            (stage) => {
+              if (!cancelled) setLoadStage(stage)
+            },
+          )
           if (cancelled) {
             engine.destroy()
             return
@@ -153,16 +162,6 @@ export default function IbadanExperience() {
           engine.setEntered(entered.current)
           engine.setChapter(active.current)
           setReady(true)
-          if (homeArrival.current) {
-            homeArrival.current = false
-            openingTimer.current = setTimeout(
-              () => {
-                setPhase('story')
-                heading.current?.focus({ preventScroll: true })
-              },
-              matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1500,
-            )
-          }
         } catch {
           if (cancelled) return
           setFailed(true)
@@ -187,6 +186,22 @@ export default function IbadanExperience() {
       scene.current = null
     }
   }, [retry])
+  useEffect(() => {
+    if (phase !== 'opening' || (!ready && !failed)) return
+    openingTimer.current = setTimeout(
+      () => {
+        setPhase('story')
+      },
+      reduced || failed ? 0 : 680,
+    )
+    return () => {
+      if (openingTimer.current) clearTimeout(openingTimer.current)
+    }
+  }, [phase, ready, failed, reduced])
+  useEffect(() => {
+    if (phase === 'story') heading.current?.focus({ preventScroll: true })
+  }, [phase, reader])
+
   useEffect(
     () => scene.current?.setPaused(paused || reader || Boolean(panel)),
     [paused, reader, panel, ready],
@@ -258,14 +273,7 @@ export default function IbadanExperience() {
       soundWanted.current = false
       setSoundPreference(false)
     }
-    void fullscreen.enter()
-    openingTimer.current = setTimeout(
-      () => {
-        setPhase('story')
-        heading.current?.focus({ preventScroll: true })
-      },
-      reduced || textOnly ? 0 : 1500,
-    )
+    if (!textOnly) void fullscreen.enter()
   }
   const toggleSound = () => {
     const wanted = started ? !sound : !soundWanted.current
@@ -298,6 +306,7 @@ export default function IbadanExperience() {
       ref={root}
       id="main"
       className={`ibadan-app phase-${phase}${reader ? ' is-reader' : ''}${reduced ? ' is-reduced' : ''}${inspecting ? ' is-inspecting' : ''}`}
+      data-act={current.act}
       data-chapter={current.id}
       data-ready={ready}
       data-fullscreen={fullscreen.fullscreen}
@@ -323,7 +332,9 @@ export default function IbadanExperience() {
         }
       }}
     >
-      <div className="ibadan-atmosphere" aria-hidden="true" />
+      <div className="ibadan-atmosphere" aria-hidden="true">
+        <div className="ibadan-city-sun" />
+      </div>
       <div className="ibadan-stage" ref={host} aria-hidden={reader || failed} />
       <div className="ibadan-light" aria-hidden="true" />
       <header className="ibadan-header">
@@ -399,12 +410,9 @@ export default function IbadanExperience() {
           <span>{exhibit.year}</span>
         </div>
       )}
-      {phase !== 'story' && (
-        <section
-          className={`ibadan-cover${phase === 'opening' ? ' is-leaving' : ''}`}
-          aria-labelledby="ibadan-title"
-        >
-          <span className="ibadan-eyebrow">An interactive history / By a son of the city</span>
+      {phase === 'cover' && (
+        <section className="ibadan-cover" aria-labelledby="ibadan-title">
+          <span className="ibadan-eyebrow">Rayab field atlas / 001</span>
           <h1 id="ibadan-title">
             <span>Ìbàdàn</span>
             <span className="ibadan-cover-subtitle">
@@ -417,7 +425,7 @@ export default function IbadanExperience() {
             that made the city I call home.
           </p>
           <div className="ibadan-cover-actions">
-            <button className="ibadan-enter" onClick={() => begin()} disabled={phase === 'opening'}>
+            <button className="ibadan-enter" onClick={() => begin()}>
               Enter the story <span aria-hidden="true">↗</span>
             </button>
             <div>
@@ -438,7 +446,21 @@ export default function IbadanExperience() {
         </section>
       )}
 
-      {started && (
+      {phase === 'opening' && (
+        <IbadanThreshold
+          stage={loadStage}
+          onRead={() => {
+            soundWanted.current = false
+            setSoundPreference(false)
+            audio.current?.stop()
+            setSound(false)
+            setReader(true)
+            setPhase('story')
+          }}
+        />
+      )}
+
+      {phase === 'story' && (
         <>
           {reader ? (
             <article
@@ -488,11 +510,11 @@ export default function IbadanExperience() {
             <>
               <div className="ibadan-spatial-label">
                 <span>{current.locations[0].name}</span>
-                <span>Particle models / Historical narrative</span>
+                <span>Interpretive cityscape / Not a measured reconstruction</span>
               </div>
               <div className="ibadan-exhibit-label">
                 <span className="ibadan-eyebrow">
-                  On display / {String(chapter + 1).padStart(2, '0')}
+                  Field study / {String(chapter + 1).padStart(2, '0')}
                 </span>
                 <strong>{exhibit.subject}</strong>
                 <span>{exhibit.medium}</span>
@@ -665,11 +687,6 @@ export default function IbadanExperience() {
         </>
       )}
 
-      {!ready && !failed && (
-        <span className="ibadan-loading" role="status">
-          Forming the particles…
-        </span>
-      )}
       {failed && !reader && (
         <button
           className="ibadan-fallback"

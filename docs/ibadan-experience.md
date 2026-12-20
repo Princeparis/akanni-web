@@ -29,3 +29,9 @@ Atmosphere is original Web Audio synthesis, available after an explicit gesture,
 The renderer uses bounded pixel ratios, normal-based particle shading and a four-cloud buffer cache. It renders on demand, stops when hidden or replaced by the text edition, and disposes resources on leaving. Graphics creation, lost-context and model-download failures preserve the complete text journey and a retry option. Fullscreen denial never blocks entry.
 
 The ten playground projects, contact delivery, email templates and the homepage project section are unchanged by this revision.
+
+## Spatial atlas redesign
+
+The normal spatial edition now moves one camera through a continuous, interpretive hillside cityscape. Terrain, clustered rooflines and a route provide visual scale across all six acts. This is a designed landscape, not a historically measured geographic or architectural reconstruction. Historical claims, timelines, source panels and the text edition retain the original data. The fourteen detailed particle models are presented on demand in **Inspect the model**, where the existing rotation and focus controls remain available.
+
+The shared Atlas opening replaces the homepage title-only transition and the particle loading label. Its milestones follow module/asset/scene readiness; it has a direct text alternative rather than asking visitors to wait indefinitely. Reduced-motion users bypass the animated threshold. World rendering uses instancing, a smaller mobile geometry budget and the existing render-on-demand lifecycle.

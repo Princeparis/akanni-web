@@ -4,14 +4,20 @@ import { ibadanChapters, type IbadanFocus } from '@/data/ibadan'
 import { ibadanGallery, type IbadanSculpture } from '@/data/ibadan-gallery'
 import { createGalleryLibrary } from './gallery-models'
 import { createParticleCloud } from './particle-surface'
+import { createIbadanCity } from './ibadan-city'
 
 /** Detailed local models rendered entirely as surface particles. */
-export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
+export async function createIbadanScene(
+  host: HTMLElement,
+  onLost: () => void,
+  onProgress: (stage: 2 | 3) => void,
+) {
   const loader = new GLTFLoader()
   const models = await Promise.all([
     loader.loadAsync('/ibadan/models/iyalode-study.glb'),
     loader.loadAsync('/ibadan/models/commander-study.glb'),
   ])
+  onProgress(2)
   const head = (root: THREE.Object3D) => {
     let geometry: THREE.BufferGeometry | undefined
     root.traverse((child) => {
@@ -85,6 +91,8 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     library.dispose()
     throw error
   }
+  const city = createIbadanCity(mobile)
+  renderer.autoClear = false
   renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.35 : 1.75))
   renderer.setClearColor(0x10110e, 0)
   renderer.toneMapping = THREE.NoToneMapping
@@ -93,13 +101,15 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
   canvas.setAttribute('role', 'img')
   canvas.setAttribute(
     'aria-label',
-    'Detailed 3D particle model. Particles follow the surfaces of facial features, clothing and historical objects. Drag to turn or inspect the model. Portraits are artistic interpretations.',
+    'Interpretive three-dimensional cityscape. Open model inspection to rotate the chapter’s historical study.',
   )
   host.appendChild(canvas)
   host.dataset.renderer = 'particles'
   host.dataset.particleCount = String(particleCount)
   host.dataset.scene = 'origins'
   host.dataset.view = 'place'
+  host.dataset.environment = 'hillside-city'
+  host.dataset.buildings = String(city.count)
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 70)
 
@@ -118,7 +128,10 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     direction = 1,
     turn = -0.2,
     targetTurn = -0.2,
-    cameraTravel = 1
+    cameraTravel = 1,
+    cityWaypoint = 0,
+    cityFrom = 0,
+    cityTravel = 1
   let current = library.get('iyalode'),
     outgoing: THREE.Group | null = null
   scene.add(current)
@@ -196,6 +209,9 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     cameraTravel = reduced || paused ? 1 : Math.min(1, cameraTravel + dt / 1.45)
     const ease = 1 - Math.pow(1 - progress, 4)
     const t = 1 - Math.pow(1 - cameraTravel, 3)
+    cityTravel = reduced || paused ? 1 : Math.min(1, cityTravel + dt / 1.4)
+    const cityEase = 1 - Math.pow(1 - cityTravel, 3)
+    cityWaypoint = THREE.MathUtils.lerp(cityFrom, chapter, cityEase)
     cameraPosition.lerpVectors(fromPosition, toPosition, t)
     cameraTarget.lerpVectors(fromTarget, toTarget, t)
     camera.position.copy(cameraPosition)
@@ -215,9 +231,19 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     )
     library.opacity(current, reduced ? 1 : 0.25 + 0.75 * ease)
     if (outgoing) library.opacity(outgoing, 1 - ease)
-    renderer.render(scene, camera)
+    renderer.clear()
+    if (inspection) renderer.render(scene, camera)
+    else {
+      city.frame(cityWaypoint, ibadanChapters[chapter].act, entered, turn, focus)
+      renderer.render(city.scene, city.camera)
+    }
     // Render on demand. No endless orbit or particle churn when a visitor reads.
-    if (progress < 1 || cameraTravel < 1 || (!reduced && Math.abs(turn - targetTurn) > 0.001))
+    if (
+      progress < 1 ||
+      cameraTravel < 1 ||
+      cityTravel < 1 ||
+      (!reduced && Math.abs(turn - targetTurn) > 0.001)
+    )
       frame = requestAnimationFrame(draw)
   }
   const wake = () => {
@@ -246,6 +272,7 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     if (!host.clientWidth || !host.clientHeight) return
     renderer.setSize(host.clientWidth, host.clientHeight)
     library.resize()
+    city.resize(host.clientWidth, host.clientHeight)
     camera.aspect = host.clientWidth / host.clientHeight
     pose()
     cameraPosition.copy(toPosition)
@@ -290,6 +317,7 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
   canvas.addEventListener('webglcontextlost', contextLost)
   document.addEventListener('visibilitychange', visibility)
   resize()
+  onProgress(3)
   return {
     setEntered(value: boolean) {
       if (entered === value) return
@@ -298,6 +326,8 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
     },
     setChapter(index: number) {
       if (chapter === index) return
+      cityFrom = cityWaypoint
+      cityTravel = reduced ? 1 : 0
       direction = index > chapter ? 1 : -1
       chapter = index
       focus = 'place'
@@ -365,6 +395,7 @@ export async function createIbadanScene(host: HTMLElement, onLost: () => void) {
       canvas.removeEventListener('lostpointercapture', up)
       canvas.removeEventListener('webglcontextlost', contextLost)
       scene.clear()
+      city.dispose()
       library.dispose()
       renderer.dispose()
       renderer.forceContextLoss()

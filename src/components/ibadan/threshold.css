@@ -1,0 +1,157 @@
+.ibadan-threshold {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f8ead8;
+  background: radial-gradient(ellipse at 68% 43%, #643d38 0, #2e2229 42%, #15141c 84%);
+  font-family: var(--font-montreal), sans-serif;
+  text-align: left;
+}
+.ibadan-threshold::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f7d8ad0e 0 1px, transparent 1px 12.5%);
+  mask-image: linear-gradient(transparent, #000 16%, #000 85%, transparent);
+}
+.ibadan-threshold-map {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ibadan-threshold-contours {
+  fill: none;
+  stroke: #f1ba90;
+  stroke-width: 0.7;
+  opacity: 0.31;
+}
+.ibadan-threshold-route {
+  fill: none;
+  stroke: #ffca8b;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.83;
+  transition: stroke-dashoffset 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.ibadan-threshold[data-stage='1'] .ibadan-threshold-route {
+  stroke-dashoffset: 0.63;
+}
+.ibadan-threshold[data-stage='2'] .ibadan-threshold-route {
+  stroke-dashoffset: 0.3;
+}
+.ibadan-threshold[data-stage='3'] .ibadan-threshold-route {
+  stroke-dashoffset: 0;
+}
+.ibadan-threshold-nodes {
+  fill: #2d2026;
+  stroke: #f9c58d;
+  stroke-width: 1;
+}
+.ibadan-threshold-top,
+.ibadan-threshold-bottom,
+.ibadan-threshold-kicker {
+  font:
+    500 10px/1.5 var(--font-machina),
+    monospace;
+  letter-spacing: 0.19em;
+}
+.ibadan-threshold-top,
+.ibadan-threshold-bottom {
+  position: absolute;
+  left: max(5vw, env(safe-area-inset-left));
+  right: max(5vw, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.ibadan-threshold-top {
+  top: max(5vh, env(safe-area-inset-top));
+  border-top: 1px solid #f3c89c55;
+  padding-top: 13px;
+}
+.ibadan-threshold-center {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  width: max-content;
+}
+.ibadan-threshold-kicker {
+  color: #ffd4a7;
+}
+.ibadan-threshold-word {
+  font:
+    400 clamp(82px, min(20vw, 31vh), 300px) / 0.97 var(--font-big),
+    Georgia,
+    serif;
+  letter-spacing: -0.074em;
+  text-indent: -0.074em;
+  text-shadow: 0 8px 55px #21131d90;
+}
+.ibadan-threshold-bottom {
+  bottom: max(5vh, env(safe-area-inset-bottom));
+  border-bottom: 1px solid #f3c89c55;
+  padding-bottom: 18px;
+  text-transform: uppercase;
+}
+.ibadan-threshold-bottom p {
+  margin: 0 0 10px;
+}
+.ibadan-threshold-meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  width: min(32vw, 210px);
+}
+.ibadan-threshold-meter i {
+  height: 2px;
+  background: #fff1d844;
+}
+.ibadan-threshold-meter i[data-filled='true'] {
+  background: #ffc68f;
+}
+.ibadan-threshold-bottom button {
+  min-height: 44px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-underline-offset: 5px;
+}
+.ibadan-threshold-bottom button:hover {
+  text-decoration: underline;
+}
+.ibadan-invitation-veil:has(.ibadan-threshold) {
+  animation: none;
+  background: none;
+}
+.ibadan-invitation-veil .ibadan-threshold span:not(.ibadan-threshold-word) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.ibadan-invitation-veil .ibadan-threshold .ibadan-threshold-word {
+  font:
+    400 clamp(82px, min(20vw, 31vh), 300px) / 0.97 var(--font-big),
+    Georgia,
+    serif;
+  letter-spacing: -0.074em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ibadan-threshold-route {
+    transition: none;
+  }
+}
