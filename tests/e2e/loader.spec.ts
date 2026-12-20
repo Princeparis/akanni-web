@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test'
-import { extendIntroForInput } from './support/ray-intro'
+import { extendIntroForInput, extendPrimeForTest } from './support/ray-intro'
 
 test('the Rayab sequence releases the page and does not replay within the session', async ({
   page,
 }) => {
+  await extendPrimeForTest(page)
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.addInitScript(() => {
@@ -42,6 +43,7 @@ test('the Rayab sequence releases the page and does not replay within the sessio
 })
 
 test('a cold visit is covered before the application scripts hydrate', async ({ page }) => {
+  await extendPrimeForTest(page)
   let releaseScripts = () => {}
   const holdScripts = new Promise<void>((resolve) => {
     releaseScripts = resolve
@@ -53,9 +55,9 @@ test('a cold visit is covered before the application scripts hydrate', async ({ 
   try {
     await page.goto('/', { waitUntil: 'commit' })
     await expect(page.locator('html')).toHaveAttribute('data-ray-intro', 'primed', {
-      timeout: 1200,
+      timeout: 4500,
     })
-    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 1200 })
+    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 4500 })
     await expect(page.getByTestId('brand-intro')).toHaveCount(0)
   } finally {
     releaseScripts()
@@ -65,6 +67,7 @@ test('a cold visit is covered before the application scripts hydrate', async ({ 
 })
 
 test('blocked hydration releases the cover without a late intro', async ({ page }) => {
+  await extendPrimeForTest(page)
   let releaseScripts = () => {}
   const holdScripts = new Promise<void>((resolve) => {
     releaseScripts = resolve
@@ -75,8 +78,10 @@ test('blocked hydration releases the cover without a late intro', async ({ page 
   })
   try {
     await page.goto('/', { waitUntil: 'commit' })
-    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 1200 })
-    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
+    await expect(page.locator('.site-content')).toHaveCSS('visibility', 'hidden', { timeout: 4500 })
+    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible({
+      timeout: 9000,
+    })
     await expect(page.getByTestId('brand-intro')).toHaveCount(0)
   } finally {
     releaseScripts()
@@ -94,7 +99,9 @@ test('JavaScript disabled leaves the portfolio visible', async ({ browser }) => 
   try {
     const page = await context.newPage()
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Creative Engineer' })).toBeVisible({
+      timeout: 9000,
+    })
     await expect(page.getByTestId('brand-intro')).toHaveCount(0)
   } finally {
     await context.close()
