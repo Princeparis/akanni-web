@@ -57,12 +57,14 @@
     400 clamp(61px, 9.7vw, 171px) / 0.82 var(--font-montreal),
     system-ui,
     sans-serif;
-  letter-spacing: -0.082em;
+  letter-spacing: -0.072em;
+  word-spacing: 0.03em;
+  text-transform: none;
   color: #fff0df;
 }
 .ibadan-invitation-copy h2 em {
   font:
-    italic 0.94em/.92 Georgia,
+    italic 0.94em/0.92 Georgia,
     serif;
   letter-spacing: -0.065em;
   color: #ffd3a6;

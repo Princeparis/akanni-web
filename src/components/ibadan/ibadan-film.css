@@ -1,3 +1,6 @@
+html:has(.ibf) {
+  scroll-padding-top: 0;
+}
 .ibf {
   --film-ink: #12100f;
   --film-paper: #f7e8d6;
@@ -205,17 +208,18 @@
   font-size: clamp(87px, 10.8vw, 186px);
   font-weight: 400;
   line-height: 0.77;
-  letter-spacing: -0.09em;
+  letter-spacing: -0.075em;
+  word-spacing: 0.035em;
   margin: 21px 0 25px;
 }
 .ibf-hero h1 em,
 .ibf-credit-roll em {
   color: #ffd5a4;
   font:
-    italic 0.94em/.9 Georgia,
+    italic 0.94em/0.9 Georgia,
     'Times New Roman',
     serif;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.066em;
 }
 .ibf-hero-copy p {
   color: #fff0de;
@@ -310,8 +314,10 @@
 .ibf-copy h2 {
   font-size: clamp(53px, 7.1vw, 133px);
   font-weight: 400;
-  letter-spacing: -0.07em;
-  line-height: 0.88;
+  letter-spacing: -0.061em;
+  word-spacing: 0.025em;
+  text-transform: none;
+  line-height: 0.94;
   margin: 12px 0 18px;
   max-width: 13ch;
   text-wrap: balance;
@@ -396,13 +402,13 @@
 }
 
 .ibf-movement--mapo .ibf-chapter {
-  min-height: max(760px, 111svh);
+  min-height: max(740px, 100svh);
 }
 .ibf-movement--mapo .ibf-frame::after {
   background: linear-gradient(25deg, #140f15 0%, #200f1890 31%, transparent 68%);
 }
 .ibf-movement--mapo .ibf-copy {
-  padding-top: 36vh;
+  padding-top: 29vh;
 }
 .ibf-cut-controls {
   display: flex;
