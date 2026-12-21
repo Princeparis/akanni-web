@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Walk from '@/components/ibadan/walk/Walk'
 import Folds from '@/components/ibadan/folds/Folds'
 import { chapterFor } from '@/components/ibadan/folds/edition'
 
 export const metadata: Metadata = {
   title: 'Ìbàdàn / A City in the Folds',
-  description: 'Unfold the history of Ìbàdàn, from an earlier ridge to a city remade by cloth, public voices and water.',
+  description:
+    'Unfold the history of Ìbàdàn, from an earlier ridge to a city remade by cloth, public voices and water.',
   robots: { index: false, follow: true },
 }
 
@@ -13,6 +15,12 @@ export default async function IbadanPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const { chapter, view } = await searchParams
-  return <Folds initialChapter={chapterFor(typeof chapter === 'string' ? chapter : undefined)?.id} initialRead={view === 'read'} />
+  const { chapter, view, edition } = await searchParams
+  if (edition === 'walk') return <Walk />
+  return (
+    <Folds
+      initialChapter={chapterFor(typeof chapter === 'string' ? chapter : undefined)?.id}
+      initialRead={view === 'read'}
+    />
+  )
 }

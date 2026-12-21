@@ -1,0 +1,305 @@
+.ib-walk {
+  --walk-ink: #0b1421;
+  --walk-cotton: #f5efe0;
+  --walk-sun: #f3bd66;
+  color: var(--walk-cotton);
+  background: var(--walk-ink);
+  font-family: var(--font-montreal);
+  font-synthesis: none;
+}
+.ib-walk button {
+  font-family: inherit;
+  cursor: pointer;
+  min-height: 48px;
+  color: inherit;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+}
+.ib-walk :is(a, button):focus-visible {
+  outline: 2px solid var(--walk-sun);
+}
+.ib-walk a {
+  color: inherit;
+}
+.walk-track {
+  height: 510vh;
+  position: relative;
+  overflow: clip;
+}
+.ib-walk[data-mode='still'] .walk-track {
+  height: 100svh;
+}
+.walk-stage {
+  height: 100svh;
+  width: 100%;
+  isolation: isolate;
+  position: sticky;
+  top: 0;
+  background: #746e70;
+  overflow: hidden;
+}
+.walk-scene,
+.walk-still,
+.walk-grade,
+.walk-input {
+  position: absolute;
+  inset: 0;
+}
+.walk-still {
+  background: #575b5a url('/ibadan/mapo/street.webp') center 50% / cover no-repeat;
+  z-index: -4;
+}
+.walk-scene {
+  z-index: -3;
+  opacity: 0;
+}
+.ib-walk[data-mode='live'] .walk-scene {
+  opacity: 1;
+}
+.walk-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.walk-grade {
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #0b1421e8, #0b1421bc 18%, #0b142154 47%, transparent 74%),
+    linear-gradient(0deg, #0b1421dd, transparent 22%, transparent 77%, #0b1421c9);
+}
+.ib-walk[data-navigation='explore'] .walk-grade {
+  background: linear-gradient(0deg, #0b1421d2, transparent 21%, transparent 83%, #0b1421ae);
+}
+.walk-input {
+  pointer-events: none;
+  z-index: 0;
+}
+.ib-walk[data-navigation='explore'] .walk-input {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.ib-walk[data-navigation='explore'] .walk-input:active {
+  cursor: grabbing;
+}
+.walk-mast,
+.walk-controls {
+  position: absolute;
+  inset-inline: clamp(16px, 4vw, 66px);
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  gap: clamp(5px, 2.6vw, 28px);
+}
+.walk-mast {
+  top: 0;
+  height: 68px;
+  border-bottom: 1px solid #f5efe062;
+}
+.walk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 48px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+}
+.walk-brand svg {
+  width: 35px;
+  height: 35px;
+  display: block;
+}
+.walk-mast button {
+  margin-left: auto;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.walk-edition,
+.walk-label,
+.walk-progress span {
+  font: 400 11px/1.4 var(--font-machina);
+  letter-spacing: 0.105em;
+}
+.walk-copy {
+  position: absolute;
+  z-index: 1;
+  left: clamp(18px, 5vw, 80px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(40vw, 470px);
+  pointer-events: none;
+  text-shadow: 0 2px 18px #0b142166;
+}
+.walk-copy .walk-label {
+  color: var(--walk-sun);
+}
+.walk-copy h1,
+.walk-copy h2 {
+  font-family: var(--font-machina);
+  margin: 0.31em 0 0.18em;
+  letter-spacing: -0.06em;
+  line-height: 0.96;
+  color: #fff2da;
+  text-transform: none;
+}
+.walk-copy h1 {
+  font-size: clamp(3.7rem, 9vw, 9rem);
+  font-weight: 1000;
+}
+.walk-copy h1 span {
+  display: inline-block;
+  font-size: 0.45em;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+}
+.walk-copy h2 {
+  font-size: clamp(2.6rem, 5vw, 5.4rem);
+  font-weight: 700;
+}
+.walk-copy p {
+  font-family: inherit;
+  max-width: 37ch;
+  font-size: clamp(1rem, 1.48vw, 1.28rem);
+  line-height: 1.48;
+  margin: 1rem 0 0;
+}
+.walk-controls {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid #f5efe066;
+  min-height: 64px;
+}
+.walk-progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 32px;
+}
+.walk-progress i {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--walk-sun) var(--walk-progress),
+    #f5efe06e var(--walk-progress)
+  );
+}
+.walk-controls .walk-explore {
+  background: var(--walk-sun);
+  color: var(--walk-ink);
+  font-weight: 600;
+}
+.walk-explore b {
+  margin-left: 5px;
+}
+.walk-explore-cue {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  bottom: 87px;
+  left: clamp(16px, 4vw, 66px);
+  font-size: 14px;
+  text-shadow: 0 1px 6px #120e0b;
+}
+.walk-explore-cue span {
+  color: var(--walk-sun);
+  margin: 0 0.25em;
+}
+.ib-walk[data-navigation='explore'] .walk-progress {
+  visibility: hidden;
+}
+.walk-fallback {
+  font-size: 13px;
+  margin-top: 12px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.walk-reading {
+  padding: clamp(36px, 7vw, 100px) clamp(18px, 8vw, 120px);
+  background: var(--walk-cotton);
+  color: var(--walk-ink);
+}
+.walk-reading h2,
+.walk-dialog h2 {
+  font-family: var(--font-machina);
+  text-transform: none;
+  font-weight: 700;
+  line-height: 1.03;
+  font-size: clamp(2rem, 4vw, 4rem);
+  margin: 0.4em 0;
+}
+.walk-reading p {
+  max-width: 55ch;
+  margin: 1em 0;
+}
+.walk-dialog {
+  border: 0;
+  background: var(--walk-cotton);
+  color: var(--walk-ink);
+  padding: 20px 28px;
+  max-width: min(600px, 95vw);
+}
+.walk-dialog::backdrop {
+  background: #0b1421bf;
+}
+.walk-dialog button {
+  float: right;
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .walk-edition {
+    display: none;
+  }
+  .walk-mast {
+    height: 59px;
+  }
+  .walk-grade {
+    background: linear-gradient(
+      0deg,
+      #0b1421ef,
+      #0b1421bf 19%,
+      transparent 62%,
+      transparent 77%,
+      #0b1421bc
+    );
+  }
+  .walk-copy {
+    width: auto;
+    right: 18px;
+    top: auto;
+    bottom: 112px;
+    transform: none;
+  }
+  .walk-copy h1 {
+    font-size: clamp(3.1rem, 14vw, 6.5rem);
+  }
+  .walk-copy h2 {
+    font-size: clamp(2rem, 9vw, 3.2rem);
+  }
+  .walk-copy p {
+    line-height: 1.35;
+  }
+  .walk-controls {
+    gap: 5px;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+  .walk-controls button {
+    padding-inline: 8px;
+  }
+  .walk-progress span {
+    font-size: 9px;
+  }
+  .walk-explore-cue {
+    right: 16px;
+    bottom: 86px;
+    font-size: 12px;
+  }
+}

@@ -50,7 +50,7 @@ function earth(x: number, z: number) {
   return T.MathUtils.lerp(city, site, weight)
 }
 
-function meshScene(scene: T.Scene, mobile: boolean) {
+function meshScene(scene: T.Scene | T.Group, mobile: boolean) {
   const rng = random(2831929)
   const geoBox = new T.BoxGeometry(1, 1, 1)
   const m = (color: number, map?: T.Texture, bump = 0) =>
@@ -788,4 +788,15 @@ export function mountMapoWorld(host: HTMLElement, onReady: () => void, onFailure
       canvas.remove()
     },
   }
+}
+
+// A reusable, static source world for the movement study. No second camera,
+// canvas, perpetual render loop, or pose controller is started here.
+export function buildMapoDistrict(scene: T.Scene, compact: boolean) {
+  sky(scene)
+  const district = new T.Group()
+  district.name = 'Mapo / interpreted architectural study'
+  meshScene(district, compact)
+  scene.add(district)
+  return district
 }
