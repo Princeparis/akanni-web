@@ -96,6 +96,7 @@ test('narrow touch viewport stays usable in the still edition', async ({ browser
 
 test('only missing Yorùbá clusters use the embedded fallback', async ({ page }) => {
   await page.goto('/ibadan')
+  await page.locator('.ibadan-folds:not([data-ibadan-mode=loading])').waitFor()
   await page.evaluate(async () => {
     const root = document.querySelector('.ibadan-folds')!
     const probes = [
@@ -111,6 +112,7 @@ test('only missing Yorùbá clusters use the embedded fallback', async ({ page }
       root.append(node)
       node.getBoundingClientRect()
     }
+    await document.fonts.load('400 20px "Ibadan Yoruba Fallback"', 'Ẹ ẹ́ Ọ ọ̀ Ṣ ṣ')
     await document.fonts.ready
   })
   const cdp = await page.context().newCDPSession(page)

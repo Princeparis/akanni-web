@@ -23,6 +23,7 @@
   line-height: 1.44;
   min-width: 0;
 }
+.ibadan-folds p{font-family:inherit}
 .ibadan-folds :is(h1,h2,h3,h4,.ib-kicker,.ib-count,.ib-edition){font-family:"Ibadan Yoruba Fallback",var(--font-machina);font-synthesis:none}
 .ibadan-folds :is(a,button){color:inherit}
 .ibadan-folds button{cursor:pointer}
