@@ -17,6 +17,9 @@ type Options = { replace?: boolean; scroll?: boolean }
 type Navigation = (href: string, options?: Options) => boolean
 type Pending = {
   target: string
+  project?: string
+  media: HTMLElement[]
+  abort: AbortController
   transition?: ViewTransition
   releaseCapture: () => void
   navigate: () => void
@@ -27,7 +30,51 @@ type Pending = {
 const TurnContext = createContext<Navigation>(() => false)
 export const useTurnNavigation = () => useContext(TurnContext)
 
-const NETWORK_BUDGET_MS = 1100
+const NETWORK_BUDGET_MS = 1200
+const MEDIA_BUDGET_MS = 170
+
+function findMedia(slug: string, requireImage: boolean) {
+  const candidates = document.querySelectorAll<HTMLElement>(
+    `[data-ray-media="${CSS.escape(slug)}"]`,
+  )
+  for (const element of candidates) {
+    if (element.closest('main [inert],[aria-hidden="true"]')) continue
+    const rect = element.getBoundingClientRect()
+    if (
+      rect.width < 32 ||
+      rect.height < 30 ||
+      rect.right < 0 ||
+      rect.left > innerWidth ||
+      rect.bottom < 30 ||
+      rect.top > innerHeight - 30
+    )
+      continue
+    if (getComputedStyle(element).visibility !== 'visible') continue
+    const image = element instanceof HTMLImageElement ? element : element.querySelector('img')
+    if (!image || (requireImage && (!image.complete || image.naturalWidth === 0))) continue
+    return { element, image }
+  }
+  return null
+}
+
+function registerMedia(pending: Pending, element: HTMLElement) {
+  element.dataset.rayRegistered = ''
+  pending.media.push(element)
+}
+
+function waitForMedia(image: HTMLImageElement, signal: AbortSignal) {
+  if (signal.aborted || (image.complete && image.naturalWidth > 0)) return Promise.resolve()
+  return new Promise<void>((resolve) => {
+    const finish = () => {
+      clearTimeout(deadline)
+      signal.removeEventListener('abort', finish)
+      resolve()
+    }
+    const deadline = window.setTimeout(finish, MEDIA_BUDGET_MS)
+    signal.addEventListener('abort', finish, { once: true })
+    void image.decode().then(finish, finish)
+  })
+}
 const isPortfolioPath = (path: string) =>
   path === '/' ||
   path === '/gallery' ||
@@ -43,11 +90,14 @@ export default function RouteTurn({ children }: { children: ReactNode }) {
 
   const finish = useCallback((pending: Pending, skip = false) => {
     if (live.current !== pending) return
+    pending.abort.abort()
     pending.releaseCapture()
     window.clearTimeout(pending.watchdog)
+    for (const element of pending.media) delete element.dataset.rayRegistered
     if (skip) pending.transition?.skipTransition()
     live.current = null
     delete document.documentElement.dataset.rayTurn
+    delete document.documentElement.dataset.raySplice
     if (frame.current) frame.current.inert = false
   }, [])
 
@@ -79,6 +129,8 @@ export default function RouteTurn({ children }: { children: ReactNode }) {
       if (live.current) return true
 
       const route = target.pathname + target.search
+      const slug = /^\/portfolio\/([a-z0-9-]+)$/.exec(target.pathname)?.[1]
+      const source = slug ? findMedia(slug, true) : null
       const scroll = options?.scroll
       let releaseCapture = () => {}
       const committed = new Promise<void>((resolve) => {
@@ -87,6 +139,9 @@ export default function RouteTurn({ children }: { children: ReactNode }) {
       let navigationStarted = false
       const pending: Pending = {
         target: target.pathname,
+        project: source ? slug : undefined,
+        abort: new AbortController(),
+        media: [],
         releaseCapture,
         navigate: () => {
           if (pending.cancelled || navigationStarted) return
@@ -97,15 +152,24 @@ export default function RouteTurn({ children }: { children: ReactNode }) {
       }
       live.current = pending
       document.documentElement.dataset.rayTurn = target.pathname === '/' ? 'return' : 'forward'
+      document.documentElement.dataset.raySplice = source ? 'picture' : 'page'
+      if (source) registerMedia(pending, source.element)
       focusTarget.current = pending.target
-      pending.transition = document.startViewTransition(() => {
-        // The browser captured the real previous page. Keep it in place until
-        // Next commits the destination, then let the browser capture that too.
-        if (pending.cancelled) return
-        if (live.current === pending && frame.current) frame.current.inert = true
-        pending.navigate()
-        return committed
-      })
+      try {
+        pending.transition = document.startViewTransition(() => {
+          // The browser captured the real previous page. Keep it in place until
+          // Next commits the destination, then let the browser capture that too.
+          if (pending.cancelled) return
+          if (live.current === pending && frame.current) frame.current.inert = true
+          pending.navigate()
+          return committed
+        })
+      } catch {
+        pending.cancelled = true
+        focusTarget.current = null
+        finish(pending)
+        return false
+      }
       // A delayed fetch should never make the old page feel frozen indefinitely.
       pending.watchdog = window.setTimeout(() => {
         finish(pending, true)
@@ -128,7 +192,16 @@ export default function RouteTurn({ children }: { children: ReactNode }) {
     const pending = live.current
     if (pending?.target === pathname) {
       window.clearTimeout(pending.watchdog)
-      pending.releaseCapture()
+      const arrival = pending.project ? findMedia(pending.project, false) : null
+      if (arrival && !pending.media.includes(arrival.element)) {
+        const settle = () => {
+          if (live.current !== pending) return
+          if (arrival.image.complete && arrival.image.naturalWidth > 0)
+            registerMedia(pending, arrival.element)
+          pending.releaseCapture()
+        }
+        void waitForMedia(arrival.image, pending.abort.signal).then(settle)
+      } else pending.releaseCapture()
     }
     focusArrival(pathname)
   }, [pathname, focusArrival])

@@ -39,6 +39,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <Link
         ref={ref}
         className="project-art"
+        data-ray-media={project.slug}
         href={`/portfolio/${project.slug}`}
         onMouseMove={move}
         onMouseLeave={reset}

@@ -8,7 +8,7 @@ type Cloth = ReturnType<typeof cloth>
 export type Room = {
   group:T.Group; rigs:Rig[]; bg:string; light:string
   apply:(position:number, pull:number)=>void
-  cloth?:Cloth; columns?:T.Vector3[]
+  cloth?:Cloth; columns?:T.Vector3[]; trace?:{rigs:Rig[]; apply:(value:number)=>void}
 }
 const V = (...p: XYZ) => new T.Vector3(...p)
 
@@ -165,6 +165,7 @@ export function buildRoom(chapter:string):Room {
   let rigs:Rig[]=[]
   let textile:Cloth|undefined, columns:T.Vector3[]|undefined
   let apply:Room['apply']=()=>{}
+  let trace:Room['trace']
   const table=(x=0,z=0,m:T.Material=a.oak,w=8,d=4) => {
     a.box(x,-.125,z,w,.21,d,m)
     for(const dx of [-1,1])for(const dz of [-1,1])a.box(x+w*.43*dx,-.7,z+d*.39*dz,.24,1.2,.24,m)
@@ -372,16 +373,70 @@ export function buildRoom(chapter:string):Room {
     break
   }
   case 'wntv': {
-    bg='#526778';ground(a.earth)
-    for(const x of [-4.8,4.8]) a.box(x,2.25,-4,.18,6.8,.25,a.oak)
-    a.box(0,2.65,-4.1,12,.12,.13,a.oak)
-    for(let i=0;i<29;i++)a.box((rng()-.5)*22, -.31, -4.8-rng()*12, .86+rng()*2.1, 1+rng()*1.3,1.2,a.earth)
-    a.box(0,.22,0,5.72,.17,3.13,a.oak)
-    for(const x of [-2.58,2.58])a.box(x,-.04,-.25,.24,.51,.24,a.oak)
-    const tv=b.active(0,.47,0,live)
+    bg='#223448';light='#ffcb92'
+    ground(a.soot)
+    a.box(0,2.52,-5.3,18,7.0,.24,a.dye)
+    for(const x of [-8,-6,-4,-2,0,2,4,6,8]) a.box(x,2.52,-5.10,.05,7.0,.06,a.oak)
+    a.box(0,-.29,-1.5,17,.15,9,a.earth)
+    a.box(-5.6,.17,-4.96,4.7,.8,.15,a.oak)
+    a.box(5.3,.22,-.75,4.8,.17,2.7,a.oak)
+    for(const x of [3.21,7.33])a.box(x,-.04,-.96,.24,.51,.24,a.oak)
+    const tv=b.active(5.2,.47,-.65,live)
     const glass=television(b,tv)
-    apply=(p,pull)=>{tv.rotation.y=-.22+(p*.12+pull*.14);glass.material.color.set(p>.5?'#f2efdc':'#92a3a0')}
-    rigs=[rig(3.1,2.73,7.7,-.34,1.87,.42,32),rig(.6,2.1,5.8,-.42,1.97,.62,31),rig(-5.6,3.11,9,-.12,1.52,-1)]
+    tv.rotation.y=-.22
+
+    // Original interpretive equipment: camera body, stepped lens, viewfinder
+    // and three legs, not a claim about WNTV's actual inventory.
+    const studio=a.active(-5,0,-.2,stat)
+    for(const [x,z] of [[-.74,.63],[.74,.63],[0,-.68]]) {
+      a.rod(V(0,1.1,0),V(x,-.17,z),.055,.07,a.oak,studio)
+      a.box(x,-.16,z,.18,.13,.22,a.soot,studio)
+    }
+    a.box(0,1.73,0,1.36,.88,1.0,a.soot,studio)
+    a.box(0,1.72,.53,1.36,.88,.06,a.paper,studio)
+    for(const [z,r,l] of [[.63,.26,.20],[.83,.19,.20],[1.00,.14,.11]]){
+      const mount=a.mesh(new T.CylinderGeometry(r,r,l,28),a.soot,0,1.69,z,studio)
+      mount.rotation.x=Math.PI/2
+    }
+    const lensMat=new T.MeshStandardMaterial({color:'#467882',roughness:.19,metalness:.5})
+    a.mesh(new T.CircleGeometry(.112,26),lensMat,0,1.69,1.059,studio)
+    a.box(.25,2.27,-.2,.34,.22,.47,a.soot,studio)
+    a.box(.25,2.27,.04,.27,.15,.028,a.paper,studio)
+
+    // Low control desk with real geometry, switch rows and three meter plates.
+    const desk=a.active(.12,0,-2.4,stat)
+    a.box(0,.45,0,3.6,1.28,1.21,a.oak,desk)
+    a.box(0,1.12,.13,3.83,.23,1.54,a.soot,desk).rotation.x=-.11
+    a.box(0,1.49,-.38,3.71,.68,.43,a.soot,desk)
+    for(let i=0;i<3;i++){
+      a.box((i-1)*1.05,1.56,-.15,.8,.40,.04,a.brass,desk)
+      a.box((i-1)*1.05,1.56,-.12,.68,.33,.026,a.soot,desk)
+      for(let j=0;j<6;j++)a.box((i-1)*1.05+(j-2.5)*.08,1.45+((j+i)%4)*.019,-.098,.046,.06+((j+i)%4)*.038,.015,a.paper,desk)
+    }
+    for(let i=0;i<12;i++){
+      a.box((i-5.5)*.28,1.246,.35,.031,.035,.34,a.paper,desk)
+      a.box((i-5.5)*.28,1.28,.26+rng()*.19,.12,.075,.09,i%3===0?a.red:a.brass,desk)
+    }
+    const spline=new T.CatmullRomCurve3([V(-5,1.92,-.62),V(-4,.92,-2.18),V(-1.4,1,-2.56),V(.12,1.7,-2.30),V(2.3,1.15,-2.62),V(4.14,1.78,-1.55),V(5.2,2.0,-.81)])
+    const signalMat=new T.MeshBasicMaterial({color:'#efb76e',transparent:true,opacity:.7})
+    const cable=a.mesh(new T.TubeGeometry(spline,64,.026,8,false),signalMat,0,0,0,live)
+    const dot=b.mesh(new T.SphereGeometry(.095,14,10),new T.MeshBasicMaterial({color:'#fff1be'}),0,0,0,live)
+    dot.visible=false;cable.visible=false
+    const studioLight=new T.PointLight('#ffc287',6.2,9,2);studioLight.position.set(-4,4.75,1);group.add(studioLight)
+    rigs=[rig(3.75,2.65,7.11,4.77,1.87,-.23,33),rig(5.95,2.20,4.54,4.87,1.92,-.15,32),rig(-1.6,4.98,10.3,1.02,1.28,-1.75,39)]
+    trace={
+      rigs:[rig(-5.46,2.55,5.44,-4.91,1.58,-.15,32),rig(-.14,2.94,5.51,.06,1.15,-2.01,33),rig(6.87,2.61,6.18,4.85,1.94,-.1,32)],
+      apply(value){
+        cable.visible=true;dot.visible=true
+        dot.position.copy(spline.getPoint(value))
+        glass.material.color.set('#829b92').lerp(new T.Color('#f8e4ad'),T.MathUtils.smoothstep(value,.58,.98))
+      },
+    }
+    apply=(p,pull)=>{
+      cable.visible=false;dot.visible=false
+      tv.rotation.y=-.22+(p*.12+pull*.14)
+      glass.material.color.set(p>.5?'#f2efdc':'#92a3a0')
+    }
     break
   }
   case 'mbari': {
@@ -446,5 +501,5 @@ export function buildRoom(chapter:string):Room {
   }
   if(chapter!=='mapo') batch(stat)
   const scene=(rigs.length?rigs:[rig(0,3,10)]) // invalid links are handled server-side
-  return {group,rigs:scene,apply,bg,light,cloth:textile,columns}
+  return {group,rigs:scene,apply,bg,light,cloth:textile,columns,trace}
 }

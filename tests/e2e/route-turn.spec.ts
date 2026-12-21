@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
 })
 
-test('the actual pages trade depth without a clipping mask', async ({ page }) => {
+test('the actual destination splices over a fully opaque outgoing page', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/', { waitUntil: 'domcontentloaded' })
@@ -27,6 +27,10 @@ test('the actual pages trade depth without a clipping mask', async ({ page }) =>
             '::view-transition-old(root)',
           ).animationName
           document.documentElement.dataset.testRoute = location.pathname
+          document.documentElement.dataset.testOldOpacity = getComputedStyle(
+            document.documentElement,
+            '::view-transition-old(root)',
+          ).opacity
           document.documentElement.dataset.testAnimation = getComputedStyle(
             document.documentElement,
             '::view-transition-new(root)',
@@ -41,13 +45,18 @@ test('the actual pages trade depth without a clipping mask', async ({ page }) =>
     .locator('a[href="/gallery"]')
     .click()
   await expect(page).toHaveURL(/\/gallery$/)
-  await expect(page.locator('html')).toHaveAttribute('data-test-animation', 'ray-depth-far')
+  await expect(page.locator('html')).toHaveAttribute('data-test-animation', 'ray-splice-register')
   await expect(page.locator('html')).toHaveAttribute('data-test-clip', 'none')
   await expect(page.locator('html')).toHaveAttribute('data-test-route', '/gallery')
-  await expect(page.locator('html')).toHaveAttribute('data-test-depth', 'ray-depth-near')
+  await expect(page.locator('html')).toHaveAttribute('data-test-depth', 'ray-splice-hold')
+  await expect(page.locator('html')).toHaveAttribute('data-test-old-opacity', '1')
   await expect(page.locator('html')).not.toHaveAttribute('data-ray-turn')
   await expect(page.locator('main')).toBeFocused()
   await page.goBack({ waitUntil: 'commit' })
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator('html')).not.toHaveAttribute('data-ray-turn')
+  await page.goForward({ waitUntil: 'commit' })
+  await expect(page).toHaveURL(/\/gallery$/)
   await expect(page.locator('html')).not.toHaveAttribute('data-ray-turn')
   expect(errors).toEqual([])
 })
@@ -106,5 +115,43 @@ test('Escape skips motion without losing the keyboard navigation', async ({ page
   await page.keyboard.press('Escape')
   await expect(page).toHaveURL(/\/$/)
   await expect(page.locator('html')).not.toHaveAttribute('data-ray-turn')
+  await expect(page.locator('main')).toBeFocused()
+})
+
+test('the original image carries from a project tile into its real case cover', async ({
+  page,
+}) => {
+  await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('.ray-header-stage')).toHaveAttribute('data-ray-impression', '1')
+  const source = page.locator('.project-art[data-ray-media]').first()
+  await source.scrollIntoViewIfNeeded()
+  const href = await source.getAttribute('href')
+  await source.locator('img').evaluate((img: HTMLImageElement) => img.decode())
+  await page.evaluate(() => {
+    const native = document.startViewTransition.bind(document)
+    document.startViewTransition = (update) => {
+      const animation = native(update)
+      void animation.ready
+        .then(() => {
+          document.documentElement.dataset.testShared =
+            document.querySelector<HTMLElement>('.case-image[data-ray-registered]')?.dataset
+              .rayMedia ?? 'none'
+          document.documentElement.dataset.testMediaAnimation = getComputedStyle(
+            document.documentElement,
+            '::view-transition-old(ray-media)',
+          ).animationName
+        })
+        .catch(() => {})
+      return animation
+    }
+  })
+  await source.click()
+  await expect(page).toHaveURL(href!)
+  await expect(page.locator('html')).toHaveAttribute('data-test-shared', href!.split('/').pop()!)
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-test-media-animation',
+    'ray-splice-picture-old',
+  )
+  await expect(page.locator('[data-ray-registered]')).toHaveCount(0)
   await expect(page.locator('main')).toBeFocused()
 })

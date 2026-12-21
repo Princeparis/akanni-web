@@ -15,11 +15,17 @@ export default async function IbadanPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }) {
-  const { chapter, view, edition } = await searchParams
-  if (edition === 'walk') return <Walk />
+  const { chapter, view, edition, from } = await searchParams
+  const preview =
+    process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'rayab-mapo-walk'
+  const local = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'development'
+  if (edition === 'walk')
+    return <Walk returnToTimeline={from === 'timeline' && (preview || local)} />
+  const timeline = (edition === 'timeline' && (local || preview)) || (preview && !edition)
   return (
     <Folds
       initialChapter={chapterFor(typeof chapter === 'string' ? chapter : undefined)?.id}
+      timeline={timeline}
       initialRead={view === 'read'}
     />
   )

@@ -278,7 +278,7 @@ export default function SelectedWork() {
                     aria-label={`View ${project.name} project`}
                   >
                     <div className="work-art">
-                      <div className="work-art-plane">
+                      <div className="work-art-plane" data-ray-media={project.slug}>
                         <Image
                           className="work-art-image"
                           src={project.image}

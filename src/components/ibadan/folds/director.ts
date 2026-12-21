@@ -43,21 +43,41 @@ export function mountFolds(host:HTMLElement, onLost:()=>void) {
   const local=window.matchMedia('(prefers-reduced-motion: reduce)')
   const tmp=new T.Vector3(), tmp2=new T.Vector3()
   let destroyed=false, paused=false, lost=false, frame=0, sequence=0
-  let active:Room|undefined, pose:Pose={chapter:'cover',index:0}, pending:Room|undefined, pull=0
+  let active:Room|undefined, pose:Pose={chapter:'cover',index:0}, pending:Room|undefined, pull=0, signal:number|null=null
   let a:Shot={eye:new T.Vector3(0,3,12),look:new T.Vector3(),fov:37}
   let motion:{start:number;token:number;target:Pose;commit:()=>void;from:Shot;fromPose:number;change:boolean;switched:boolean}|undefined
   let resolution={w:0,h:0}
 
-  const shot=(room:Room,index:number):Shot=>{
-    const r:Rig=room.rigs[Math.min(room.rigs.length-1,index)]
+  const rigShot=(r:Rig,isAlign=false):Shot=>{
     const portrait=resolution.w/resolution.h<1.35
-    const isAlign=pose.chapter==='mapo'&&index===3
     const eye=new T.Vector3(...r.eye), look=new T.Vector3(...r.look)
     if(portrait&&!isAlign){
       const factor=1+Math.min(.3,(1.36-resolution.w/resolution.h)*.37)
       eye.sub(look).multiplyScalar(factor).add(look)
     }
     return {eye,look,fov:r.fov??36}
+  }
+  const shot=(room:Room,index:number):Shot=>rigShot(room.rigs[Math.min(room.rigs.length-1,index)],pose.chapter==='mapo'&&index===3)
+  function track(value:number){
+    const view=active?.trace
+    if(!view)return
+    const part=value*(view.rigs.length-1)
+    const i=Math.min(view.rigs.length-2,Math.floor(part))
+    const t=smooth(part-i)
+    const start=rigShot(view.rigs[i]),end=rigShot(view.rigs[i+1])
+    a={eye:start.eye.lerp(end.eye,t),look:start.look.lerp(end.look,t),fov:T.MathUtils.lerp(start.fov,end.fov,t)}
+    view.apply(value)
+    host.dataset.signalCamera=a.eye.toArray().map(n=>n.toFixed(2)).join(',')
+  }
+  function setSignal(value:number|null){
+    if(!active||destroyed||!active.trace)return
+    if(motion)finish()
+    signal=value===null?null:clamp(value)
+    if(signal===null){
+      delete host.dataset.signalCamera
+      active.apply(pose.index,0);a=shot(active,pose.index)
+    }else track(signal)
+    draw()
   }
   function size(){
     if(destroyed)return
@@ -66,7 +86,7 @@ export function mountFolds(host:HTMLElement, onLost:()=>void) {
     camera.aspect=rect.width/rect.height
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,rect.width<820?1.25:1.75))
     renderer.setSize(resolution.w,resolution.h)
-    if(active&&!motion)a=shot(active,pose.index)
+    if(active&&!motion){if(signal!==null)track(signal);else a=shot(active,pose.index)}
     draw()
   }
   function draw(){
@@ -135,6 +155,7 @@ export function mountFolds(host:HTMLElement, onLost:()=>void) {
   }
   function go(p:Pose, commit:()=>void, immediate=false){
     if(destroyed||lost){commit();return}
+    signal=null;delete host.dataset.signalCamera
     const token=++sequence
     cancelAnimationFrame(frame);frame=0
     if(pending){dispose(pending.group);pending=undefined}
@@ -168,7 +189,7 @@ export function mountFolds(host:HTMLElement, onLost:()=>void) {
   document.addEventListener('visibilitychange',stopOnHidden)
   renderer.domElement.addEventListener('webglcontextlost',contextLost)
   return {
-    go,setPull,
+    go,setPull,setSignal,
     pause(value:boolean){paused=value;if(paused){cancelAnimationFrame(frame);frame=0;finish()}},
     destroy(){
       destroyed=true;cancelAnimationFrame(frame);observer.disconnect()

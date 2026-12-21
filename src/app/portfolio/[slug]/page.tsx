@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="eyebrow">{project.category}</p>
         </div>
       </div>
-      <Reveal className="case-image">
+      <Reveal className="case-image" transitionSurface={project.slug}>
         <Image
           src={project.image}
           alt={`${project.name} project presentation`}
@@ -85,7 +85,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h2>{next.name}</h2>
           <p>{next.category}</p>
         </div>
-        <Image width={360} height={260} className="case-next-thumb" src={next.image} alt="" />
+        <Image
+          width={360}
+          height={260}
+          className="case-next-thumb"
+          data-ray-media={next.slug}
+          src={next.image}
+          alt=""
+        />
         <span className="round-button">
           <Arrow />
         </span>

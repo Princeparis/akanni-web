@@ -49,7 +49,14 @@ function Evidence({chapter}:{chapter:Chapter}) {
   </div>
 }
 
-export default function Folds({initialChapter,initialRead=false}:{initialChapter?:string;initialRead?:boolean}){
+const signalLayers = [
+  ['01 / Studio camera', 'A programme begins in a studio. Someone chooses what the camera records.'],
+  ['02 / Broadcast control', 'A feed is selected before it is sent. The illustration is about decision-making, not the exact layout of the 1959 station.'],
+  ['03 / Household receiver', 'The picture arrives far from the people who made the programme. WNTV first broadcast on 31 October 1959.'],
+] as const
+const findSignal = (progress:number) => Math.min(2,Math.floor(progress*3))
+
+export default function Folds({initialChapter,initialRead=false,timeline=false}:{initialChapter?:string;initialRead?:boolean;timeline?:boolean}){
   const initial:Pose={chapter:initialChapter??'cover',index:0}
   const [pose,setPose]=useState<Pose>(initial)
   const [reading,setReading]=useState(initialRead)
@@ -58,6 +65,8 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
   const [retry,setRetry]=useState(0)
   const [joining,setJoining]=useState(false)
   const [grip,setGrip]=useState(0)
+  const [signal,setSignal]=useState<number|null>(null)
+  const chronology=useRef<HTMLDivElement>(null)
   const current=useRef(initial), intent=useRef(initial), world=useRef<World|null>(null)
   const canvas=useRef<HTMLDivElement>(null), panel=useRef<HTMLDialogElement>(null)
   const returnFocus=useRef<HTMLElement|null>(null), gesture=useRef<{x:number;y:number;id:number;started:boolean}|null>(null)
@@ -68,6 +77,23 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
   const last=c?pose.index===c.states.length-1:false
   const nextId=c?.nextId??undefined
   const stageStill='/ibadan/folds/'+pose.chapter+'-'+pose.index+'.webp'
+  useEffect(()=>{
+    if(!timeline||!chronology.current||atCover)return
+    const rail=chronology.current
+    const item=rail.querySelector<HTMLElement>('[aria-current=step]')
+    if(item){
+      const left=item.getBoundingClientRect().left-rail.getBoundingClientRect().left
+      rail.scrollLeft+=left-(rail.clientWidth-item.clientWidth)/2
+    }
+  },[timeline,atCover,pose.chapter])
+  function signalAt(value:number){
+    setSignal(value)
+    world.current?.setSignal(value)
+  }
+  function endSignal(){
+    setSignal(null)
+    world.current?.setSignal(null)
+  }
 
   useEffect(()=>{
     const mq=matchMedia('(prefers-reduced-motion: reduce)')
@@ -119,7 +145,7 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
       const max=chapterFor(chapter)?.states.length??2
       const next={chapter,index:Number.isInteger(index)&&index>=0&&index<max?index:0}
       ++pushToken.current
-      setJoining(false);setGrip(0);intent.current=next;current.current=next
+      setJoining(false);setGrip(0);setSignal(null);intent.current=next;current.current=next
       world.current?.go(next,()=>{},true);setPose(next);setReading(p.get('view')==='read')
     }
     window.addEventListener('popstate',pop)
@@ -138,7 +164,7 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
     const token=++pushToken.current
     const chapterChange=chapter!==current.current.chapter
     intent.current=target
-    setGrip(0);setJoining(!instant&&mode==='live'&&!reduced)
+    setGrip(0);setSignal(null);setJoining(!instant&&mode==='live'&&!reduced)
     const commit=()=>{
       if(pushToken.current!==token)return
       current.current=target;setPose(target);setReading(book);setJoining(false)
@@ -197,7 +223,7 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
   const action=atCover?(coverLifted?'Step onto the ridge':'Lift the hem'):c.id==='mapo'?mapoActions[pose.index]:last?(nextId?'Next chapter':'Open the reading edition'):pose.index===0?c.control:c.states[pose.index+1].label
   const date=atCover?'RAYAB / IMMERSIVE EDITION':c.id==='mapo'?mapoDates[pose.index]:c.dateLabel
 
-  return <main id="main" className="ibadan-folds" data-ibadan-mode={mode} data-chapter={pose.chapter} data-pose={atCover?'cover-'+pose.index:c.states[pose.index].key} data-motion={reduced?'reduced':'standard'}>
+  return <main id="main" className="ibadan-folds" data-ibadan-mode={mode} data-chronology={timeline||undefined} data-chapter={pose.chapter} data-pose={atCover?'cover-'+pose.index:c.states[pose.index].key} data-motion={reduced?'reduced':'standard'}>
     <section className="ib-stage" aria-label={atCover?'Cover':c.title}>
       <div className="ib-stage-image" aria-hidden="true">
         <Image key={stageStill} src={stageStill} alt="" fill unoptimized sizes="100vw" onError={e=>{e.currentTarget.style.visibility='hidden'}} />
@@ -212,6 +238,28 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
           <a href={hrefFor(c?.id,true)} onClick={e=>{e.preventDefault();book(true)}} aria-haspopup="dialog">Read</a>
         </nav>
       </header>
+      {timeline&&<nav className="ib-chronology" aria-label="Chronological timeline">
+        <div className="ib-chronology-guide">
+          <span>THE TIMELINE <b>18 MOMENTS</b></span>
+          <div className="ib-act-steps" aria-label="Jump to an act">{acts.map(item=>{
+            const first=chapterFor(item.chapterIds[0])!
+            return <a key={item.id} href={'/ibadan?edition=timeline&chapter='+first.id} aria-current={act?.id===item.id?'true':undefined} onClick={e=>{
+              if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+              e.preventDefault();go(first.id,0,false,true)
+            }}><span>{folio(item.id)}</span>{item.title}</a>
+          })}</div>
+        </div>
+        <div className="ib-chronology-rail" ref={chronology}>
+          <ol>{chapters.map(chapter=><li key={chapter.id}>
+            <a href={'/ibadan?edition=timeline&chapter='+chapter.id} aria-current={chapter.id===c?.id?'step':undefined} onClick={e=>{
+              if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+              e.preventDefault();go(chapter.id,0,false,true)
+            }}>
+              <span>{chapter.dateLabel}</span><strong>{chapter.title}</strong>
+            </a>
+          </li>)}</ol>
+        </div>
+      </nav>}
       <div className="ib-story">
         <div className="ib-kicker">{atCover?date:<>{folio(c.order)} / {act?.title} <span aria-hidden="true">·</span> {date}</>}</div>
         <h1>{title}</h1>
@@ -220,6 +268,18 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
         <p className="ib-caption" aria-live="polite">{caption}</p>
         {!atCover&&last&&<p className="ib-reveal">{c.reveal}</p>}
         {c?.id==='mapo'&&pose.index===4&&<div className="ib-maker"><a href="https://africa.si.edu/collection/object/nmafa_96-1-18" target="_blank" rel="noreferrer">Madame Samuroh / Smithsonian</a><a href="https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles/" target="_blank" rel="noreferrer">Unidentified maker / V&amp;A</a><a href="https://artmuseum.princeton.edu/art/collections/objects/135166" target="_blank" rel="noreferrer">Separate wrapper / Princeton</a></div>}
+        {timeline&&c?.id==='mapo'&&<p className="ib-branch-link"><RayLink href="/ibadan?edition=walk&from=timeline">Walk Mapo Hill on foot ↗</RayLink></p>}
+        {timeline&&c?.id==='wntv'&&<div className="ib-signal">
+          {signal===null?<button type="button" onClick={()=>signalAt(0)} disabled={mode==='loading'||joining}>Trace the signal ↗</button>:
+            <>
+              <div className="ib-signal-head"><b>{signalLayers[findSignal(signal)][0]}</b><button type="button" onClick={endSignal} aria-label="Close signal study">×</button></div>
+              <p aria-live="polite">{signalLayers[findSignal(signal)][1]}</p>
+              <label htmlFor="ib-signal-slider">{mode==='live'?'Move through the signal path':'Explore the signal path in text'}</label>
+              <input id="ib-signal-slider" type="range" min={0} max={100} aria-valuetext={signalLayers[findSignal(signal)][0]} value={Math.round(signal*100)} onChange={e=>signalAt(e.currentTarget.valueAsNumber/100)} />
+              <div className="ib-signal-stops">{['Camera','Control','Receiver'].map((stop,i)=><button key={stop} type="button" aria-pressed={findSignal(signal)===i} onClick={()=>signalAt([0,.5,1][i])}>{stop}</button>)}</div>
+            </>
+          }
+        </div>}
         <div className="ib-actions">
           <button type="button" className="ib-grip" onClick={actClick} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={e=>pointerEnd(e,true)} style={{backgroundSize:(grip*100)+'% 100%'}} disabled={joining}>
             {action}<span aria-hidden="true">{last?'↗':'→'}</span>
@@ -230,7 +290,7 @@ export default function Folds({initialChapter,initialRead=false}:{initialChapter
       </div>
       <footer className="ib-footer">
         <button type="button" disabled={atCover||joining} onClick={()=>c&&go(chapters[c.order-2]?.id??'cover')} aria-label="Previous chapter">← <span>Previous</span></button>
-        <div className="ib-ticks" aria-hidden="true">{chapters.map(chapter=><i key={chapter.id} data-current={chapter.id===c?.id||undefined} data-read={c&&chapter.order<c.order||undefined}/>)}</div>
+        <div className="ib-ticks" aria-hidden="true" data-timeline-replaced={timeline||undefined}>{chapters.map(chapter=><i key={chapter.id} data-current={chapter.id===c?.id||undefined} data-read={c&&chapter.order<c.order||undefined}/>)}</div>
         <span className="ib-count">{folio(c?.order??0)} / 18</span>
         <button type="button" onClick={()=>go(atCover?'origins':nextId??'water',0,!atCover&&!nextId)} disabled={joining} aria-label={atCover?'Start journey':nextId?'Next chapter':'Open sources'}><span>{atCover?'Begin':nextId?'Next':'Sources'}</span> →</button>
       </footer>

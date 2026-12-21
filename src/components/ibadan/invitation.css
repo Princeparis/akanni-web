@@ -128,3 +128,81 @@
     transform: none;
   }
 }
+
+.ibadan-invitation--timeline {
+  align-content: end;
+  row-gap: clamp(36px, 6vw, 100px);
+  padding-block: clamp(82px, 12vw, 170px) clamp(30px, 5vw, 85px);
+}
+
+.ibadan-invitation--timeline::after {
+  background: linear-gradient(0deg, #190f18 4%, #190f1840 58%, transparent),
+    linear-gradient(90deg, transparent 12%, #21131bc2 82%);
+}
+
+.ibadan-invitation-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 32px);
+}
+
+.ibadan-invitation-index a {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 7px 0 5px;
+  border-top: 1px solid #d2ac8c90;
+  color: #fff1df;
+  text-decoration: none;
+}
+
+.ibadan-invitation-index a:hover { border-color: #ffcb7d; color: #ffcb7d; }
+.ibadan-invitation-index a:focus-visible { outline: 2px solid #ffcb7d; outline-offset: 4px; }
+
+.ibadan-invitation-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 5 / 2;
+  background: #311f26;
+}
+
+.ibadan-invitation-frame img {
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(.2,.66,.2,1);
+}
+
+.ibadan-invitation-index a:hover img,
+.ibadan-invitation-index a:focus-visible img { transform: scale(1.045); }
+
+.ibadan-invitation-frame span {
+  position: absolute;
+  inset: auto auto 6px 6px;
+  padding: 3px 5px;
+  background: #21151cec;
+  font: 11px/1.15 var(--font-machina), monospace;
+}
+
+.ibadan-invitation-index strong {
+  font: 500 clamp(15px, 2vw, 25px)/1.12 var(--font-montreal), sans-serif;
+}
+
+.ibadan-invitation-index small {
+  color: #ffdeba;
+  font: 10px/1.35 var(--font-machina), monospace;
+}
+
+@media (max-width: 690px) {
+  .ibadan-invitation--timeline::after {
+    background: linear-gradient(0deg, #190f18 13%, #190f189e 75%, transparent);
+  }
+
+  .ibadan-invitation-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ibadan-invitation-frame img { transition: none; }
+  .ibadan-invitation-index a:hover img,
+  .ibadan-invitation-index a:focus-visible img { transform: none; }
+}

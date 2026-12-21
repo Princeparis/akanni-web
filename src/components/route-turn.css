@@ -1,24 +1,23 @@
-/*
- * Depth Cut: the two browser-captured pages are near and far camera planes.
- * Nothing is drawn on top of them except the separately registered header.
- * The near plane leaves through depth; the next plane is there underneath
- * from the first frame. No masks, solid-color wipes or synthetic page cards.
- */
+/* Matched Frame: a continuous overprint of two real, opaque pages.
+   Where the same image appears on both routes, its original stage is matched
+   to the case-study cover independently of the surrounding pages. */
 :root[data-ray-turn] {
-  --ray-depth-run: 735ms;
-  --ray-depth-direction: -1;
-  --ray-depth-yaw: 1;
+  --ray-splice-duration: 460ms;
+  --ray-splice-shift: 1;
 }
 :root[data-ray-turn='return'] {
-  --ray-depth-direction: 1;
+  --ray-splice-shift: -1;
+}
+:root[data-ray-splice='picture'] {
+  --ray-splice-duration: 600ms;
 }
 :root[data-ray-turn]::view-transition {
+  background: #0b0b0b;
   pointer-events: none;
   z-index: 1000;
 }
-:root[data-ray-turn]::view-transition-group(root),
-:root[data-ray-turn]::view-transition-image-pair(root) {
-  animation-duration: var(--ray-depth-run);
+:root[data-ray-turn]::view-transition-group(root) {
+  animation: none;
 }
 :root[data-ray-turn]::view-transition-image-pair(root) {
   isolation: isolate;
@@ -27,118 +26,112 @@
 :root[data-ray-turn]::view-transition-new(root) {
   mix-blend-mode: normal;
   display: block;
-  animation-duration: var(--ray-depth-run);
+  animation-duration: var(--ray-splice-duration);
+  animation-timing-function: cubic-bezier(0.23, 0.64, 0.25, 1);
   animation-fill-mode: both;
-  animation-timing-function: linear;
-  transform-origin: 50% 50%;
-  backface-visibility: hidden;
 }
+/* Old page stays fully opaque beneath the incoming page at every sample. */
 :root[data-ray-turn]::view-transition-old(root) {
-  z-index: 1;
-  animation-name: ray-depth-near;
-  box-shadow: 18px 10px 48px #03020880;
+  z-index: 0;
+  animation-name: ray-splice-hold;
 }
 :root[data-ray-turn]::view-transition-new(root) {
-  z-index: 0;
-  animation-name: ray-depth-far;
+  z-index: 1;
+  animation-name: ray-splice-register;
+  transform-origin: 50% 48%;
 }
 
-/* Both snapshots of an unchanged fixed header remain in one screen-space
-   registration. An absent header naturally exits when entering a standalone. */
 :root[data-ray-turn] .site-header {
   view-transition-name: ray-header;
 }
 :root[data-ray-turn]::view-transition-group(ray-header) {
-  z-index: 2;
-  animation-duration: var(--ray-depth-run);
+  z-index: 3;
+  animation-duration: 220ms;
 }
 :root[data-ray-turn]::view-transition-old(ray-header),
 :root[data-ray-turn]::view-transition-new(ray-header) {
   mix-blend-mode: normal;
-  animation-duration: 260ms;
+  animation-duration: 220ms;
 }
 
-/*
- * First recoil almost straight into Z, then carry the old page past the lens.
- * The accelerating perspective, near-plane occlusion and opacity falloff make
- * the handoff a two-layer camera move rather than a sliding clipping edge.
- */
-@keyframes ray-depth-near {
-  0% {
-    transform: perspective(940px) translate3d(0, 0, 0) rotateY(0deg);
+:root[data-ray-turn] [data-ray-registered] {
+  view-transition-name: ray-media;
+}
+:root[data-ray-turn]::view-transition-group(ray-media) {
+  z-index: 2;
+  animation-duration: var(--ray-splice-duration);
+  animation-timing-function: cubic-bezier(0.28, 0.75, 0.25, 1);
+}
+:root[data-ray-turn]::view-transition-image-pair(ray-media) {
+  isolation: isolate;
+  overflow: clip;
+}
+:root[data-ray-turn]::view-transition-old(ray-media),
+:root[data-ray-turn]::view-transition-new(ray-media) {
+  mix-blend-mode: normal;
+  animation-duration: var(--ray-splice-duration);
+  animation-timing-function: cubic-bezier(0.28, 0.75, 0.25, 1);
+  animation-fill-mode: both;
+}
+:root[data-ray-turn]::view-transition-old(ray-media) {
+  animation-name: ray-splice-picture-old;
+}
+:root[data-ray-turn]::view-transition-new(ray-media) {
+  animation-name: ray-splice-picture-new;
+}
+@keyframes ray-splice-hold {
+  from,
+  to {
     opacity: 1;
-    animation-timing-function: cubic-bezier(0.31, 0, 0.62, 0.56);
   }
-  23% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * 1.15vw), -0.65svh, 68px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -3deg));
+}
+@keyframes ray-splice-register {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--ray-splice-shift) * 10px), 5px, 0) scale(1.035);
+  }
+  58% {
+    opacity: 0.96;
+  }
+  to {
     opacity: 1;
-    animation-timing-function: cubic-bezier(0.46, 0.12, 0.55, 0.94);
+    transform: none;
   }
-  49% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * 29vw), -1.4svh, 126px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -15deg))
-      rotateX(calc(var(--ray-depth-yaw) * -2.8deg));
+}
+@keyframes ray-splice-picture-old {
+  0%,
+  72% {
     opacity: 1;
-    animation-timing-function: cubic-bezier(0.28, 0.22, 0.54, 0.66);
   }
-  73% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * 72vw), -1.8svh, 169px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -20deg))
-      rotateX(calc(var(--ray-depth-yaw) * -4.4deg));
-    opacity: 0.91;
-    animation-timing-function: cubic-bezier(0.22, 0.58, 0.4, 1);
-  }
-  100% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * 114vw), -2svh, 199px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * -22deg))
-      rotateX(calc(var(--ray-depth-yaw) * -5deg));
+  to {
     opacity: 0;
   }
 }
-
-/* The destination is overscanned while it is farther from the camera, so
-   there is no blank rim. Only transform and opacity animate; no filter
-   rasterizes the two full-screen surfaces each frame. */
-@keyframes ray-depth-far {
-  0% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * -2.8vw), 2.1svh, -98px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 5deg)) scale(1.23);
-    animation-timing-function: cubic-bezier(0.42, 0, 0.55, 1);
+@keyframes ray-splice-picture-new {
+  0%,
+  18% {
+    opacity: 0;
   }
-  32% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * -2.25vw), 1.55svh, -74px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 4deg)) scale(1.185);
-    animation-timing-function: cubic-bezier(0.28, 0.43, 0.49, 0.82);
-  }
-  69% {
-    transform: perspective(940px)
-      translate3d(calc(var(--ray-depth-direction) * -0.65vw), 0.37svh, -14px)
-      rotateY(calc(var(--ray-depth-direction) * var(--ray-depth-yaw) * 0.85deg)) scale(1.04);
-    animation-timing-function: cubic-bezier(0.22, 0.64, 0.34, 1);
-  }
-  100% {
-    transform: perspective(940px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  to {
+    opacity: 1;
   }
 }
 
 @media (max-width: 650px) {
   :root[data-ray-turn] {
-    --ray-depth-run: 680ms;
-    --ray-depth-yaw: 0.66;
+    --ray-splice-duration: 360ms;
+  }
+  :root[data-ray-splice='picture'] {
+    --ray-splice-duration: 490ms;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   :root[data-ray-turn]::view-transition-group(ray-header),
   :root[data-ray-turn]::view-transition-old(ray-header),
   :root[data-ray-turn]::view-transition-new(ray-header),
+  :root[data-ray-turn]::view-transition-group(ray-media),
+  :root[data-ray-turn]::view-transition-old(ray-media),
+  :root[data-ray-turn]::view-transition-new(ray-media),
   :root[data-ray-turn]::view-transition-group(root),
   :root[data-ray-turn]::view-transition-old(root),
   :root[data-ray-turn]::view-transition-new(root) {

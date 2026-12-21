@@ -33,7 +33,7 @@ function phase(n: number) {
   return n < 0.27 ? 0 : n < 0.66 ? 1 : n < 0.91 ? 2 : 3
 }
 
-export default function Walk() {
+export default function Walk({ returnToTimeline = false }: { returnToTimeline?: boolean }) {
   const route = useRef<HTMLDivElement>(null)
   const surface = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
@@ -214,7 +214,9 @@ export default function Walk() {
               <BrandMark />
               <span>RAYAB</span>
             </RayLink>
-            <span className="walk-edition">FIELD STUDY 01 / MAPO</span>
+            <RayLink href="/ibadan?edition=timeline&chapter=mapo" className="walk-timeline">
+              <span aria-hidden="true">← </span>Timeline
+            </RayLink>
             <button type="button" onClick={info}>
               About this study ↗
             </button>
@@ -323,6 +325,13 @@ export default function Walk() {
             Smithsonian: Madame Samuroh’s wrapper
           </a>
         </p>
+        {returnToTimeline && (
+          <p>
+            <RayLink href="/ibadan?edition=timeline&chapter=mapo">
+              Return to the chronology at 1929 ↗
+            </RayLink>
+          </p>
+        )}
         <a href="/ibadan?edition=archive&chapter=mapo&view=read">
           Open the existing reading edition ↗
         </a>
@@ -337,6 +346,13 @@ export default function Walk() {
           leave the marked path, or walk the veranda. This preview prioritizes movement; materials
           and archive interpretation are still in review.
         </p>
+        {returnToTimeline && (
+          <p>
+            <RayLink href="/ibadan?edition=timeline&chapter=mapo">
+              Return to the chronology at 1929 ↗
+            </RayLink>
+          </p>
+        )}
         <p>
           <a href="#walk-reading" onClick={() => infoRef.current?.close()}>
             Read the context and sources

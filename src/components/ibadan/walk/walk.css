@@ -303,3 +303,14 @@
     font-size: 12px;
   }
 }
+
+.walk-timeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  color: inherit;
+  font: 400 11px/1.4 var(--font-machina);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}

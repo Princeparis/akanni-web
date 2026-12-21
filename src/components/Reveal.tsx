@@ -10,13 +10,16 @@ gsap.registerPlugin(useGSAP, ScrollTrigger)
 export default function Reveal({
   children,
   className = '',
+  transitionSurface,
 }: {
   children: ReactNode
   className?: string
+  transitionSurface?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   useGSAP(
     () => {
+      if (transitionSurface && document.documentElement.hasAttribute('data-ray-turn')) return
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from(ref.current, {
@@ -29,10 +32,10 @@ export default function Reveal({
       })
       return () => media.revert()
     },
-    { scope: ref },
+    { scope: ref, dependencies: [transitionSurface], revertOnUpdate: true },
   )
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} data-ray-media={transitionSurface}>
       {children}
     </div>
   )
