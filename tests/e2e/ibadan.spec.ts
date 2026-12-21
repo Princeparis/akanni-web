@@ -93,3 +93,40 @@ test('narrow touch viewport stays usable in the still edition', async ({ browser
     await expect.poll(()=>still.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   }finally{await context.close()}
 })
+
+test('only missing Yorùbá clusters use the embedded fallback', async ({ page }) => {
+  await page.goto('/ibadan')
+  await page.evaluate(async () => {
+    const root = document.querySelector('.ibadan-folds')!
+    const probes = [
+      ['folds-font-title', 'h1', 'ÌBÀDÀN'],
+      ['folds-font-body', 'p', 'Yorùbá'],
+      ['folds-font-marks', 'p', 'Ẹ ẹ́ Ọ ọ̀ Ṣ ṣ'],
+      ['folds-font-display-marks', 'h2', 'Ẹ ẹ́ Ọ ọ̀ Ṣ ṣ'],
+    ]
+    for (const [id, tag, text] of probes) {
+      const node = document.createElement(tag)
+      node.id = id
+      node.textContent = text
+      root.append(node)
+      node.getBoundingClientRect()
+    }
+    await document.fonts.ready
+  })
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('DOM.enable')
+  await cdp.send('CSS.enable')
+  const { root } = await cdp.send('DOM.getDocument')
+  async function names(id: string) {
+    const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + id })
+    const { fonts } = await cdp.send('CSS.getPlatformFontsForNode', { nodeId })
+    return fonts.filter(font => font.glyphCount > 0).map(font => font.familyName + ' ' + font.postScriptName).join(' / ')
+  }
+  expect(await names('folds-font-title')).toMatch(/Neue.?Machina/i)
+  expect(await names('folds-font-body')).toMatch(/Neue.?Montreal/i)
+  expect(await names('folds-font-title')).not.toMatch(/Noto/i)
+  expect(await names('folds-font-body')).not.toMatch(/Noto/i)
+  expect(await names('folds-font-marks')).toMatch(/Noto.*Sans/i)
+  expect(await names('folds-font-display-marks')).toMatch(/Noto.*Sans/i)
+  await cdp.detach()
+})
