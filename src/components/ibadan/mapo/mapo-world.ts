@@ -50,15 +50,14 @@ function earth(x: number, z: number) {
   return T.MathUtils.lerp(city, site, weight)
 }
 
-function meshScene(scene: T.Scene | T.Group, mobile: boolean) {
+function meshScene(scene: T.Scene | T.Group, mobile: boolean, walkLod = false) {
   const rng = random(2831929)
   const geoBox = new T.BoxGeometry(1, 1, 1)
   const m = (color: number, map?: T.Texture, bump = 0) =>
     new T.MeshStandardMaterial({
       color,
-      map,
-      bumpMap: bump ? map : undefined,
-      bumpScale: bump,
+      ...(map ? { map } : {}),
+      ...(bump && map ? { bumpMap: map, bumpScale: bump } : {}),
       roughness: 0.93,
     })
 
@@ -171,7 +170,8 @@ function meshScene(scene: T.Scene | T.Group, mobile: boolean) {
     return o
   }
 
-  const land = new T.PlaneGeometry(650, 650, mobile ? 94 : 144, mobile ? 94 : 144)
+  const terrainSegments = walkLod ? (mobile ? 72 : 96) : mobile ? 94 : 144
+  const land = new T.PlaneGeometry(650, 650, terrainSegments, terrainSegments)
   land.rotateX(-Math.PI / 2)
   land.translate(0, 0, 107)
   const lp = land.attributes.position
@@ -376,7 +376,7 @@ function meshScene(scene: T.Scene | T.Group, mobile: boolean) {
   const houseRoof = gable(1, 1, 1)
   houseRoof.translate(0, -0.025, -0.5)
   const forests: { x: number; y: number; z: number; size: number }[] = []
-  const bCount = mobile ? 665 : 1070
+  const bCount = walkLod ? (mobile ? 560 : 820) : mobile ? 665 : 1070
   const walls = new T.InstancedMesh(geoBox, m(0xffffff, plasterMap), bCount)
   const roofs = new T.InstancedMesh(houseRoof, m(0xffffff, roofMap, 0.065), bCount)
   const windows = new T.InstancedMesh(geoBox, shadow, bCount * 2)
@@ -424,7 +424,7 @@ function meshScene(scene: T.Scene | T.Group, mobile: boolean) {
     node.receiveShadow = true
     scene.add(node)
   }
-  const canopy = new T.IcosahedronGeometry(1, mobile ? 1 : 2)
+  const canopy = new T.IcosahedronGeometry(1, mobile || walkLod ? 1 : 2)
   const cp = canopy.attributes.position
   const leafColors = []
   for (let i = 0; i < cp.count; i++) {
@@ -796,7 +796,7 @@ export function buildMapoDistrict(scene: T.Scene, compact: boolean) {
   sky(scene)
   const district = new T.Group()
   district.name = 'Mapo / interpreted architectural study'
-  meshScene(district, compact)
+  meshScene(district, compact, true)
   scene.add(district)
   return district
 }
