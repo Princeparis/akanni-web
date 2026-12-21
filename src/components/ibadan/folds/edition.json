@@ -1,0 +1,1687 @@
+{
+  "acts": [
+    {
+      "id": 1,
+      "title": "Ground",
+      "question": "What makes a place a home?",
+      "highlight": "arrival",
+      "chapterIds": [
+        "origins",
+        "arrival"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Reach",
+      "question": "How far can one compound reach?",
+      "highlight": "osogbo",
+      "chapterIds": [
+        "command",
+        "osogbo"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Obligations",
+      "question": "Whose labour and loyalty count?",
+      "highlight": "efunsetan",
+      "chapterIds": [
+        "learning",
+        "ijaiye",
+        "efunsetan",
+        "kiriji"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "The city in cloth",
+      "question": "How did authority change hands?",
+      "highlight": "mapo",
+      "chapterIds": [
+        "agreement",
+        "rail",
+        "mapo"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Public voices",
+      "question": "Who gets heard and seen?",
+      "highlight": "mbari",
+      "chapterIds": [
+        "university",
+        "wntv",
+        "mbari",
+        "crisis",
+        "cocoa"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "After rain",
+      "question": "Who keeps a city working?",
+      "highlight": "water",
+      "chapterIds": [
+        "state",
+        "water"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "origins",
+      "order": 1,
+      "act": 1,
+      "dateLabel": "Earlier settlements",
+      "place": "Eleyele hills",
+      "coordinates": null,
+      "title": "The first fold",
+      "question": "Whose beginning do we tell?",
+      "readerCopy": "Accounts of Lagelu, a warrior from Ife, describe a settlement breaking apart and people regrouping on the Eleyele hills. The stories disagree on dates. They reach further back than the war camp that shaped the modern city.",
+      "sourceIds": [
+        "H01",
+        "H02"
+      ],
+      "evidenceLabel": "Tradition",
+      "stageStatus": "Creative reconstruction",
+      "control": "Lift the hem",
+      "reveal": "The ridge carries a story of return. It cannot tell us a founding year.",
+      "assetIds": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "targetAnchor": "pathBend",
+      "nextId": "arrival",
+      "historicalClaims": [
+        {
+          "text": "Accounts of Lagelu, a warrior from Ife, describe a settlement breaking apart and people regrouping on the Eleyele hills.",
+          "sourceIds": [
+            "H01"
+          ],
+          "evidenceStatus": "Oral tradition / disputed chronology"
+        },
+        {
+          "text": "The stories disagree on dates.",
+          "sourceIds": [
+            "H01",
+            "H02"
+          ],
+          "evidenceStatus": "Oral tradition / disputed chronology"
+        },
+        {
+          "text": "They reach further back than the war camp that shaped the modern city.",
+          "sourceIds": [
+            "H01",
+            "H02"
+          ],
+          "evidenceStatus": "Oral tradition / disputed chronology"
+        }
+      ],
+      "states": [
+        {
+          "key": "origins-01",
+          "label": "Earlier account"
+        },
+        {
+          "key": "origins-02",
+          "label": "Ridge revealed"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "order": 2,
+      "act": 1,
+      "dateLabel": "c. 1829",
+      "place": "Mapo and Oja’ba area",
+      "coordinates": null,
+      "title": "A camp becomes home",
+      "question": "What would make you stay?",
+      "readerCopy": "As warfare displaced people across the old Oyo sphere, an allied force camped at Ibadan. Accounts place leaders including Oluyole and Labosinde near Mapo and Oja’ba. Families arriving in search of safety helped turn an encampment into a town.",
+      "sourceIds": [
+        "H01",
+        "H02",
+        "H05"
+      ],
+      "evidenceLabel": "Conventional date",
+      "stageStatus": "Creative reconstruction",
+      "control": "Set down the bundle",
+      "reveal": "A commander could choose a camp. Someone still had to make a home here.",
+      "assetIds": [
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "targetAnchor": "loadBase",
+      "nextId": "command",
+      "historicalClaims": [
+        {
+          "text": "As warfare displaced people across the old Oyo sphere, an allied force camped at Ibadan.",
+          "sourceIds": [
+            "H02"
+          ],
+          "evidenceStatus": "Conventional date"
+        },
+        {
+          "text": "Accounts place leaders including Oluyole and Labosinde near Mapo and Oja’ba.",
+          "sourceIds": [
+            "H01"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Families arriving in search of safety helped turn an encampment into a town.",
+          "sourceIds": [
+            "H02",
+            "H05"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        }
+      ],
+      "states": [
+        {
+          "key": "arrival-01",
+          "label": "Arrival path"
+        },
+        {
+          "key": "arrival-02",
+          "label": "Bundle at rest"
+        },
+        {
+          "key": "arrival-03",
+          "label": "Shelter"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "order": 3,
+      "act": 2,
+      "dateLabel": "1830s",
+      "place": "Ibadan compounds",
+      "coordinates": null,
+      "title": "Who held power?",
+      "question": "Who could call a council and who had to work?",
+      "readerCopy": "Military leaders built influence through followings, wealth and households. Oluyole became Bashorun. A compound could shelter kin and followers while also depending on the work of enslaved people.",
+      "sourceIds": [
+        "H02",
+        "H03",
+        "H05",
+        "H09"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Open the courtyard",
+      "reveal": "Power reached from public office into the organisation of daily labour.",
+      "assetIds": [
+        "M05",
+        "M06",
+        "M07"
+      ],
+      "targetAnchor": "yardGate",
+      "nextId": "osogbo",
+      "historicalClaims": [
+        {
+          "text": "Military leaders built influence through followings, wealth and households.",
+          "sourceIds": [
+            "H02"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Oluyole became Bashorun.",
+          "sourceIds": [
+            "H02",
+            "H03"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "A compound could shelter kin and followers while also depending on the work of enslaved people.",
+          "sourceIds": [
+            "H05",
+            "H09"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "command-01",
+          "label": "Closed roof"
+        },
+        {
+          "key": "command-02",
+          "label": "Council view"
+        },
+        {
+          "key": "command-03",
+          "label": "Work view"
+        }
+      ]
+    },
+    {
+      "id": "osogbo",
+      "order": 4,
+      "act": 2,
+      "dateLabel": "1840",
+      "place": "Near Osogbo",
+      "coordinates": null,
+      "title": "Beyond the hill",
+      "question": "Where did Ibadan’s military reach extend?",
+      "readerCopy": "Ibadan’s forces defeated an army from Ilorin near Osogbo. The victory checked Ilorin’s advance in this direction and strengthened Ibadan’s regional position. The battle took place away from the city whose power it increased.",
+      "sourceIds": [
+        "H02",
+        "H03",
+        "H05"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Trace the reach",
+      "reveal": "The outcome changed Ibadan. The fighting happened near Osogbo.",
+      "assetIds": [
+        "M07",
+        "M08"
+      ],
+      "targetAnchor": "routeStart",
+      "nextId": "learning",
+      "historicalClaims": [
+        {
+          "text": "Ibadan’s forces defeated an army from Ilorin near Osogbo.",
+          "sourceIds": [
+            "H03"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "The victory checked Ilorin’s advance in this direction and strengthened Ibadan’s regional position.",
+          "sourceIds": [
+            "H02",
+            "H03"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "The battle took place away from the city whose power it increased.",
+          "sourceIds": [
+            "H03"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        }
+      ],
+      "states": [
+        {
+          "key": "osogbo-01",
+          "label": "Ibadan"
+        },
+        {
+          "key": "osogbo-02",
+          "label": "Osogbo"
+        },
+        {
+          "key": "osogbo-03",
+          "label": "Regional relationship"
+        }
+      ]
+    },
+    {
+      "id": "learning",
+      "order": 5,
+      "act": 3,
+      "dateLabel": "1851 and after",
+      "place": "Isale-Alfa and Kudeti",
+      "coordinates": null,
+      "title": "Before the bell",
+      "question": "Who was already teaching here?",
+      "readerCopy": "Travelling Muslim scholars taught in Ibadan well before the mission school. Abbas and Lawal place Ahmad Qifu at Isale-Alfa in the 1830s. David Hinderer visited in 1851. Daniel Olubi became a schoolmaster at the mission in December 1853.",
+      "sourceIds": [
+        "H06",
+        "H07",
+        "H08"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Compare the lessons",
+      "reveal": "Opening a mission school was one change in a city that already had teachers.",
+      "assetIds": [
+        "M05",
+        "M09"
+      ],
+      "targetAnchor": "boardEdge",
+      "nextId": "ijaiye",
+      "historicalClaims": [
+        {
+          "text": "Travelling Muslim scholars taught in Ibadan well before the mission school.",
+          "sourceIds": [
+            "H06",
+            "H07"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Abbas and Lawal place Ahmad Qifu at Isale-Alfa in the 1830s.",
+          "sourceIds": [
+            "H06"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "David Hinderer visited in 1851.",
+          "sourceIds": [
+            "H07"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Daniel Olubi became a schoolmaster at the mission in December 1853.",
+          "sourceIds": [
+            "H08"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "learning-01",
+          "label": "Isale-Alfa"
+        },
+        {
+          "key": "learning-02",
+          "label": "Kudeti"
+        },
+        {
+          "key": "learning-03",
+          "label": "Comparison"
+        }
+      ]
+    },
+    {
+      "id": "ijaiye",
+      "order": 6,
+      "act": 3,
+      "dateLabel": "1860–1862",
+      "place": "Ijaye, Ibadan and Abeokuta",
+      "coordinates": null,
+      "title": "A divided household",
+      "question": "Which ties survive a war?",
+      "readerCopy": "When Ibadan fought Ijaye, Egba relatives urged mission workers in Ibadan to leave or send their families away. Daniel Olubi belonged to both worlds. Ibadan prevailed and Ijaye was destroyed in 1862. Insecurity continued.",
+      "sourceIds": [
+        "H03",
+        "H04",
+        "H08"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Follow the warning",
+      "reveal": "A victory dated 1862 did not immediately reopen everyday life.",
+      "assetIds": [
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "targetAnchor": "routeStart",
+      "nextId": "efunsetan",
+      "historicalClaims": [
+        {
+          "text": "When Ibadan fought Ijaye, Egba relatives urged mission workers in Ibadan to leave or send their families away.",
+          "sourceIds": [
+            "H08"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Daniel Olubi belonged to both worlds.",
+          "sourceIds": [
+            "H08"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        },
+        {
+          "text": "Ibadan prevailed and Ijaye was destroyed in 1862.",
+          "sourceIds": [
+            "H03",
+            "H04"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Insecurity continued.",
+          "sourceIds": [
+            "H08"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "ijaiye-01",
+          "label": "Family warning"
+        },
+        {
+          "key": "ijaiye-02",
+          "label": "Mission connection"
+        },
+        {
+          "key": "ijaiye-03",
+          "label": "After 1862"
+        }
+      ]
+    },
+    {
+      "id": "efunsetan",
+      "order": 7,
+      "act": 3,
+      "dateLabel": "1860s–1874",
+      "place": "An interpreted Ibadan compound",
+      "coordinates": null,
+      "title": "The Iyalode’s seat",
+      "question": "What did a later play leave out?",
+      "readerCopy": "Efunsetan Aniwura was a merchant and Iyalode, a senior female chief. She backed Ibadan’s military establishment and held enslaved people. Her political power and its human cost both belong in the story. She was killed in 1874.",
+      "sourceIds": [
+        "H09",
+        "H05"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Turn towards the seat",
+      "reveal": "A play published almost a century later shaped how people remembered her.",
+      "assetIds": [
+        "M05",
+        "M06",
+        "M11",
+        "M12"
+      ],
+      "targetAnchor": "seatFront",
+      "nextId": "kiriji",
+      "historicalClaims": [
+        {
+          "text": "Efunsetan Aniwura was a merchant and Iyalode, a senior female chief.",
+          "sourceIds": [
+            "H09"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "She backed Ibadan’s military establishment and held enslaved people.",
+          "sourceIds": [
+            "H09"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Her political power and its human cost both belong in the story.",
+          "sourceIds": [
+            "H09"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        },
+        {
+          "text": "She was killed in 1874.",
+          "sourceIds": [
+            "H09"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "efunsetan-01",
+          "label": "Commerce and labour"
+        },
+        {
+          "key": "efunsetan-02",
+          "label": "Council seat"
+        },
+        {
+          "key": "efunsetan-03",
+          "label": "1970 play"
+        }
+      ],
+      "supplementalClaims": [
+        {
+          "text": "Akinwunmi Isola’s play, published in 1970, shaped later perceptions of the Iyalode.",
+          "sourceIds": [
+            "H09"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ]
+    },
+    {
+      "id": "kiriji",
+      "order": 8,
+      "act": 3,
+      "dateLabel": "1877/78–1886",
+      "place": "Kiriji-Mesin and the region",
+      "coordinates": null,
+      "title": "Terms of peace",
+      "question": "When does a war end?",
+      "readerCopy": "A wider conflict began in 1877. By 1878 Ibadan faced the Ekitiparapo alliance, including Ekiti and Ijesa forces resisting its power. A peace proclamation at Kiriji-Mesin is dated 23 September 1886. Negotiating control continued.",
+      "sourceIds": [
+        "H02",
+        "H04",
+        "H10",
+        "H11"
+      ],
+      "evidenceLabel": "Dates vary",
+      "stageStatus": "Creative reconstruction",
+      "control": "Separate the dates",
+      "reveal": "A declaration of peace and the settlement of political control had different dates.",
+      "assetIds": [
+        "M07",
+        "M08",
+        "M10"
+      ],
+      "targetAnchor": "leafSpine",
+      "nextId": "agreement",
+      "historicalClaims": [
+        {
+          "text": "A wider conflict began in 1877.",
+          "sourceIds": [
+            "H04"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "By 1878 Ibadan faced the Ekitiparapo alliance, including Ekiti and Ijesa forces resisting its power.",
+          "sourceIds": [
+            "H10"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "A peace proclamation at Kiriji-Mesin is dated 23 September 1886.",
+          "sourceIds": [
+            "H11"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Negotiating control continued.",
+          "sourceIds": [
+            "H02",
+            "H10"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        }
+      ],
+      "states": [
+        {
+          "key": "kiriji-01",
+          "label": "Wider conflict"
+        },
+        {
+          "key": "kiriji-02",
+          "label": "Alliance campaign"
+        },
+        {
+          "key": "kiriji-03",
+          "label": "1886 proclamation"
+        }
+      ]
+    },
+    {
+      "id": "agreement",
+      "order": 9,
+      "act": 4,
+      "dateLabel": "15 August 1893",
+      "place": "Ibadan",
+      "coordinates": null,
+      "title": "Read the margin",
+      "question": "Who was expected to make concessions?",
+      "readerCopy": "Baale Fijabi and other Ibadan chiefs signed an agreement with acting Lagos governor G. C. Denton. The previous day, the chiefs had raised concerns about competing courts of appeal. Adeboye points out that the declarations fell on the Ibadan side.",
+      "sourceIds": [
+        "H02"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Compare the papers",
+      "reveal": "The chiefs had already questioned what the new arrangements would do to their authority.",
+      "assetIds": [
+        "M10",
+        "M13"
+      ],
+      "targetAnchor": "paperPair",
+      "nextId": "rail",
+      "historicalClaims": [
+        {
+          "text": "Baale Fijabi and other Ibadan chiefs signed an agreement with acting Lagos governor G. C. Denton.",
+          "sourceIds": [
+            "H02"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "The previous day, the chiefs had raised concerns about competing courts of appeal.",
+          "sourceIds": [
+            "H02"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Adeboye points out that the declarations fell on the Ibadan side.",
+          "sourceIds": [
+            "H02"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ],
+      "states": [
+        {
+          "key": "agreement-01",
+          "label": "14 August objection"
+        },
+        {
+          "key": "agreement-02",
+          "label": "15 August agreement"
+        },
+        {
+          "key": "agreement-03",
+          "label": "Interpretation"
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "order": 10,
+      "act": 4,
+      "dateLabel": "1898–1901 and after",
+      "place": "Lagos line and Dugbe",
+      "coordinates": null,
+      "title": "Who moved the cloth?",
+      "question": "What happens beyond the platform?",
+      "readerCopy": "The Nigerian Railway Corporation dates construction of the Lagos–Ibadan line to 1898–1901. In the decades that followed, imported textiles circulated through districts including Dugbe, Ogunpa and Old Gbagi. Women traders and Lebanese merchants helped shape this business.",
+      "sourceIds": [
+        "H12",
+        "H13",
+        "H19"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Follow the cotton",
+      "reveal": "The rail line moved goods. Traders decided how those goods entered the city.",
+      "assetIds": [
+        "M06",
+        "M11",
+        "M14",
+        "M15"
+      ],
+      "targetAnchor": "selvedge",
+      "nextId": "mapo",
+      "historicalClaims": [
+        {
+          "text": "The Nigerian Railway Corporation dates construction of the Lagos–Ibadan line to 1898–1901.",
+          "sourceIds": [
+            "H12"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "In the decades that followed, imported textiles circulated through districts including Dugbe, Ogunpa and Old Gbagi.",
+          "sourceIds": [
+            "H13"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Women traders and Lebanese merchants helped shape this business.",
+          "sourceIds": [
+            "H13"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "rail-01",
+          "label": "Freight platform"
+        },
+        {
+          "key": "rail-02",
+          "label": "Cloth market"
+        },
+        {
+          "key": "rail-03",
+          "label": "Later resist example"
+        }
+      ]
+    },
+    {
+      "id": "mapo",
+      "order": 11,
+      "act": 4,
+      "dateLabel": "1925 / 1929 / mid-century",
+      "place": "Oke Mapo",
+      "coordinates": null,
+      "title": "A building you can wear",
+      "question": "How did a council hall enter a woman’s wrapper?",
+      "readerCopy": "On 14 July 1925 the Senior Resident used a silver trowel with an ebony handle to lay the Council Hall’s foundation stone. The hall opened in October 1929. Decades later, hand-painted Ibadan dun cloth carried its columns alongside household forms.",
+      "sourceIds": [
+        "H14",
+        "H15",
+        "H19",
+        "H20",
+        "H21"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Align the pillars",
+      "reveal": "One museum names Madame Samuroh. Another cloth has a mark and no recorded name.",
+      "assetIds": [
+        "M01",
+        "M02",
+        "M16",
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "targetAnchor": "columnPair",
+      "nextId": "university",
+      "historicalClaims": [
+        {
+          "text": "On 14 July 1925 the Senior Resident used a silver trowel with an ebony handle to lay the Council Hall’s foundation stone.",
+          "sourceIds": [
+            "H14"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "The hall opened in October 1929.",
+          "sourceIds": [
+            "H15"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Decades later, hand-painted Ibadan dun cloth carried its columns alongside household forms.",
+          "sourceIds": [
+            "H19",
+            "H20",
+            "H21"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "mapo-01",
+          "label": "Foundation"
+        },
+        {
+          "key": "mapo-02",
+          "label": "Completed hall"
+        },
+        {
+          "key": "mapo-03",
+          "label": "Later wrapper"
+        },
+        {
+          "key": "mapo-04",
+          "label": "Aligned pillars"
+        },
+        {
+          "key": "mapo-05",
+          "label": "Maker records"
+        },
+        {
+          "key": "mapo-06",
+          "label": "Veranda"
+        },
+        {
+          "key": "mapo-07",
+          "label": "Roofscape"
+        }
+      ],
+      "supplementalClaims": [
+        {
+          "text": "The Smithsonian identifies Madame Samuroh as the artist of 96-1-18.",
+          "sourceIds": [
+            "H20"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "The V&A describes the underside mark on Circ.588-1965 without identifying its maker.",
+          "sourceIds": [
+            "H19"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "Princeton records two marks on 2018-129. More than one painter is a possibility.",
+          "sourceIds": [
+            "H21"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ]
+    },
+    {
+      "id": "university",
+      "order": 12,
+      "act": 5,
+      "dateLabel": "1948 / 1962",
+      "place": "University College, Ibadan",
+      "coordinates": null,
+      "title": "Who writes history?",
+      "question": "Who chooses the account that survives?",
+      "readerCopy": "University College, Ibadan opened in 1948 with 104 students across Arts, Science and Medicine. It became autonomous in 1962. Historians including K. O. Dike and J. F. Ade Ajayi helped reshape how Nigerian history was written.",
+      "sourceIds": [
+        "H18",
+        "H22"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Turn the catalogue",
+      "reveal": "A new institution also made room to question the history students were being taught.",
+      "assetIds": [
+        "M10",
+        "M20"
+      ],
+      "targetAnchor": "drawerPull",
+      "nextId": "wntv",
+      "historicalClaims": [
+        {
+          "text": "University College, Ibadan opened in 1948 with 104 students across Arts, Science and Medicine.",
+          "sourceIds": [
+            "H22"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "It became autonomous in 1962.",
+          "sourceIds": [
+            "H22"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Historians including K. O. Dike and J. F. Ade Ajayi helped reshape how Nigerian history was written.",
+          "sourceIds": [
+            "H18"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ],
+      "states": [
+        {
+          "key": "university-01",
+          "label": "1948 opening"
+        },
+        {
+          "key": "university-02",
+          "label": "1962 autonomy"
+        },
+        {
+          "key": "university-03",
+          "label": "Ibadan historians"
+        }
+      ]
+    },
+    {
+      "id": "wntv",
+      "order": 13,
+      "act": 5,
+      "dateLabel": "31 October 1959",
+      "place": "Ibadan",
+      "coordinates": null,
+      "title": "Who controls the signal?",
+      "question": "What could a regional government put on air?",
+      "readerCopy": "Western Nigeria Television went live on 31 October 1959. Obafemi Awolowo’s regional government had pursued a service of its own. Arthur and Ukelina trace a struggle with British interests over who would shape broadcasting.",
+      "sourceIds": [
+        "H23"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Tune the set",
+      "reveal": "The picture coming into focus is an illustration. The contest over the signal was real.",
+      "assetIds": [
+        "M21",
+        "M22"
+      ],
+      "targetAnchor": "dialAxis",
+      "nextId": "mbari",
+      "historicalClaims": [
+        {
+          "text": "Western Nigeria Television went live on 31 October 1959.",
+          "sourceIds": [
+            "H23"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Obafemi Awolowo’s regional government had pursued a service of its own.",
+          "sourceIds": [
+            "H23"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Arthur and Ukelina trace a struggle with British interests over who would shape broadcasting.",
+          "sourceIds": [
+            "H23"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ],
+      "states": [
+        {
+          "key": "wntv-01",
+          "label": "Untuned"
+        },
+        {
+          "key": "wntv-02",
+          "label": "Service begins"
+        },
+        {
+          "key": "wntv-03",
+          "label": "Broadcasting politics"
+        }
+      ]
+    },
+    {
+      "id": "mbari",
+      "order": 14,
+      "act": 5,
+      "dateLabel": "July 1961",
+      "place": "Onireke Road, near Dugbe",
+      "coordinates": null,
+      "title": "After the last chair",
+      "question": "Who could turn a courtyard into a stage?",
+      "readerCopy": "Wole Soyinka, J. P. Clark, Uche Okeke, Demas Nwoko and colleagues helped establish Mbari in Ibadan. A former nightclub courtyard became a performance space. The club took on publication of Black Orpheus, a journal already in circulation since 1957.",
+      "sourceIds": [
+        "H24",
+        "H18"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Take a seat",
+      "reveal": "The same courtyard could hold an audience, an argument and the beginning of a book.",
+      "assetIds": [
+        "M06",
+        "M23",
+        "M24"
+      ],
+      "targetAnchor": "frontRow",
+      "nextId": "crisis",
+      "historicalClaims": [
+        {
+          "text": "Wole Soyinka, J. P. Clark, Uche Okeke, Demas Nwoko and colleagues helped establish Mbari in Ibadan.",
+          "sourceIds": [
+            "H24"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "A former nightclub courtyard became a performance space.",
+          "sourceIds": [
+            "H24"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "The club took on publication of Black Orpheus, a journal already in circulation since 1957.",
+          "sourceIds": [
+            "H24"
+          ],
+          "evidenceStatus": "Documented"
+        }
+      ],
+      "states": [
+        {
+          "key": "mbari-01",
+          "label": "Audience"
+        },
+        {
+          "key": "mbari-02",
+          "label": "Editors’ table"
+        },
+        {
+          "key": "mbari-03",
+          "label": "Stage edge"
+        }
+      ]
+    },
+    {
+      "id": "crisis",
+      "order": 15,
+      "act": 5,
+      "dateLabel": "1962–1966",
+      "place": "Ibadan public space",
+      "coordinates": null,
+      "title": "When a street speaks",
+      "question": "Where can political organising happen?",
+      "readerCopy": "During the Western Region crisis, women in Ibadan turned ordinary spaces into places of political action. Sara Panata describes the use of humorous protest songs and marches as the conflict intensified. The routes of daily life could carry political demands.",
+      "sourceIds": [
+        "H25"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Change the viewpoint",
+      "reveal": "A place that looked ordinary to an outsider could be a site of political organisation.",
+      "assetIds": [
+        "M06",
+        "M15",
+        "M25"
+      ],
+      "targetAnchor": "laneGap",
+      "nextId": "cocoa",
+      "historicalClaims": [
+        {
+          "text": "During the Western Region crisis, women in Ibadan turned ordinary spaces into places of political action.",
+          "sourceIds": [
+            "H25"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "Sara Panata describes the use of humorous protest songs and marches as the conflict intensified.",
+          "sourceIds": [
+            "H25"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "The routes of daily life could carry political demands.",
+          "sourceIds": [
+            "H25"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        }
+      ],
+      "states": [
+        {
+          "key": "crisis-01",
+          "label": "Everyday use"
+        },
+        {
+          "key": "crisis-02",
+          "label": "Political action"
+        }
+      ]
+    },
+    {
+      "id": "cocoa",
+      "order": 16,
+      "act": 5,
+      "dateLabel": "1964–1965",
+      "place": "Dugbe",
+      "coordinates": null,
+      "title": "What paid for height?",
+      "question": "Whose work is visible in the skyline?",
+      "readerCopy": "Odu’a Investment Company links Cocoa House to cocoa proceeds, dating completion to 1964 and commissioning to 1965. The property account lists 1965 as the year built. These labels describe the tower differently.",
+      "sourceIds": [
+        "H26",
+        "H27"
+      ],
+      "evidenceLabel": "Attributed",
+      "stageStatus": "Creative reconstruction",
+      "control": "Look up from the pod",
+      "reveal": "The tower carries a crop’s name. Its dates depend on what each record counts.",
+      "assetIds": [
+        "M02",
+        "M26",
+        "M27"
+      ],
+      "targetAnchor": "podRib",
+      "nextId": "state",
+      "historicalClaims": [
+        {
+          "text": "Odu’a Investment Company links Cocoa House to cocoa proceeds, dating completion to 1964 and commissioning to 1965.",
+          "sourceIds": [
+            "H26"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "The property account lists 1965 as the year built.",
+          "sourceIds": [
+            "H27"
+          ],
+          "evidenceStatus": "Attributed account"
+        },
+        {
+          "text": "These labels describe the tower differently.",
+          "sourceIds": [
+            "H26",
+            "H27"
+          ],
+          "evidenceStatus": "Editorial interpretation"
+        }
+      ],
+      "states": [
+        {
+          "key": "cocoa-01",
+          "label": "Cocoa pod"
+        },
+        {
+          "key": "cocoa-02",
+          "label": "Facade match"
+        },
+        {
+          "key": "cocoa-03",
+          "label": "Dated accounts"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "order": 17,
+      "act": 6,
+      "dateLabel": "1976 and the 1980s",
+      "place": "Oyo State and Bodija",
+      "coordinates": null,
+      "title": "Who runs the market?",
+      "question": "How does leadership change below the capital?",
+      "readerCopy": "Oyo State emerged in 1976 with Ibadan as capital. In the 1980s, Bodija market drew traders from Oritamerin. Omobowale describes an early leadership role for older women and a later shift towards younger, wealthier men.",
+      "sourceIds": [
+        "H28",
+        "H29"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Walk the aisle",
+      "reveal": "A capital has more than one centre of authority. Who gets to decide also changes inside a market.",
+      "assetIds": [
+        "M06",
+        "M15",
+        "M28"
+      ],
+      "targetAnchor": "committeeTable",
+      "nextId": "water",
+      "historicalClaims": [
+        {
+          "text": "Oyo State emerged in 1976 with Ibadan as capital.",
+          "sourceIds": [
+            "H28"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "In the 1980s, Bodija market drew traders from Oritamerin.",
+          "sourceIds": [
+            "H29"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Omobowale describes an early leadership role for older women and a later shift towards younger, wealthier men.",
+          "sourceIds": [
+            "H29"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ],
+      "states": [
+        {
+          "key": "state-01",
+          "label": "Capital"
+        },
+        {
+          "key": "state-02",
+          "label": "Earlier market leadership"
+        },
+        {
+          "key": "state-03",
+          "label": "Later leadership"
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "order": 18,
+      "act": 6,
+      "dateLabel": "26 August 2011 / 2025 review",
+      "place": "Ona and Ogbere catchments",
+      "coordinates": null,
+      "title": "Where rain goes",
+      "question": "What lies between a roof and a river?",
+      "readerCopy": "Ibadan’s devastating flood of 26 August 2011 affected the Ona and Ogbere rivers. Earlier disasters involved the Ogunpa. A 2025 review found benefits from new crossings, while warning that a comparable flood had yet to test the works.",
+      "sourceIds": [
+        "H30",
+        "H31"
+      ],
+      "evidenceLabel": "Documented",
+      "stageStatus": "Creative reconstruction",
+      "control": "Follow a drop",
+      "reveal": "You have seen the city from above. Down here a single crossing can change the way home.",
+      "assetIds": [
+        "M01",
+        "M02",
+        "M29",
+        "M30"
+      ],
+      "targetAnchor": "impact",
+      "nextId": null,
+      "historicalClaims": [
+        {
+          "text": "Ibadan’s devastating flood of 26 August 2011 affected the Ona and Ogbere rivers.",
+          "sourceIds": [
+            "H30"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "Earlier disasters involved the Ogunpa.",
+          "sourceIds": [
+            "H30"
+          ],
+          "evidenceStatus": "Documented"
+        },
+        {
+          "text": "A 2025 review found benefits from new crossings, while warning that a comparable flood had yet to test the works.",
+          "sourceIds": [
+            "H31"
+          ],
+          "evidenceStatus": "Attributed account"
+        }
+      ],
+      "states": [
+        {
+          "key": "water-01",
+          "label": "Roof"
+        },
+        {
+          "key": "water-02",
+          "label": "Drain"
+        },
+        {
+          "key": "water-03",
+          "label": "Crossing"
+        },
+        {
+          "key": "water-04",
+          "label": "2025 review"
+        },
+        {
+          "key": "water-05",
+          "label": "Credits"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "M01",
+      "name": "Indigo wrapper",
+      "anchor": "hemGrip",
+      "status": "planned"
+    },
+    {
+      "id": "M02",
+      "name": "Ridge and roofs",
+      "anchor": "roofEdge",
+      "status": "planned"
+    },
+    {
+      "id": "M03",
+      "name": "Forest margin",
+      "anchor": "pathBend",
+      "status": "planned"
+    },
+    {
+      "id": "M04",
+      "name": "Wrapped bundle",
+      "anchor": "loadBase",
+      "status": "planned"
+    },
+    {
+      "id": "M05",
+      "name": "Compound kit",
+      "anchor": "yardGate",
+      "status": "planned"
+    },
+    {
+      "id": "M06",
+      "name": "Human studies",
+      "anchor": "feet",
+      "status": "planned"
+    },
+    {
+      "id": "M07",
+      "name": "Paper landscape",
+      "anchor": "reliefCentre",
+      "status": "planned"
+    },
+    {
+      "id": "M08",
+      "name": "Paths and breaks",
+      "anchor": "routeStart",
+      "status": "planned"
+    },
+    {
+      "id": "M09",
+      "name": "Teaching objects",
+      "anchor": "boardEdge",
+      "status": "planned"
+    },
+    {
+      "id": "M10",
+      "name": "Paper and drawer inserts",
+      "anchor": "leafSpine",
+      "status": "planned"
+    },
+    {
+      "id": "M11",
+      "name": "Folded cotton",
+      "anchor": "selvedge",
+      "status": "planned"
+    },
+    {
+      "id": "M12",
+      "name": "Empty seat and shade",
+      "anchor": "seatFront",
+      "status": "planned"
+    },
+    {
+      "id": "M13",
+      "name": "Agreement table",
+      "anchor": "paperPair",
+      "status": "planned"
+    },
+    {
+      "id": "M14",
+      "name": "Rail freight edge",
+      "anchor": "wheelHub",
+      "status": "planned"
+    },
+    {
+      "id": "M15",
+      "name": "Stalls and awnings",
+      "anchor": "stallPost",
+      "status": "planned"
+    },
+    {
+      "id": "M16",
+      "name": "Silver trowel",
+      "anchor": "handleAxis",
+      "status": "planned"
+    },
+    {
+      "id": "M17",
+      "name": "Foundation detail",
+      "anchor": "stoneEdge",
+      "status": "planned"
+    },
+    {
+      "id": "M18",
+      "name": "Mapo Hall",
+      "anchor": "columnPair",
+      "status": "planned"
+    },
+    {
+      "id": "M19",
+      "name": "Outward view",
+      "anchor": "balusterGap",
+      "status": "planned"
+    },
+    {
+      "id": "M20",
+      "name": "University archive",
+      "anchor": "drawerPull",
+      "status": "planned"
+    },
+    {
+      "id": "M21",
+      "name": "Television console",
+      "anchor": "dialAxis",
+      "status": "planned"
+    },
+    {
+      "id": "M22",
+      "name": "Room and light",
+      "anchor": "windowRail",
+      "status": "planned"
+    },
+    {
+      "id": "M23",
+      "name": "Open-air stage",
+      "anchor": "frontRow",
+      "status": "planned"
+    },
+    {
+      "id": "M24",
+      "name": "Booklet and mic",
+      "anchor": "pageCorner",
+      "status": "planned"
+    },
+    {
+      "id": "M25",
+      "name": "Public lane",
+      "anchor": "laneGap",
+      "status": "planned"
+    },
+    {
+      "id": "M26",
+      "name": "Cocoa pod",
+      "anchor": "podRib",
+      "status": "planned"
+    },
+    {
+      "id": "M27",
+      "name": "Cocoa House",
+      "anchor": "facadeBay",
+      "status": "planned"
+    },
+    {
+      "id": "M28",
+      "name": "Market interior",
+      "anchor": "committeeTable",
+      "status": "planned"
+    },
+    {
+      "id": "M29",
+      "name": "Drain and crossing",
+      "anchor": "culvertMouth",
+      "status": "planned"
+    },
+    {
+      "id": "M30",
+      "name": "Water detail",
+      "anchor": "impact",
+      "status": "planned"
+    }
+  ],
+  "sources": [
+    {
+      "id": "H01",
+      "title": "Dele Layiwola, ed. / The City State of Ibadan",
+      "note": "University of Ibadan collection, p. 292. Compares Lagelu traditions and a later Mapo settlement account. The sequence is disputed.",
+      "url": "https://repository.ui.edu.ng/server/api/core/bitstreams/a98b6230-5da4-49ff-ba2a-5a74879f79e4/content#page=12"
+    },
+    {
+      "id": "H02",
+      "title": "Olufunke A. Adeboye / The Ibadan Elite, 1893–1966",
+      "note": "UI thesis via CODESRIA, pp. 28–30, 44, 119–21 and judicial discussion. Displacement, political authority, agreement and appeal.",
+      "url": "https://books.codesria.org/index.php/pub/en/catalog/download/1984/2822/7924?inline=1#page=130"
+    },
+    {
+      "id": "H03",
+      "title": "Ajayi & Crowder, eds. / History of West Africa, vol. II",
+      "note": "National Library of Nigeria scan, section on the fall of Old Oyo, PDF pp. 166–74. Oluyole, Osogbo and Ijaye. OCR is uneven.",
+      "url": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/e9e0b648-7d17-47b3-9ecf-f89b4640d417/content#page=166"
+    },
+    {
+      "id": "H04",
+      "title": "Falola et al. / History of Nigeria 2",
+      "note": "Nigeria in the Nineteenth Century. National Library scan, PDF pp. 88–91. Ijaye and the escalation of regional war. Indexed passages.",
+      "url": "https://nigeriareposit.nln.gov.ng/server/api/core/bitstreams/d5eb22ea-73b0-4867-9cf2-d7cfadc08534/content#page=88"
+    },
+    {
+      "id": "H05",
+      "title": "F. W. Schwerdtfeger / Comparative study of urban houses",
+      "note": "University of London architecture thesis, part II, chs. 8 and 11. Domestic groups and courtyards. Later surveys cannot fix an 1830s floor plan.",
+      "url": "https://eprints.soas.ac.uk/33656/1/11010417.pdf#page=177"
+    },
+    {
+      "id": "H06",
+      "title": "Lateef O. Abbas & Ismail B. Lawal / Itinerant scholars",
+      "note": "Cultural and Religious Studies 4 (2016), 458–67. Ahmad Qifu, Isale-Alfa and teaching. Attribute early chronology to this study.",
+      "url": "https://repository.ui.edu.ng/server/api/core/bitstreams/03bd9c29-dda3-4341-9134-c942d1bb8420/content#page=2"
+    },
+    {
+      "id": "H07",
+      "title": "Dictionary of African Christian Biography / The Hinderers",
+      "note": "David and Anna Hinderer. Mission account of the 1851 visit. Read alongside local educators and pre-existing forms of knowledge.",
+      "url": "https://dacb.org/stories/nigeria/hinderer-davidanna/"
+    },
+    {
+      "id": "H08",
+      "title": "Dictionary of African Christian Biography / Daniel Olubi (B)",
+      "note": "Mission biography and cited correspondence. December 1853 appointment, Egba family ties and wartime warnings. Perspective is denominational.",
+      "url": "https://dacb.org/stories/nigeria/olubi-daniel2/"
+    },
+    {
+      "id": "H09",
+      "title": "Olufunke Adeboye / Efunsetan Aniwura Revisited",
+      "note": "Gender & History 30 (2018), 666–81. Compares scholarship, earlier accounts, theatre and film. Authority, financial backing, slavery and political conflict.",
+      "url": "https://api-ir.unilag.edu.ng/server/api/core/bitstreams/3689d25f-eaae-4ade-b69f-7085b4d5ac30/content#page=1"
+    },
+    {
+      "id": "H10",
+      "title": "S. B. Akintoye / The 1886 Yoruba Peace Treaty",
+      "note": "Yoruba Studies Review. Distinguishes the 1878 alliance war from the wider conflict, identifies its parties and explains the treaty.",
+      "url": "https://journals.flvc.org/ysr/article/download/130077/132593/227180#page=1"
+    },
+    {
+      "id": "H11",
+      "title": "Samuel Johnson / The History of the Yorubas",
+      "note": "Historical compilation, PDF p. 601. Reproduces the Kiriji-Mesin proclamation of 23 September 1886. Check original pages before quoting.",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/History_of_Yoruba.pdf#page=601"
+    },
+    {
+      "id": "H12",
+      "title": "Nigerian Railway Corporation / Brief history",
+      "note": "Institutional account. Dates the Lagos–Ibadan construction period to 1898–1901. Does not identify the rolling stock used in a given year.",
+      "url": "https://nrc.gov.ng/"
+    },
+    {
+      "id": "H13",
+      "title": "Mutiat T. Oladejo / Ibadan market women and Lebanese traders",
+      "note": "African Identities 21 (2023), 603–18. Indexed abstract on textiles, commerce and railway-adjacent business districts. Specific transactions remain unknown.",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/14725843.2021.1954878"
+    },
+    {
+      "id": "H14",
+      "title": "The Yoruba News / Foundation stone of Ibadan Council Hall",
+      "note": "21 July 1925, printed p. 4, archive PDF p. 6. Dated ceremony, attendees, mortar and ebony-handled silver trowel. Period newspaper account.",
+      "url": "https://repository.ui.edu.ng/server/api/core/bitstreams/07dcdb9f-4a2b-40ad-a055-31186ab97f91/content#page=6"
+    },
+    {
+      "id": "H15",
+      "title": "Nigeria, Annual Report for 1929 / Council Hall",
+      "note": "Colonial report, scan p. 13. Records completion and opening that October. Use the month for public copy. The OCR is unreliable for the numeral.",
+      "url": "https://libsysdigi.library.illinois.edu/ilharvest/Africana/Books2011-05/3064634/3064634_1929/3064634_1929_opt.pdf#page=13"
+    },
+    {
+      "id": "H16",
+      "title": "E. H. Duckworth / Aerial view of Ibadan, 1955–60",
+      "note": "Northwestern University, archival object 639648. Identifies Mapo in the foreground. Catalogue reference for siting, not a 1929 elevation.",
+      "url": "https://findingaids.library.northwestern.edu/repositories/4/archival_objects/639648"
+    },
+    {
+      "id": "H17",
+      "title": "John Pemberton III / Ibadan from Mapo Hall",
+      "note": "Smithsonian, EEPA.2014-003, 1972. Catalogue reference for the outward view. Check image permissions and date separately.",
+      "url": "https://africa.si.edu/archives/object/sova-eepa-2014-003-ref3013"
+    },
+    {
+      "id": "H18",
+      "title": "Will Rea / Ibadan 1960",
+      "note": "British Academy Review 10 (2007). J. P. Clark’s roof imagery, the Ibadan dun design, the market below Mapo and the Ibadan school of history.",
+      "url": "https://www.thebritishacademy.ac.uk/documents/477/14-rea.pdf#page=1"
+    },
+    {
+      "id": "H19",
+      "title": "Victoria and Albert Museum / Indigo textiles",
+      "note": "Ibadan dun, Circ.588-1965, 1960s. Columns, spoons and underside mark. The maker of this example remains unidentified in the account.",
+      "url": "https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles/"
+    },
+    {
+      "id": "H20",
+      "title": "Smithsonian National Museum of African Art / Wrapper",
+      "note": "96-1-18, mid-20th century. Catalogue credits Madame Samuroh and notes a mark in the border. Image use restricted. Separate from the V&A cloth.",
+      "url": "https://africa.si.edu/collection/object/nmafa_96-1-18"
+    },
+    {
+      "id": "H21",
+      "title": "Princeton University Art Museum / Adire eleko wrapper",
+      "note": "2018-129, c. 1960. Artist names unrecorded. Two marks, cassava resist and possible spoon or pestle readings. Two makers remain an inference.",
+      "url": "https://artmuseum.princeton.edu/art/collections/objects/135166"
+    },
+    {
+      "id": "H22",
+      "title": "University of Ibadan / University governance history",
+      "note": "University repository, PDF p. 8. 1948 opening, three faculties, 104 students and autonomy in 1962. Indexed passage.",
+      "url": "https://repository.ui.edu.ng/bitstreams/15198a38-a705-4120-9b24-02daf5ed62e3/download#page=8"
+    },
+    {
+      "id": "H23",
+      "title": "Tori O. Arthur & Bekeh U. Ukelina / Gateway to Africa",
+      "note": "Africa Bibliography, online 2021. WNTV launch, regional authority, British interests and the political language of continental priority.",
+      "url": "https://www.cambridge.org/core/journals/africa-bibliography/article/gateway-to-africa-the-history-of-television-service-in-late-colonial-nigeria/23A85015BEF39464C73FF9F10595BDE7"
+    },
+    {
+      "id": "H24",
+      "title": "Victoria and Albert Museum / Mbari Artists’ and Writers’ Club",
+      "note": "Founding members, Onireke Road courtyard, publishing and Black Orpheus. Distinguishes Ibadan from the 1962 Osogbo club.",
+      "url": "https://www.vam.ac.uk/blog/projects/fostering-creativity-mbari-artists-and-writers-club"
+    },
+    {
+      "id": "H25",
+      "title": "Sara Panata / Ibadan during the Western Region crisis",
+      "note": "Histoire urbaine 63 (2022), 123–46. French and English abstracts on gender, protest songs and political use of everyday space. No lyric transcribed.",
+      "url": "https://signal.sciencespo-lyon.fr/article/846167/L-espace-public-d-Ibadan-Nigeria-a-l-epreuve-de-la-crise-de-l-Ouest-1962-1966-le-genre-des-violences-politiques"
+    },
+    {
+      "id": "H26",
+      "title": "Odu’a Investment Company / Cocoa House and CRIN",
+      "note": "Company statement at the CRIN anniversary. Attributes completion to 1964 and commissioning to 1965. Treat its financing narrative as an owner account.",
+      "url": "https://www.linkedin.com/posts/odua-investment-company-limited_today-the-cocoa-research-institute-of-nigeria-activity-7270455512842862592-KlU3"
+    },
+    {
+      "id": "H27",
+      "title": "Wemabod / Cocoa House, Ibadan",
+      "note": "Property account. The year-built field says 1965. Compare with H26, preserve the difference and seek construction records before adding detail.",
+      "url": "https://wemabod.com/cocoa-house/"
+    },
+    {
+      "id": "H28",
+      "title": "Oyo State Government / Oyo State Atlas",
+      "note": "Geography section, PDF p. 6. Formation of the state in 1976 and Ibadan’s status as capital. Use a dated map for historical boundaries.",
+      "url": "https://www.old.oyostate.gov.ng/wp-content/uploads/2020/02/Oyo-State-Atlas_FINAL.pdf#page=6"
+    },
+    {
+      "id": "H29",
+      "title": "M. O. Omobowale / Leadership in Bodija Market",
+      "note": "Journal of Anthropological Research 75 (2019), 235–51. Oritamerin, market transfer and changes in age, class and gender among leaders.",
+      "url": "https://repository.ui.edu.ng/server/api/core/bitstreams/fb3fe5ef-be1a-4a01-9170-6b9b42207e3e/content#page=1"
+    },
+    {
+      "id": "H30",
+      "title": "Ibadan drainage master plan / Strategic assessment",
+      "note": "World Bank-hosted report, section 5.5, p. 122. Ogunpa in 1963 and 1980, Ona and Ogbere in 2011. No simulated flood depths inferred.",
+      "url": "https://documents1.worldbank.org/curated/en/286851630914519114/pdf/Strategic-Environmental-and-Social-Assessment-of-the-Ibadan-Integrated-Flood-Risk-Management-and-Drainage-Master-Plan.pdf#page=122"
+    },
+    {
+      "id": "H31",
+      "title": "World Bank / Ibadan Urban Flood Management Project",
+      "note": "Completion report ICR00182, 28 February 2025, especially para. 46. Bridge and culvert benefits, incomplete outcomes and limits of observed testing.",
+      "url": "https://documents1.worldbank.org/curated/en/099030425130068487/pdf/BOSIB-984d4d06-d3f7-4094-878a-20a2038a341f.pdf#page=21"
+    },
+    {
+      "id": "H32",
+      "title": "Iffy kay / Mapo hall in Ibadan",
+      "note": "2019 plaque photograph, Wikimedia Commons. Check inscription and opening chronology against H15. A modern image cannot establish original finishes.",
+      "url": "https://commons.wikimedia.org/wiki/File:Mapo_hall_in_Ibadan.jpg"
+    },
+    {
+      "id": "H33",
+      "title": "Kaizenify / Front view of Mapo Hall, Ibadan",
+      "note": "2017, Wikimedia Commons. Modern reference for the projecting portico, steps, balusters, window rhythm and gate. Confirm changes before period use.",
+      "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Mapo_hall,_Ibadan.jpg"
+    }
+  ]
+}

@@ -7,24 +7,24 @@ export default function IbadanInvitation() {
     <section className="ibadan-invitation" aria-labelledby="ibadan-invitation-title">
       <div className="ibadan-invitation-still">
         <Image
-          src="/ibadan/mapo/street.webp"
-          alt="Interpretive illustration of Mapo Hall from street level"
+          src="/ibadan/folds/cover-0.webp"
+          alt="Original 3D interpretation of indigo cloth suspended above the roofs of Ibadan"
           fill
           unoptimized
           sizes="100vw"
         />
-        <span>RENDERED STILL / 001</span>
+        <span>FIELD NOTES / 01</span>
       </div>
       <div className="ibadan-invitation-copy">
-        <span>RAYAB / FIELD FILMS / ÌBÀDÀN</span>
+        <span>RAYAB / IMMERSIVE EDITION / ÌBÀDÀN</span>
         <h2 id="ibadan-invitation-title">
-          What the hill
+          A city in
           <br />
-          <em>can see.</em>
+          <em>the folds.</em>
         </h2>
-        <p>A real-time 3D study of Mapo Hall and the city it overlooks.</p>
+        <p>Unfold 18 chapters of Ìbàdàn through cloth, architecture, public voices and water.</p>
         <Link href="/ibadan">
-          Enter the scene <b aria-hidden="true">↗</b>
+          Lift the hem <b aria-hidden="true">↗</b>
         </Link>
       </div>
     </section>

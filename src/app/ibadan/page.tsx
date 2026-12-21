@@ -1,12 +1,18 @@
 import type { Metadata } from 'next'
-import MapoExperience from '@/components/ibadan/mapo/MapoExperience'
+import Folds from '@/components/ibadan/folds/Folds'
+import { chapterFor } from '@/components/ibadan/folds/edition'
 
 export const metadata: Metadata = {
-  title: 'What the Hill Can See · Ibadan',
-  description: 'A real-time 3D study of Mapo Hall, its veranda, and the city below.',
+  title: 'Ìbàdàn / A City in the Folds',
+  description: 'Unfold the history of Ìbàdàn, from an earlier ridge to a city remade by cloth, public voices and water.',
   robots: { index: false, follow: true },
 }
 
-export default function IbadanPage() {
-  return <MapoExperience />
+export default async function IbadanPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const { chapter, view } = await searchParams
+  return <Folds initialChapter={chapterFor(typeof chapter === 'string' ? chapter : undefined)?.id} initialRead={view === 'read'} />
 }

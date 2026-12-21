@@ -60,14 +60,13 @@
   letter-spacing: -0.072em;
   word-spacing: 0.03em;
   text-transform: none;
-  color: #fff0df;
+  color: #F5EFE0;
 }
 .ibadan-invitation-copy h2 em {
   font:
-    italic 0.94em/0.92 Georgia,
-    serif;
+    italic 400 0.94em/0.92 var(--font-montreal);
   letter-spacing: -0.065em;
-  color: #ffd3a6;
+  color: #F3BD66;
 }
 .ibadan-invitation-copy p {
   font:

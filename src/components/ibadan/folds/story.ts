@@ -1,0 +1,21 @@
+// Editorial shot notes, not documentary dialogue or measurements.
+export const shots: Record<string, string[]> = {
+  origins: ['The city has more than one beginning.', 'The ridge belongs to the account of Lagelu. The date remains disputed.'],
+  arrival: ['A path becomes the beginning of a settlement.', 'A bundle on the earth: this is a place to stop.', 'Shelter changes the scale of the story. A camp is becoming home.'],
+  command: ['A roof encloses a household.', 'Lift the roof and a place for deliberation appears.', 'Work in the courtyard sustains the power exercised there.'],
+  osogbo: ['Begin at Ìbàdàn.', 'Trace the relationship to Osogbo, outside Ìbàdàn.', 'The thread shows a relationship, not a surveyed campaign route.'],
+  learning: ['Start with Muslim learning in Isale-Alfa.', 'Now look toward mission schooling at Kudeti.', 'The two sites stand for different traditions, not a single origin of learning.'],
+  ijaiye: ['Leave space for a family caught between loyalties.', 'Follow the relationship to the mission, not an invented eyewitness account.', 'The open space marks an absence after 1862.'],
+  efunsetan: ['Goods fill the courtyard. Enslaved labour was part of the wealth they represent.', 'The Iyalode’s seat turns commerce into a question about political power.', 'A stage light marks the later play. Drama and biography are different forms of evidence.'],
+  kiriji: ['Begin with a wider conflict across Yorùbá country.', 'Follow the alliance as another thread, not a measured map.', 'The 1886 proclamation must not be mistaken for the 1893 agreement.'],
+  agreement: ['Begin with the objection dated 14 August.', 'Turn to the agreement dated 15 August.', 'The papers are interpretive forms, not facsimiles. Their differences matter.'],
+  rail: ['Finished cotton fabric moves through the freight platform.', 'Follow the same bundle into the market.', 'The later resist-dyed example is a separate material record.'],
+  mapo: ['14 July 1925. An ebony-handled silver trowel marks the foundation.', 'October 1929. Step back to see the completed Council Hall.', 'Mid-century onward. The cloth comes later than the building.', 'Three painted lines meet three columns, from this viewpoint only.', 'Turn the hem to find three separate object records, not one shared attribution.', 'The veranda changes the distance between the viewer and the city.', 'Turn away from the building. The rooftops bring the city back into view.'],
+  university: ['A catalogue opens onto 1948.', 'A separate leaf marks institutional autonomy in 1962.', 'The open volumes shift attention to historians and their work.'],
+  wntv: ['The set is untuned. No archival broadcast is playing.', 'The service begins. The graphic on the glass is an editorial signal.', 'Pull back from the set to ask who decided what the city could see.'],
+  mbari: ['Take an audience seat before looking toward the stage.', 'The table separates the 1957 journal and the 1961 club.', 'The stage edge leaves room for forms of performance beyond the printed page.'],
+  crisis: ['Read the street as a place of everyday work and passage.', 'A changed viewpoint makes room for political action without staging violence.'],
+  cocoa: ['Start with the pod, not the height.', 'The facade repeats upward. Completion and commissioning are separate.', 'The dated records return the building to the trade that paid for it.'],
+  state: ['Start with the city’s capital role.', 'Move down the aisle to read earlier market leadership.', 'A later position in the aisle marks a separate account of leadership.'],
+  water: ['Begin with a roof and a single drop.', 'The material path continues into a drain.', 'At the crossing, small flows converge into a larger problem.', 'The 2025 review is not the same event as the 2011 flood.', 'The path ends with evidence and the people who made it available.'],
+}
