@@ -4,6 +4,7 @@
 :root[data-ray-turn] {
   --ray-splice-duration: 460ms;
   --ray-splice-shift: 1;
+  --ray-splice-travel: 10px;
 }
 :root[data-ray-turn='return'] {
   --ray-splice-shift: -1;
@@ -88,7 +89,8 @@
 @keyframes ray-splice-register {
   from {
     opacity: 0;
-    transform: translate3d(calc(var(--ray-splice-shift) * 10px), 5px, 0) scale(1.035);
+    transform: translate3d(calc(var(--ray-splice-shift) * var(--ray-splice-travel)), 5px, 0)
+      scale(1.035);
   }
   58% {
     opacity: 0.96;
@@ -120,6 +122,7 @@
 @media (max-width: 650px) {
   :root[data-ray-turn] {
     --ray-splice-duration: 360ms;
+    --ray-splice-travel: 4px;
   }
   :root[data-ray-splice='picture'] {
     --ray-splice-duration: 490ms;

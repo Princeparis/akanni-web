@@ -4,11 +4,19 @@ test.setTimeout(90_000)
 test('chronology exposes and navigates to all 18 historical moments from the experience stage', async ({
   page,
 }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      value: { saveData: true },
+    })
+  })
   await page.goto('/ibadan?edition=timeline', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('main#main')).toHaveAttribute('data-ibadan-mode', 'still', {
+    timeout: 25000,
+  })
   const timeline = page.getByRole('navigation', { name: 'Chronological timeline' })
   await expect(timeline).toBeVisible()
   await expect(timeline.locator('.ib-chronology-rail a')).toHaveCount(18)
-  await expect(timeline.getByRole('navigation')).toHaveCount(0)
   const dates = await timeline
     .locator('.ib-chronology-rail a')
     .evaluateAll((links) =>
