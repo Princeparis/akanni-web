@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation'
 import { projects, getProject } from '@/data/projects'
 import Reveal from '@/components/Reveal'
 import { Arrow } from '@/components/Icons'
+import '../../interior-editorial.css'
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }))
@@ -33,14 +34,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project) notFound()
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
-    <main id="main">
+    <main id="main" className="interior-editorial case-editorial">
       <div className="case-intro">
-        <Link href="/portfolio" className="case-back">
-          ← Back to all work
-        </Link>
+        <div className="editorial-rail">
+          <Link href="/portfolio" className="case-back">← Back to all work</Link>
+          <span className="eyebrow">{String(projects.indexOf(project) + 1).padStart(2,'0')} / {String(projects.length).padStart(2,'0')} — CASE STUDY</span>
+        </div>
         <div className="case-heading">
           <h1>{project.name}</h1>
-          <p className="eyebrow">{project.category}</p>
+          <div><p className="eyebrow">{project.category}</p><p className="case-heading-client">{project.client}</p></div>
         </div>
       </div>
       <Reveal className="case-image" transitionSurface={project.slug}>
@@ -52,6 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           sizes="100vw"
         />
       </Reveal>
+      <div className="case-image-legend"><span className="eyebrow">Fig. 01 / Project presentation</span><span className="eyebrow" aria-hidden="true">RAYAB / Selected work</span></div>
       <section className="case-overview section-pad">
         <dl className="case-meta">
           <div>
@@ -72,8 +75,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </dl>
         <div className="case-story">
           <Reveal>
+            <span className="case-story-index eyebrow">01 / The idea</span>
             <h2>{project.headline}</h2>
             <p>{project.description}</p>
+          </Reveal>
+          <Reveal className="case-approach">
+            <span className="case-story-index eyebrow">02 / Process</span>
             <h3>The approach</h3>
             <p>{project.approach}</p>
           </Reveal>

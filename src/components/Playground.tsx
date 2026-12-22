@@ -8,6 +8,7 @@ import { experiments } from '@/data/experiments'
 import { studios } from '@/data/studios'
 import StudioPreview from './studios/StudioPreview'
 import { Arrow } from './Icons'
+import Reveal from './Reveal'
 
 function Preview({ kind }: { kind: string }) {
   return (
@@ -203,9 +204,9 @@ export default function Playground() {
       </div>
       <div className="experiment-cards">
         {featured.map((experiment, index) => (
+          <Reveal key={experiment.slug} className="editorial-experiment">
           <Link
             className="experiment-card"
-            key={experiment.slug}
             href={`/playground/${experiment.slug}`}
           >
             <div className="experiment-card-art">
@@ -223,6 +224,7 @@ export default function Playground() {
             <h2>{experiment.title}</h2>
             <p>{experiment.description}</p>
           </Link>
+          </Reveal>
         ))}
       </div>
       <p className="experiment-index-note">

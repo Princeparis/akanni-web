@@ -5,6 +5,7 @@ import SiteShell from '@/components/SiteShell'
 import SiteFrame from '@/components/SiteFrame'
 import { introBootstrap } from '@/components/intro-bootstrap'
 import './globals.css'
+import './editorial.css'
 
 const machinaFont = localFont({
   src: [

@@ -1,0 +1,22 @@
+import { expect, test } from '@playwright/test'
+
+test.use({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, hasTouch: true })
+test('visual diary opens and traverses its contact sheet', async ({ page }) => {
+  await page.goto('/gallery')
+  await expect(page.getByRole('heading', { name: 'Visual diary.' })).toBeVisible()
+  const plates = page.getByRole('button', { name: /^Open plate / })
+  expect(await plates.count()).toBeGreaterThanOrEqual(18)
+  await expect(page.getByText(/AI-generated editorial studies/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await plates.first().tap()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', /img1.jpeg/)
+  await dialog.getByRole('button', { name: 'Next image' }).tap()
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', /img8.jpeg/)
+  await page.keyboard.press('ArrowLeft')
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', /img1.jpeg/)
+  await page.keyboard.press('Escape')
+  await expect(dialog).not.toBeVisible()
+  await expect(plates.first()).toBeFocused()
+})

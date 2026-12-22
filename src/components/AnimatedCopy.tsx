@@ -23,11 +23,11 @@ export default function AnimatedCopy({
           autoSplit: true,
           onSplit(self) {
             return gsap.from(self.lines, {
-              yPercent: 110,
-              opacity: 0,
-              duration: 1.1,
-              stagger: 0.1,
-              ease: 'expo.out',
+              yPercent: 32,
+              opacity: .55,
+              duration: .82,
+              stagger: .065,
+              ease: 'power3.out',
               scrollTrigger: { trigger: ref.current, start: 'top 88%', once: true },
             })
           },

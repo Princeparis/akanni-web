@@ -21,23 +21,29 @@ export default function MagneticLink({
     if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches)
       return
     const rect = event.currentTarget.getBoundingClientRect()
-    gsap.to(ref.current, {
-      x: (event.clientX - rect.left - rect.width / 2) * 0.16,
-      y: (event.clientY - rect.top - rect.height / 2) * 0.22,
+    const work = Boolean(ref.current?.closest('#work'))
+    const target = work ? ref.current : ref.current?.querySelector('.pill-arrow')
+    if (!target) return
+    gsap.to(target, {
+      x: (event.clientX - rect.left - rect.width / 2) * (work ? 0.16 : 0.035),
+      y: (event.clientY - rect.top - rect.height / 2) * (work ? 0.22 : 0.055),
       duration: 0.4,
       ease: 'power3.out',
       overwrite: 'auto',
     })
   })
-  const reset = contextSafe(() =>
-    gsap.to(ref.current, {
+  const reset = contextSafe(() => {
+    const work = Boolean(ref.current?.closest('#work'))
+    const target = work ? ref.current : ref.current?.querySelector('.pill-arrow')
+    if (!target) return
+    gsap.to(target, {
       x: 0,
       y: 0,
-      duration: 0.6,
-      ease: 'elastic.out(1, 0.4)',
+      duration: work ? 0.6 : 0.42,
+      ease: work ? 'elastic.out(1, 0.4)' : 'power3.out',
       overwrite: 'auto',
-    }),
-  )
+    })
+  })
   return (
     <Link
       ref={ref}

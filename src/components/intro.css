@@ -32,6 +32,19 @@
   animation: ray-stock-pass 0.72s 1.63s var(--ray-drop) both;
 }
 
+.ray-contact-stock::after {
+  /* Crop marks, not extra images: the portrait is the only exposure. */
+  content: '';
+  position: absolute;
+  inset: 22% auto auto var(--ray-margin);
+  width: clamp(40px, 6.3vw, 88px);
+  height: 12px;
+  border-top: 1px solid #f7f6ed35;
+  background: repeating-linear-gradient(90deg, #f7f6ed4d 0 1px, transparent 1px 8px);
+  mask-image: linear-gradient(90deg, #000, #0004 70%, transparent);
+  animation: ray-type-rise 0.52s 0.18s var(--ray-lens) both;
+}
+
 /* Two optical passes share a single existing image request. */
 .ray-contact-portrait {
   position: absolute;
@@ -150,49 +163,6 @@
   --brand-accent: var(--ray-lime);
 }
 
-.ray-contact-prints {
-  position: absolute;
-  top: 16%;
-  left: clamp(22px, 13vw, 210px);
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(8px, 1.2vw, 22px);
-  animation: ray-film-caption 0.36s 1.72s ease-out both;
-}
-.ray-contact-print {
-  display: flex;
-  gap: 6px;
-  flex-direction: column;
-  padding: 5px 5px 6px;
-  width: clamp(63px, 10vw, 160px);
-  border: 1px solid #f7f6ed40;
-  background: #171914;
-  box-shadow: 0 10px 24px #0008;
-  color: var(--ray-ink);
-  font:
-    700 clamp(5px, 0.57vw, 9px) / 1.08 var(--font-machina),
-    sans-serif;
-  letter-spacing: 0.09em;
-  transform: rotate(-6deg);
-  animation: ray-contact-feed 0.6s 0.13s var(--ray-lens) both;
-}
-.ray-contact-print:nth-child(2) {
-  margin-top: 12%;
-  transform: rotate(6deg) translateY(6%);
-  animation-delay: 0.23s;
-}
-.ray-contact-frame {
-  width: 100%;
-  aspect-ratio: 1.25;
-  background: #25271e center / cover no-repeat;
-}
-.ray-contact-fx {
-  background-image: url('/stories/Story-fxapp.webp');
-}
-.ray-contact-pulsate {
-  background-image: url('/stories/Story-Pulsate-Branding.webp');
-}
-
 .ray-intro-skip {
   position: absolute;
   z-index: 2;
@@ -230,7 +200,6 @@
 
 @keyframes ray-stock-pass {
   to {
-    transform: translateX(-12%);
     opacity: 0;
   }
 }
@@ -241,13 +210,8 @@
   29% {
     clip-path: inset(0);
   }
-  73% {
-    clip-path: inset(0);
-    transform: none;
-  }
   100% {
     clip-path: inset(0);
-    transform: translateX(-31%) scaleX(1.54);
   }
 }
 @keyframes ray-optical-pull {
@@ -306,25 +270,13 @@
 @keyframes ray-title-depart {
   to {
     opacity: 0;
-    transform: translate(-2%, 12%);
+    transform: translateY(-8px);
   }
 }
 @keyframes ray-type-rise {
   from {
     opacity: 0;
     transform: translateY(9px);
-  }
-}
-@keyframes ray-contact-feed {
-  from {
-    opacity: 0;
-    translate: -28px 64px;
-    rotate: -10deg;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-    rotate: none;
   }
 }
 @keyframes ray-film-caption {
@@ -357,6 +309,9 @@
     inset: 0 0 42%;
     animation-name: ray-mobile-aperture;
   }
+  .ray-contact-stock::after {
+    top: 27%;
+  }
   .ray-contact-negative,
   .ray-contact-positive {
     background-position: 51% 35%;
@@ -373,52 +328,23 @@
   .ray-contact-note {
     width: 100%;
   }
-  .ray-intro-mark {
-    --brand-accent: var(--ray-lime);
-    width: 27px;
-    height: 27px;
-  }
-  .ray-contact-prints {
-    top: 49%;
-    left: var(--ray-margin);
-  }
-  .ray-contact-print {
-    width: clamp(51px, 16vw, 92px);
-    padding: 4px;
-  }
 }
 @keyframes ray-mobile-aperture {
   0% {
     clip-path: inset(0 0 100%);
   }
-  29% {
-    clip-path: inset(0);
-    transform: none;
-  }
-  73% {
-    clip-path: inset(0);
-    transform: none;
-  }
+  29%,
   100% {
     clip-path: inset(0);
-    transform: scaleY(1.76);
   }
 }
 @keyframes ray-mobile-stock {
   to {
-    transform: translateY(10%);
     opacity: 0;
   }
 }
 
 @media (max-height: 455px) and (orientation: landscape) {
-  .ray-contact-prints {
-    top: 20%;
-    left: 16%;
-  }
-  .ray-contact-print {
-    width: 70px;
-  }
   .ray-contact-lockup {
     bottom: 8svh;
     width: 66vw;

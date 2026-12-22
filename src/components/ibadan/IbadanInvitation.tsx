@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from '@/components/RayLink'
+import MagneticLink from '@/components/MagneticLink'
 import './invitation.css'
 import { chapters } from './folds/edition'
 
@@ -21,7 +22,7 @@ export default function IbadanInvitation() {
         <span>RAYAB / INTERACTIVE HISTORY / 18 CHAPTERS</span>
         <h2 id="ibadan-invitation-title">A city in<br /><em>the folds.</em></h2>
         <p>Cross Ibadan through time. Follow the city from its earliest accounts to the streets, voices and landmarks that shaped it.</p>
-        <Link href={timelineHref}>Enter the timeline <b aria-hidden="true">↗</b></Link>
+        <MagneticLink href={timelineHref}>Enter the timeline</MagneticLink>
       </div>
       <nav className="ibadan-invitation-index" aria-label="Jump to a moment in Ibadan history">
         {entries.map((entry) => {

@@ -14,7 +14,10 @@ test('the Rayab sequence releases the page and does not replay within the sessio
       document.documentElement.dataset.rayObserved = JSON.stringify({
         paths: intro.querySelectorAll('.ray-intro-mark path').length,
         wordmarkPaths: intro.querySelectorAll('.ray-contact-wordmark path').length,
-        contactPrints: intro.querySelectorAll('.ray-contact-print').length,
+        projectTiles: intro.querySelectorAll('.ray-contact-print, .ray-contact-frame').length,
+        portrait: getComputedStyle(
+          intro.querySelector('.ray-contact-positive')!,
+        ).backgroundImage.includes('/images/hero-poster.jpg'),
         inert: document.querySelector('.site-content')?.hasAttribute('inert'),
         overflow: getComputedStyle(document.documentElement).overflow,
       })
@@ -26,7 +29,7 @@ test('the Rayab sequence releases the page and does not replay within the sessio
   const intro = page.getByTestId('brand-intro')
   await expect(page.locator('html')).toHaveAttribute(
     'data-ray-observed',
-    '{"paths":2,"wordmarkPaths":6,"contactPrints":2,"inert":true,"overflow":"hidden"}',
+    '{"paths":2,"wordmarkPaths":6,"projectTiles":0,"portrait":true,"inert":true,"overflow":"hidden"}',
   )
   await expect(intro).toHaveCount(0, { timeout: 7000 })
   await expect(page.locator('.site-content')).not.toHaveAttribute('inert', '')
@@ -162,9 +165,34 @@ for (const [width, height] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       )
+      const introLogo = await page.locator('.ray-intro-mark').boundingBox()
+      const introAction = await skip.boundingBox()
       await skip.tap()
       await expect(page.getByTestId('brand-intro')).toHaveCount(0)
       await expect(page.locator('main')).toBeFocused()
+      if (width <= 760) {
+        const nav = page.getByRole('button', { name: 'Open navigation menu' })
+        await expect(nav).toHaveCSS('height', '44px')
+        const liveLogo = await page.locator('.header-brand-mark').boundingBox()
+        const liveAction = await nav.boundingBox()
+        expect(introLogo).not.toBeNull()
+        expect(liveLogo).not.toBeNull()
+        expect(introAction).not.toBeNull()
+        expect(liveAction).not.toBeNull()
+        for (const property of ['x', 'y', 'width', 'height'] as const) {
+          expect(Math.abs(liveLogo![property] - introLogo![property])).toBeLessThan(1)
+          expect(Math.abs(liveAction![property] - introAction![property])).toBeLessThan(1)
+        }
+        await nav.tap()
+        const menu = page.getByRole('dialog', { name: 'Site navigation' })
+        await expect(menu).toBeVisible()
+        await menu.getByRole('button', { name: 'Close navigation menu' }).tap()
+        await expect(menu).not.toBeVisible()
+        await expect(nav).toBeFocused()
+        await page.evaluate(() => window.scrollTo(0, 380))
+        await expect(page.locator('.site-header')).toHaveClass(/is-scrolled/)
+        await expect(page.locator('.header-brand-mark')).toHaveCSS('width', '27px')
+      }
     } finally {
       await context.close()
     }

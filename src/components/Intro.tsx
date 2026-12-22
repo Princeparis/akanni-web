@@ -15,6 +15,7 @@ import { useLenis } from 'lenis/react'
 import { BrandMark, BrandWordmark } from './Brand'
 import { INTRO_ATTRIBUTE, INTRO_RELEASE_WATCHDOG_MS, INTRO_STORAGE_KEY } from './intro-bootstrap'
 import './intro.css'
+import './mobile-masthead.css'
 
 const IntroContext = createContext(true)
 export const useIntroReady = () => useContext(IntroContext)
@@ -73,16 +74,6 @@ function BrandLoader({
           <div className="ray-contact-negative" />
           <div className="ray-contact-positive" />
         </div>
-        <div className="ray-contact-prints">
-          <div className="ray-contact-print">
-            <div className="ray-contact-frame ray-contact-fx" />
-            <span>01 / FXAPP</span>
-          </div>
-          <div className="ray-contact-print">
-            <div className="ray-contact-frame ray-contact-pulsate" />
-            <span>02 / PULSATE</span>
-          </div>
-        </div>
         <div className="ray-contact-lockup">
           <div className="ray-contact-credit">
             <span>YUSUFF RIDWAN</span>
@@ -101,7 +92,7 @@ function BrandLoader({
           <BrandMark className="ray-intro-mark" />
           <span>
             RAYAB
-            <br /> SELECTED WORK
+            <br /> INDEPENDENT
           </span>
         </div>
       </div>

@@ -102,8 +102,8 @@ export default function ContactForm() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       gsap.fromTo(
         '.inquiry-panel',
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+        { y: 10, opacity: .55 },
+        { y: 0, opacity: 1, duration: .48, ease: 'power3.out' },
       )
       if (status === 'sent')
         gsap.fromTo(
@@ -736,7 +736,7 @@ export default function ContactForm() {
                 </div>
                 <button
                   type="submit"
-                  className={`inquiry-continue${status === 'sending' ? ' is-sending' : ''}`}
+                  className={`pill-link inquiry-continue${status === 'sending' ? ' is-sending' : ''}`}
                   disabled={status === 'sending'}
                 >
                   {status === 'sending'
@@ -746,7 +746,7 @@ export default function ContactForm() {
                       : step === 1
                         ? 'Review your message'
                         : 'A little about you'}
-                  <Arrow />
+                  <span className="pill-arrow"><Arrow /></span>
                 </button>
               </div>
               <p className="inquiry-send-note">

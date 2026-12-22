@@ -12,6 +12,7 @@ import { BrandMark } from './Brand'
 import { useIntroReady } from './Intro'
 import { useTurnNavigation } from './RouteTurn'
 import './brand-motion.css'
+import './mobile-masthead.css'
 import HeaderGlass from './HeaderGlass'
 import { CONTACT_EMAIL } from '@/lib/contact'
 
@@ -73,19 +74,21 @@ export default function Header() {
           {
             width: '100%',
             top: 0,
-            height: () => (innerWidth <= 760 ? 88 : 110),
-            paddingLeft: () => (innerWidth <= 760 ? 22 : innerWidth * 0.04),
-            paddingRight: () => (innerWidth <= 760 ? 22 : innerWidth * 0.04),
+            height: () => (innerWidth <= 760 ? 72 : 110),
+            paddingLeft: () =>
+              innerWidth <= 760 ? Math.max(18, innerWidth * 0.044) : innerWidth * 0.04,
+            paddingRight: () =>
+              innerWidth <= 760 ? Math.max(18, innerWidth * 0.044) : innerWidth * 0.04,
             borderRadius: 0,
             '--glass-progress': 0,
           },
           {
             width: () => Math.min(innerWidth - 32, 560),
-            top: 16,
-            height: 68,
+            top: () => (innerWidth <= 760 ? 10 : 16),
+            height: () => (innerWidth <= 760 ? 60 : 68),
             paddingLeft: 18,
             paddingRight: 18,
-            borderRadius: 24,
+            borderRadius: () => (innerWidth <= 760 ? 18 : 24),
             '--glass-progress': 1,
             ease: 'none',
             scrollTrigger: { start: 40, end: 280, scrub: 0.5, invalidateOnRefresh: true },
@@ -203,7 +206,10 @@ export default function Header() {
 
   return (
     <>
-      <header ref={header} className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+      <header
+        ref={header}
+        className={`site-header ray-proportioned${scrolled ? ' is-scrolled' : ''}`}
+      >
         <HeaderGlass target={header} route={pathname} paused={open} />
         <Link
           href="/"
