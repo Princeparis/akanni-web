@@ -280,3 +280,10 @@
 .site-footer .inquiry-send-note {font-size:10px;line-height:1.4;}
 .site-footer .inquiry-feedback-controls button,.site-footer .inquiry-draft-state {font-size:10px;}
 .site-footer .inquiry-aside-title {letter-spacing:-.045em;}
+main.journal h1 {letter-spacing:-.052em;}
+main.journal .journal-caption h2 {letter-spacing:-.035em;}
+.interior-editorial .page-intro h1, .case-editorial .case-heading h1 {letter-spacing:-.048em;}
+@media(min-width:761px) {
+ .editorial-hero-grid {margin-block:clamp(28px,4.1vh,60px);}
+ .editorial-hero-film {height:clamp(380px,57vh,660px);aspect-ratio:auto;}
+}
