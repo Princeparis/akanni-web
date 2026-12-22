@@ -2,8 +2,6 @@ import { expect as baseExpect, test } from '@playwright/test'
 
 const expect = baseExpect.configure({ timeout: 25000 })
 
-test.skip(process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !== 'rayab-mapo-walk',
-  'This entry exists only on the private preview build')
 test.setTimeout(90000)
 
 test('the homepage opens historical chapters and Mapo returns to its place in the timeline', async ({ page }) => {

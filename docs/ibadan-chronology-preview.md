@@ -1,8 +1,8 @@
-# Ìbàdàn chronological preview
+# Ìbàdàn chronological edition
 
-The main experience on the `rayab-mapo-walk` preview branch has a horizontal chronological navigation strip with six act jumps and all eighteen established moments. This is a route into the same source-led 3D scenes, not eighteen new models or a replacement of the evidence edition. Date and title links are usable without scripts; direct URLs are shareable. The preview keeps the earlier production route behavior when it is running on Vercel outside this branch.
+The main experience has a horizontal chronological navigation strip with six act jumps and all eighteen established moments. This is a route into the same source-led 3D scenes, not eighteen new models or a replacement of the evidence edition. Date and title links are usable without scripts; direct URLs are shareable. The timeline is the default at `/ibadan`; the original reading route is preserved.
 
-- Local preview: `/ibadan?edition=timeline`
+- Main timeline: `/ibadan` or `/ibadan?edition=timeline`
 - Direct chapters: `/ibadan?edition=timeline&chapter=origins`, `chapter=mapo` or `chapter=wntv`.
 - Mapo: the chronology links into the previous uninterrupted Mapo movement study; its reading section and help dialog link back at the same date.
 - WNTV: Trace the signal moves the actual camera through a single WebGL space with a studio camera, production desk and household television. The slider supports arrows and touch; the three separate stop buttons expose the same action. A moving signal marker and screen brightness reveal the selected point in the interpretation. Without WebGL, the same controls advance a labelled written account.
