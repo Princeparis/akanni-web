@@ -253,3 +253,30 @@
 @media(max-width:760px) {
  .home-editorial .ibadan-invitation-copy .pill-link {min-height:49px;gap:23px;padding-left:17px;}
 }
+
+/* Refine optical spacing after seeing the actual typeface in the first build. */
+.editorial-hero h1 {letter-spacing:-.055em;}
+.editorial-hero-line:nth-child(2) {margin-left:12%;}
+.editorial-hero-statement {
+  margin-left:12%;
+  grid-template-columns:24px minmax(0,390px);
+  justify-content:start;
+}
+.editorial-hero-action {margin-left:calc(12% + 38px);}
+.home-editorial .about-copy h2, .home-editorial .experience-heading h2,
+.home-editorial .capabilities-heading h2, .home-editorial .editorial-journal h2,
+.site-footer .inquiry-panel h3 {letter-spacing:-.048em;}
+.home-editorial .about-copy .about-lead {letter-spacing:-.02em;}
+.home-editorial .about-stats span {letter-spacing:-.055em;}
+@media(max-width:760px) {
+ .editorial-hero-line:nth-child(2) {margin-left:7%;}
+ .editorial-hero-statement {margin-left:7%;grid-template-columns:18px minmax(0,1fr);}
+ .editorial-hero-action {margin-left:calc(7% + 27px);}
+}
+.site-footer .inquiry-field label, .site-footer .inquiry-topics legend,
+.site-footer .inquiry-topic, .site-footer .inquiry-topics button {font-size:11px;line-height:1.4;}
+.site-footer .inquiry-steps button {font-size:13px;}
+.site-footer .inquiry-field-bottom, .site-footer .inquiry-foot-note,
+.site-footer .inquiry-send-note {font-size:10px;line-height:1.4;}
+.site-footer .inquiry-feedback-controls button,.site-footer .inquiry-draft-state {font-size:10px;}
+.site-footer .inquiry-aside-title {letter-spacing:-.045em;}

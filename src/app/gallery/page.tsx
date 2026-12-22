@@ -12,7 +12,7 @@ export default function GalleryPage() {
   return (
     <main id="main" className="journal">
       <header className="journal-head">
-        <div className="journal-index"><span>Rayab® / Image practice</span><span>Vol. 01 / {galleryImages.length} plates</span></div>
+        <div className="journal-index"><span>Rayab / Image practice</span><span>Vol. 01 / {galleryImages.length} plates</span></div>
         <h1>Visual <em>diary.</em></h1>
         <div className="journal-deck">
           <p>Portraits, materials and experiments in how a surface can hold a mood.</p>
