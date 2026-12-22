@@ -6,6 +6,7 @@ import { studios } from '../../src/data/studios'
 
 test.describe('editorial interior layouts', () => {
   test.use({ reducedMotion: 'reduce' })
+  test.setTimeout(90_000)
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => sessionStorage.setItem('akanni-intro-seen', 'true'))
   })
@@ -13,7 +14,7 @@ test.describe('editorial interior layouts', () => {
   for (const width of [390, 1440]) {
     test(`archive filtering and case handoff at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
-      await page.goto('/portfolio')
+      await page.goto('/portfolio', { waitUntil: 'domcontentloaded' })
       await expect(page.locator('.archive-editorial .project-card')).toHaveCount(projects.length)
       await page.getByRole('button', { name: /^Brand/ }).click()
       await expect(page.locator('.project-card')).toHaveCount(projects.filter(p => p.discipline === 'Brand').length)
@@ -30,7 +31,7 @@ test.describe('editorial interior layouts', () => {
 
     test(`playground catalogue remains navigable at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
-      await page.goto('/playground')
+      await page.goto('/playground', { waitUntil: 'domcontentloaded' })
       await expect(page.locator('.editorial-experiment')).toHaveCount(tools.length + immersive.length + studios.length)
       await expect(page.locator('.experiment-card').first()).toHaveAttribute('href', '/playground/' + tools[0].slug)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)

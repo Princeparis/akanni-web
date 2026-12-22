@@ -15,3 +15,5 @@ Use the existing GSAP and Lenis integration. A single entrance sequence describe
 - [Awwwards Mobile Excellence](https://www.awwwards.com/mobile-excellence-guidelines.pdf): readable type, touch targets, page weight and visible calls to action.
 
 Image and type motion should settle to a stable composition, not compete with the page transition. No extra render loop or mandatory WebGL is introduced on the homepage.
+
+The [MERSI Awwwards site](https://www.awwwards.com/sites/mersi) and its creator's [Codrops case study](https://tympanus.net/codrops/2026/07/27/between-print-and-digital-the-making-of-mersis-website/) guided the portfolio case rhythm and preserving the existing matched cover handoff. The gallery uses a separate labeled laboratory for AI-generated works, so the archive never presents generated art as original photographs.

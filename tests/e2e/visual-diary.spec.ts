@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test.use({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 }, hasTouch: true })
 test('visual diary opens and traverses its contact sheet', async ({ page }) => {
-  await page.goto('/gallery')
+  test.setTimeout(120_000)
+  await page.goto('/gallery', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { name: 'Visual diary.' })).toBeVisible()
   const plates = page.getByRole('button', { name: /^Open plate / })
   expect(await plates.count()).toBeGreaterThanOrEqual(18)

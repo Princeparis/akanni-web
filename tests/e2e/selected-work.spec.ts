@@ -36,7 +36,7 @@ test('the deck reverses, exposes only the current project, and releases into the
   expect(
     await page.locator('.work-sticky').evaluate((element) => element.getBoundingClientRect().top),
   ).toBeLessThan(0)
-  // The section still follows the discipline strip and precedes the biography.
+  // The approved deck follows the new editorial hero and precedes the biography.
   expect(
     await page
       .locator('#work')
@@ -44,7 +44,7 @@ test('the deck reverses, exposes only the current project, and releases into the
         element.previousElementSibling?.className,
         element.nextElementSibling?.id,
       ]),
-  ).toEqual(['discipline-strip', 'about'])
+  ).toEqual(['editorial-hero', 'about'])
   expect(errors).toEqual([])
 })
 
